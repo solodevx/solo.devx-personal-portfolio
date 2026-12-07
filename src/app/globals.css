@@ -112,3 +112,79 @@ html.has-cursor textarea {
   left: 0;
   top: -10px;
 }
+
+/* ---------- Hero ---------- */
+:root {
+  --hero-1: #e4def7; /* glow centre (light mode) */
+  --hero-2: #efecf8;
+}
+.dark {
+  --hero-1: #2c1872; /* glow centre (dark mode) */
+  --hero-2: #140b33;
+}
+
+.hero-bg {
+  --mx: 50%;
+  --my: 35%;
+  background:
+    radial-gradient(
+      560px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--accent) 20%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 50% 62%,
+      var(--hero-1) 0%,
+      var(--hero-2) 42%,
+      var(--canvas) 100%
+    );
+}
+
+.hero-word {
+  color: color-mix(in srgb, var(--fg) 18%, transparent);
+  transition:
+    color 0.35s ease,
+    text-shadow 0.35s ease;
+}
+.hero-word.is-on {
+  color: var(--fg);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.hero-label {
+  color: var(--muted);
+  transition: color 0.35s ease;
+}
+.hero-label.is-on {
+  color: var(--fg);
+}
+
+/* On touch screens, don't start with both words almost invisible */
+@media (hover: none) {
+  .hero-word {
+    color: color-mix(in srgb, var(--fg) 45%, transparent);
+  }
+}
+
+/* Fade the avatar's edges into the background */
+.avatar-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 75% at 50% 42%,
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 75% at 50% 42%,
+    #000 55%,
+    transparent 100%
+  );
+}
+
+/* ---------- Logo colours ---------- */
+:root {
+  --logo-a: #3319A4; /* light mode: violet outer pieces */
+  --logo-b: #8F7FD6;
+}
+.dark {
+  --logo-a: #B0A6DD; /* dark mode: lavender outer pieces (original) */
+  --logo-b: #3319A4;
+}

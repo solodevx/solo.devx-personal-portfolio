@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Logo } from "./logo";
 import { useEffect, useState } from "react";
 
 // Starts fast, slows near the end: feels more natural than a constant speed
@@ -55,14 +55,7 @@ export function Loader() {
         done ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      <Image
-        src="/solodevx-logo.svg"
-        alt=""
-        width={72}
-        height={72}
-        priority
-        className="animate-pulse"
-      />
+      <Logo className="h-16 w-auto animate-pulse" />
 
       <div className="w-48">
         <div className="h-px w-full bg-line">

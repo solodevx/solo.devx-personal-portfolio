@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "./logo";
 import { useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -25,13 +25,7 @@ export function Nav() {
           className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <Image
-            src="/solodevx-logo.svg"
-            alt=""
-            width={28}
-            height={28}
-            priority
-          />
+          <Logo className="h-7 w-auto" />
           <span className="font-mono text-sm tracking-wide">solo.devx</span>
         </Link>
 
