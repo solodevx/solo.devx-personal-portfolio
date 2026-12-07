@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Nav } from "@/components/nav";
 import { Cursor } from "@/components/cursor";
 import "./globals.css";
+import { Loader } from "@/components/loader";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ export default function RootLayout({
     >
       <body className="antialiased">
         <ThemeProvider>
+          <Loader />
           <Cursor />
           <Nav />
           {children}
