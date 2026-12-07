@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Nav } from "@/components/nav";
+import { Cursor } from "@/components/cursor";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -37,7 +39,11 @@ export default function RootLayout({
       className={`${archivo.variable} ${inter.variable} ${jetbrains.variable}`}
     >
       <body className="antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <Cursor />
+          <Nav />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

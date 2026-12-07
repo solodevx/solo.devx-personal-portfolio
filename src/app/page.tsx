@@ -22,7 +22,7 @@ export default function Home() {
 
       <section className="flex flex-col gap-6">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-          // 01 — type
+          {"// 01 — type"}
         </p>
         <h1 className="headline text-6xl sm:text-8xl">
           BUILD IT.
@@ -37,7 +37,7 @@ export default function Home() {
 
       <section className="flex flex-col gap-6">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-          // 02 — colour
+          {"// 02 — colour"}
         </p>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {swatches.map((s) => (
@@ -54,7 +54,7 @@ export default function Home() {
 
       <section className="flex flex-col gap-6">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-          // 03 — components
+          {"// 03 — components"}
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <button className="rounded-btn bg-brand px-5 py-3 text-sm font-medium text-white">
