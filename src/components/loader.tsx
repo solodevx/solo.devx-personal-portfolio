@@ -4,31 +4,22 @@ import { useEffect, useState } from "react";
 import { Logo } from "./logo";
 
 export function Loader() {
-  const [lift, setLift] = useState(false); // curtain going up
-  const [gone, setGone] = useState(false); // removed from the page
+  const [fade, setFade] = useState(false); // fading out
+  const [gone, setGone] = useState(false); // removed
 
   useEffect(() => {
-    // Already seen this session? Skip it (CSS has already hidden it)
-    if (document.documentElement.dataset.seen === "1") {
-      const t = setTimeout(() => setGone(true), 0);
-      return () => clearTimeout(t);
-    }
-
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     let cancelled = false;
-    document.documentElement.style.overflow = "hidden"; // no scrolling while it plays
+    document.documentElement.style.overflow = "hidden";
 
-    // Lift when BOTH the animation has played and the fonts are ready
-    const minTime = new Promise((r) => setTimeout(r, reduce ? 300 : 2100));
+    // Wait for the animation AND the fonts, then fade out
+    const minTime = new Promise((r) => setTimeout(r, reduce ? 300 : 2300));
     Promise.all([minTime, document.fonts.ready]).then(() => {
       if (cancelled) return;
-      try {
-        sessionStorage.setItem("sdx-seen", "1");
-      } catch {}
       document.documentElement.style.overflow = "";
-      setLift(true);
+      setFade(true);
     });
 
     return () => {
@@ -43,18 +34,18 @@ export function Loader() {
     <div
       role="status"
       aria-label="Loading"
-      aria-hidden={lift}
+      aria-hidden={fade}
       onTransitionEnd={(e) => {
-        if (lift && e.target === e.currentTarget) setGone(true);
+        if (fade && e.target === e.currentTarget) setGone(true);
       }}
-      className={`loader fixed inset-0 z-90 flex flex-col items-center justify-center gap-6 bg-canvas transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-        lift ? "-translate-y-full" : "translate-y-0"
+      className={`fixed inset-0 z-90 flex items-center justify-center bg-canvas transition-opacity duration-500 ${
+        fade ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <Logo draw className="h-20 w-auto" />
-      <span className="loader-word font-mono text-sm tracking-[0.25em]">
-        solo.devx
-      </span>
+      <Logo
+        mode="draw"
+        className={`h-24 w-auto transition-transform duration-500 ${fade ? "scale-90" : ""}`}
+      />
     </div>
   );
 }

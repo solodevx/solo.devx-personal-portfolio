@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Nav } from "@/components/nav";
 import { Cursor } from "@/components/cursor";
 import "./globals.css";
-import { Loader } from "@/components/loader";
+import { Footer } from "@/components/footer";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -39,19 +39,12 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${archivo.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("sdx-seen"))document.documentElement.dataset.seen="1"}catch(e){}`,
-          }}
-        />
-      </head>
       <body className="antialiased">
         <ThemeProvider>
-          <Loader />
           <Cursor />
           <Nav />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

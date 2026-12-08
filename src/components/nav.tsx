@@ -69,7 +69,7 @@ const menuLinks = [
   { href: "/#work", label: "Work" },
   { href: "/#about", label: "About" },
   { href: "/studio", label: "Studio" },
-  { href: "/blog", label: "Scripta" },
+  { href: "/blog", label: "Blog" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -95,11 +95,11 @@ export function Nav() {
           {/* Left: logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5"
+            aria-label="solo.devx home"
+            className="logo-link flex items-center"
             onClick={() => setOpen(false)}
           >
-            <Logo className="h-7 w-auto" />
-            <span className="font-mono text-sm tracking-wide">solo.devx</span>
+            <Logo mode="nav" className="h-12 w-auto" />
           </Link>
 
           {/* Middle: live clock (desktop) */}
@@ -119,7 +119,7 @@ export function Nav() {
               href="/blog"
               className="text-sm text-muted transition-colors hover:text-fg"
             >
-              Scripta
+              Blog
             </Link>
             <ModeSwitch />
             <ThemeToggle />

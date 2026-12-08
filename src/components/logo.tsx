@@ -1,4 +1,7 @@
-type LogoProps = { className?: string; draw?: boolean };
+type LogoProps = {
+  className?: string;
+  mode?: "static" | "draw" | "nav"; // draw = loader, nav = hover effect
+};
 
 const parts = [
   {
@@ -15,21 +18,27 @@ const parts = [
   },
 ];
 
-export function Logo({ className = "h-7 w-auto", draw = false }: LogoProps) {
+export function Logo({ className = "h-7 w-auto", mode = "static" }: LogoProps) {
   return (
     <svg
-      viewBox="267 197 166 306"
-      className={`${className} ${draw ? "logo-draw" : ""}`}
+      viewBox="261 191 178 318"
+      className={`logo logo-${mode} ${className}`}
       aria-hidden="true"
     >
+      {/* the coloured shapes */}
       {parts.map((p, i) => (
         <path
-          key={i}
+          key={`f${i}`}
+          className={`logo-fill logo-fill-${i + 1}`}
           d={p.d}
           fill={p.c}
-          {...(draw ? { stroke: p.c, pathLength: 1 } : {})}
         />
       ))}
+      {/* the outlines (only for the animated versions) */}
+      {mode !== "static" &&
+        parts.map((p, i) => (
+          <path key={`l${i}`} className="logo-line" d={p.d} pathLength={1} />
+        ))}
     </svg>
   );
 }

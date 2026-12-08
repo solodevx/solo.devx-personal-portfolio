@@ -126,7 +126,7 @@ export function Breaker() {
               {security.latestNote.title}
             </p>
             <p className="mt-6 font-mono text-xs text-accent">
-              Read on Scripta{" "}
+              Read on the blog{" "}
               <span className="inline-block transition-transform group-hover:translate-x-1">
                 →
               </span>
