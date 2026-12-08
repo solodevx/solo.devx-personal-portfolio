@@ -1,0 +1,60 @@
+export type ProjectType = "Client work" | "Product" | "Lab";
+
+export type Project = {
+  slug: string; // used in the link: /work/<slug>
+  name: string;
+  summary: string;
+  type: ProjectType;
+  stack: string[];
+  year: number;
+  status: "Live" | "In progress";
+  live?: string; // ? = optional
+  repo?: string;
+  image?: string; // screenshot in /public/work/ — leave out until you have it
+};
+
+export const projects: Project[] = [
+  {
+    slug: "crowns-and-auras",
+    name: "Crowns & Auras",
+    summary: "Online store for a perfume vendor.",
+    type: "Client work",
+    stack: ["Next.js", "MongoDB", "Zod", "JWT auth"],
+    year: 2026,
+    status: "Live",
+    live: "https://crowns-and-auras.vercel.app",
+    repo: "https://github.com/solodevx/crowns-and-auras",
+  },
+  {
+    slug: "venarium",
+    name: "Venarium",
+    summary: "Kanban-style job application tracker.",
+    type: "Product",
+    stack: ["Next.js", "Better Auth", "MongoDB", "dnd-kit", "Cloudinary"],
+    year: 2026,
+    status: "Live",
+    live: "https://venarium-job-application-tracker.vercel.app",
+    repo: "https://github.com/solodevx/venarium-job-application-tracker",
+  },
+  {
+    slug: "middleman-real-estate",
+    name: "Middleman Real Estate",
+    summary: "Property listings platform for Nigerian cities.",
+    type: "Client work",
+    stack: ["Next.js", "Better Auth", "MongoDB", "Leaflet", "Cloudinary"],
+    year: 2025,
+    status: "In progress",
+    repo: "https://github.com/solodevx/middleman-real-estate",
+  },
+  {
+    slug: "gilbert-constructions",
+    name: "Gilbert Constructions",
+    summary: "Website for a Benin City construction and remodelling company.",
+    type: "Client work",
+    stack: ["Next.js", "Tailwind", "Framer Motion", "shadcn/ui"],
+    year: 2024,
+    status: "Live",
+    live: "https://www.gilbertconstructions.com.ng",
+    repo: "https://github.com/solodevx/gilbert-constructions",
+  },
+];
