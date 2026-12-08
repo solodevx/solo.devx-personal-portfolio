@@ -39,6 +39,13 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${archivo.variable} ${inter.variable} ${jetbrains.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("sdx-seen"))document.documentElement.dataset.seen="1"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="antialiased">
         <ThemeProvider>
           <Loader />

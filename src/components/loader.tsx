@@ -1,45 +1,41 @@
 "use client";
 
-import { Logo } from "./logo";
 import { useEffect, useState } from "react";
-
-// Starts fast, slows near the end: feels more natural than a constant speed
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+import { Logo } from "./logo";
 
 export function Loader() {
-  const [progress, setProgress] = useState(0); // 0 → 100
-  const [done, setDone] = useState(false); // counter finished → slide up
-  const [gone, setGone] = useState(false); // slide finished → remove it
+  const [lift, setLift] = useState(false); // curtain going up
+  const [gone, setGone] = useState(false); // removed from the page
 
-  // Run the counter
   useEffect(() => {
+    // Already seen this session? Skip it (CSS has already hidden it)
+    if (document.documentElement.dataset.seen === "1") {
+      const t = setTimeout(() => setGone(true), 0);
+      return () => clearTimeout(t);
+    }
+
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const duration = reduce ? 300 : 1400; // milliseconds
-    const start = performance.now();
-    let raf = 0;
+    let cancelled = false;
+    document.documentElement.style.overflow = "hidden"; // no scrolling while it plays
 
-    document.documentElement.style.overflow = "hidden"; // no scrolling while loading
+    // Lift when BOTH the animation has played and the fonts are ready
+    const minTime = new Promise((r) => setTimeout(r, reduce ? 300 : 2100));
+    Promise.all([minTime, document.fonts.ready]).then(() => {
+      if (cancelled) return;
+      try {
+        sessionStorage.setItem("sdx-seen", "1");
+      } catch {}
+      document.documentElement.style.overflow = "";
+      setLift(true);
+    });
 
-    const tick = (now: number) => {
-      const t = Math.min((now - start) / duration, 1);
-      setProgress(Math.round(easeOut(t) * 100));
-      if (t < 1) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        document.fonts.ready.then(() => setDone(true)); // wait for fonts
-      }
+    return () => {
+      cancelled = true;
+      document.documentElement.style.overflow = "";
     };
-    raf = requestAnimationFrame(tick);
-
-    return () => cancelAnimationFrame(raf);
   }, []);
-
-  // Give scrolling back once it starts sliding away
-  useEffect(() => {
-    if (done) document.documentElement.style.overflow = "";
-  }, [done]);
 
   if (gone) return null;
 
@@ -47,25 +43,18 @@ export function Loader() {
     <div
       role="status"
       aria-label="Loading"
-      aria-hidden={done}
+      aria-hidden={lift}
       onTransitionEnd={(e) => {
-        if (done && e.target === e.currentTarget) setGone(true);
+        if (lift && e.target === e.currentTarget) setGone(true);
       }}
-      className={`fixed inset-0 z-90 flex flex-col items-center justify-center gap-10 bg-canvas transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-        done ? "-translate-y-full" : "translate-y-0"
+      className={`loader fixed inset-0 z-90 flex flex-col items-center justify-center gap-6 bg-canvas transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        lift ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      <Logo className="h-16 w-auto animate-pulse" />
-
-      <div className="w-48">
-        <div className="h-px w-full bg-line">
-          <div className="h-px bg-accent" style={{ width: `${progress}%` }} />
-        </div>
-        <div className="mt-3 flex justify-between font-mono text-xs text-muted">
-          <span>solo.devx</span>
-          <span>{String(progress).padStart(3, "0")}%</span>
-        </div>
-      </div>
+      <Logo draw className="h-20 w-auto" />
+      <span className="loader-word font-mono text-sm tracking-[0.25em]">
+        solo.devx
+      </span>
     </div>
   );
 }

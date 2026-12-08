@@ -181,10 +181,173 @@ html.has-cursor textarea {
 
 /* ---------- Logo colours ---------- */
 :root {
-  --logo-a: #3319A4; /* light mode: violet outer pieces */
-  --logo-b: #8F7FD6;
+  --logo-a: #3319a4; /* light mode: violet outer pieces */
+  --logo-b: #8f7fd6;
 }
 .dark {
-  --logo-a: #B0A6DD; /* dark mode: lavender outer pieces (original) */
-  --logo-b: #3319A4;
+  --logo-a: #b0a6dd; /* dark mode: lavender outer pieces (original) */
+  --logo-b: #3319a4;
+}
+
+/* ---------- Inverted band (Experience + Certificates) ---------- */
+/* In light mode the band is dark... */
+.band {
+  --canvas: #07060c;
+  --surface: #120d26;
+  --fg: #ece9fb;
+  --muted: #8f87b8;
+  --accent: #b0a6dd;
+  --tint: rgba(176, 166, 221, 0.12);
+  --line: rgba(236, 233, 251, 0.12);
+  background: var(--canvas);
+  color: var(--fg);
+}
+/* ...and in dark mode the band is light */
+.dark .band {
+  --canvas: #f6f4fb;
+  --surface: #ffffff;
+  --fg: #120d24;
+  --muted: #5d5680;
+  --accent: #3319a4;
+  --tint: #d9d3f1;
+  --line: rgba(18, 13, 36, 0.12);
+}
+
+/* Git log "typing": each line is revealed left to right in steps, like a terminal */
+.type-line {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.7s steps(28, end);
+}
+.is-visible .type-line {
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-line {
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* ---------- Breaker ---------- */
+.scatter {
+  --s: inherit;
+  transform: translate(
+      calc(var(--dx) * var(--s, 0)),
+      calc(var(--dy) * var(--s, 0))
+    )
+    rotate(calc(var(--r) * var(--s, 0) * 1deg));
+  opacity: calc(1 - var(--s, 0) * 0.85);
+  will-change: transform;
+}
+
+/* Quick glitch every few seconds: colour split + jolt */
+@keyframes glitch {
+  0%,
+  90%,
+  100% {
+    text-shadow: none;
+    transform: none;
+  }
+  92% {
+    text-shadow:
+      4px 0 #ff4d6d,
+      -4px 0 var(--accent);
+    transform: translateX(-3px);
+  }
+  94% {
+    text-shadow:
+      -4px 0 #ff4d6d,
+      4px 0 var(--accent);
+    transform: translateX(3px) skewX(-8deg);
+  }
+  96% {
+    text-shadow:
+      2px 0 #ff4d6d,
+      -2px 0 var(--accent);
+    transform: none;
+  }
+}
+.glitch {
+  animation: glitch 4s infinite;
+}
+
+/* ---------- Tools strip ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 35s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch,
+  .marquee-track {
+    animation: none;
+  }
+  .scatter {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Loader ---------- */
+html[data-seen="1"] .loader {
+  display: none;
+}
+
+/* Logo draws its outline, then fills in */
+.logo-draw path {
+  stroke-width: 8;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation:
+    logo-draw 1.1s ease-in-out forwards,
+    logo-fill 0.5s ease 0.9s forwards;
+}
+.logo-draw path:nth-child(2) {
+  animation-delay: 0.15s, 1.05s;
+}
+.logo-draw path:nth-child(3) {
+  animation-delay: 0.3s, 1.2s;
+}
+
+@keyframes logo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes logo-fill {
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+}
+
+.loader-word {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: word-in 0.5s ease 1.4s forwards;
+}
+@keyframes word-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-draw path,
+  .loader-word {
+    animation: none;
+    fill-opacity: 1;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
 }
