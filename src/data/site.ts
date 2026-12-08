@@ -1,10 +1,10 @@
 export const site = {
   name: "Solomon Isu",
-  email: "", // ← your public email
+  email: "", // ← add a public email whenever you want one shown
   socials: [
     { label: "GitHub", href: "https://github.com/solodevx" },
-    { label: "LinkedIn", href: "" }, // ← your LinkedIn URL
-    { label: "X", href: "" }, // ← your X URL
-    { label: "Instagram", href: "" }, // ← if you want it
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/chukwunnoso-isu/" },
+    { label: "X", href: "https://x.com/_solodevx" },
+    { label: "Threads", href: "https://www.threads.com/@solodevx" },
   ],
 };
