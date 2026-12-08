@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { modeStore, useMode } from "@/lib/mode-store";
 
 /* ---------- Live Lagos clock ---------- */
 // Ticks every 10s; shows "--:--" on the server so server & browser HTML match
@@ -34,13 +35,8 @@ function LagosClock() {
 
 /* ---------- BUILD | BREAK switch ---------- */
 function ModeSwitch() {
-  const [mode, setMode] = useState<"build" | "break">("build");
-  const pick = (m: "build" | "break") => setMode(m);
-
-  // After each change, write the mode onto <html> (the X-ray effect will read it later)
-  useEffect(() => {
-    document.documentElement.dataset.mode = mode;
-  }, [mode]);
+  const mode = useMode();
+  const current = mode === "break" ? "break" : "build";
   return (
     <div
       role="group"
@@ -51,10 +47,10 @@ function ModeSwitch() {
         <button
           key={m}
           type="button"
-          onClick={() => pick(m)}
-          aria-pressed={mode === m}
+          onClick={() => modeStore.set(m)}
+          aria-pressed={current === m}
           className={`rounded-full px-3 py-1.5 uppercase transition-colors ${
-            mode === m ? "bg-fg text-canvas" : "text-muted hover:text-fg"
+            current === m ? "bg-fg text-canvas" : "text-muted hover:text-fg"
           }`}
         >
           {m}

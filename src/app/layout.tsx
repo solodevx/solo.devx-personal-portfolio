@@ -5,6 +5,7 @@ import { Nav } from "@/components/nav";
 import { Cursor } from "@/components/cursor";
 import "./globals.css";
 import { Footer } from "@/components/footer";
+import { Chat } from "@/components/chat";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -45,6 +46,7 @@ export default function RootLayout({
           <Nav />
           {children}
           <Footer />
+          <Chat />
         </ThemeProvider>
       </body>
     </html>

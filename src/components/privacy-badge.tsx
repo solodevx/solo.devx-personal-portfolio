@@ -50,7 +50,7 @@ export function PrivacyBadge() {
         <div
           role="dialog"
           aria-label="Privacy check"
-          className="absolute bottom-11 left-0 z-20 w-72 rounded-card border border-line bg-surface p-5 shadow-2xl"
+          className="absolute left-0 top-11 z-30 w-72 rounded-card border border-line bg-surface p-5 shadow-2xl"
         >
           <p className="mb-3 font-mono text-[11px] tracking-[0.15em] text-accent">
             PRIVACY CHECK

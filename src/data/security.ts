@@ -1,3 +1,4 @@
+// Content for the Breaker section ("I break things on purpose")
 export const security = {
   learning: [
     "OWASP Top 10: how web apps get attacked",
@@ -7,21 +8,7 @@ export const security = {
   ],
   labs: { count: 0, platform: "TryHackMe" }, // ← your real number + platform
   latestNote: {
-    title: "Why a web developer started breaking things", // ← becomes a Scripta post
+    title: "Why a web developer started breaking things",
     href: "/blog",
   },
 };
-
-export const tools = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Tailwind CSS",
-  "MongoDB",
-  "Node.js",
-  "Better Auth",
-  "Cloudinary",
-  "Figma",
-  "Linux",
-  "Git",
-];

@@ -165,20 +165,6 @@ html.has-cursor textarea {
   }
 }
 
-/* Fade the avatar's edges into the background */
-.avatar-fade {
-  -webkit-mask-image: radial-gradient(
-    ellipse 70% 75% at 50% 42%,
-    #000 55%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 70% 75% at 50% 42%,
-    #000 55%,
-    transparent 100%
-  );
-}
-
 /* ---------- Logo colours ---------- */
 :root {
   --logo-a: #3319a4; /* light mode: violet outer pieces */
@@ -282,6 +268,9 @@ html.has-cursor textarea {
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
+}
+.marquee-reverse {
+  animation-direction: reverse; /* second row slides the other way */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -405,8 +394,164 @@ html.has-cursor textarea {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 10%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%);
   mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+}
+
+/* ---------- Chat button ---------- */
+.chat-btn {
+  filter: drop-shadow(
+    0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)
+  );
+}
+
+/* ---------- About: words light up on scroll ---------- */
+.about-word {
+  /* word i lights up once progress x total words passes i */
+  opacity: clamp(0.18, calc(var(--p, 0) * var(--n) - var(--i)), 1);
+  transition: opacity 0.15s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-word {
+    opacity: 1;
+  }
+}
+
+/* ---------- Hide the normal scrollbar (scroll rail replaces it) ---------- */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Break console (matrix, blended) ---------- */
+:root {
+  --xr-red: #c2183c;
+  --xr-green: #0f6e56;
+  --xr-bg: color-mix(in srgb, var(--fg) 5%, transparent);
+}
+.dark {
+  --xr-red: #ff6b81;
+  --xr-green: #5dcaa5;
+  --xr-bg: rgba(10, 8, 20, 0.45);
+}
+
+.xr-panel {
+  position: absolute;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--xr-bg), transparent 95%);
+  /* melt the top and bottom into the page: no hard box */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 7%,
+    #000 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 7%,
+    #000 78%,
+    transparent 100%
+  );
+  animation: xr-in 0.5s ease forwards;
+}
+.xr-panel.is-broken {
+  color: var(--xr-red);
+}
+.xr-panel.is-fixed {
+  color: var(--xr-green);
+  animation:
+    xr-in 0.5s ease forwards,
+    xr-out 0.8s ease 4s forwards; /* fades away after the fix */
+}
+
+/* border only at two corners */
+.xr-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: currentColor;
+  opacity: 0.45;
+}
+.xr-corner-tr {
+  top: 10px;
+  right: 0;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+.xr-corner-bl {
+  bottom: 18%;
+  left: 0;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+
+/* faint falling glyphs */
+.xr-rain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px;
+  opacity: 0.13;
+  pointer-events: none;
+}
+.xr-rain pre {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.25;
+  animation: xr-rain 6s linear infinite;
+}
+
+/* each line types itself in, top to bottom */
+.xr-line {
+  clip-path: inset(0 100% 0 0);
+  text-shadow: 0 0 8px currentColor;
+  animation: xr-type 0.5s steps(26, end) forwards;
+}
+
+@keyframes xr-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes xr-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes xr-rain {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes xr-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xr-rain pre {
+    animation: none;
+  }
+  .xr-line {
+    animation: none;
+    clip-path: none;
+  }
+}
+
+/* sections land below the fixed nav when jumped to */
+section[id] {
+  scroll-margin-top: 4rem;
 }
