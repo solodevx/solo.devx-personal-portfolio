@@ -25,15 +25,24 @@ const copy: Record<Side, { text: string; cta: string; href: string }> = {
   },
 };
 
-// Each letter is its own box so physics can move it
-function Letters({ text }: { text: string }) {
+// Each letter is its own box so physics can move it.
+// The LETTERS are the only things you can click (not the space around them).
+function Letters({
+  text,
+  onActivate,
+}: {
+  text: string;
+  onActivate: () => void;
+}) {
   return (
     <>
       {text.split("").map((ch, i) => (
         <span
           key={i}
           data-letter
-          className="inline-block will-change-transform"
+          data-cursor
+          onClick={onActivate}
+          className="pointer-events-auto inline-block will-change-transform"
         >
           {ch}
         </span>
@@ -42,7 +51,7 @@ function Letters({ text }: { text: string }) {
   );
 }
 
-/* ---------- Matrix console ---------- */
+/* ---------- Matrix console (behind the avatar) ---------- */
 const breakLog = [
   "> runtime.exec('break')",
   "TypeError: Cannot read properties of undefined (reading 'layout')",
@@ -62,7 +71,6 @@ const fixLog = [
   "Fixed. Nothing to see here.",
 ];
 
-// Same "random" glyphs on every render (pure function, no Math.random)
 const GLYPHS = "01ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ<>/{}=+*#";
 const glyphAt = (i: number) => {
   let h = Math.imul(i + 7, 2654435761);
@@ -79,9 +87,8 @@ function Console({ mode }: { mode: "break" | "fixed" }) {
     <div
       key={mode}
       role="status"
-      className={`xr-panel ${mode === "fixed" ? "is-fixed" : "is-broken"} absolute left-6 top-20 z-40 h-[min(60svh,26rem)] w-[min(62vw,13rem)] md:left-10 md:top-24 md:h-[min(70svh,30rem)] md:w-60`}
+      className={`xr-panel ${mode === "fixed" ? "is-fixed" : "is-broken"}`}
     >
-      {/* faint matrix rain behind the text */}
       <div aria-hidden="true" className="xr-rain">
         {rainColumns.map((col, i) => (
           <pre
@@ -95,12 +102,9 @@ function Console({ mode }: { mode: "break" | "fixed" }) {
           </pre>
         ))}
       </div>
-
-      {/* border only in a couple of places */}
       <span aria-hidden="true" className="xr-corner xr-corner-tr" />
       <span aria-hidden="true" className="xr-corner xr-corner-bl" />
-
-      <div className="relative flex flex-col gap-2.5 p-4 font-mono text-[11px] leading-relaxed">
+      <div className="relative flex flex-col gap-2.5 p-5 font-mono text-[11px] leading-relaxed">
         {log.map((line, i) => (
           <p
             key={line}
@@ -122,7 +126,7 @@ export function Hero() {
   const mode = useMode();
   const c = copy[side];
 
-  // Physics: when broken, letters fall and pile up; when fixed, they fly home
+  // Physics: when broken, letters fall and land on things; when fixed, they fly home
   useEffect(() => {
     const section = ref.current;
     if (!section) return;
@@ -145,6 +149,8 @@ export function Hero() {
     import("matter-js").then(({ default: Matter }) => {
       if (cancelled) return;
       const { Engine, Bodies, Composite, Body } = Matter;
+      type Solid = ReturnType<typeof Bodies.rectangle>;
+
       const box = section.getBoundingClientRect();
       const W = box.width;
       const H = box.height;
@@ -159,7 +165,7 @@ export function Hero() {
         Bodies.rectangle(W + t / 2, H / 2, t, H * 3, { isStatic: true }),
       ]);
 
-      // the avatar is solid: letters land on and around him
+      // the avatar is solid
       const av = section.querySelector<HTMLElement>("[data-avatar]");
       if (av) {
         const r = av.getBoundingClientRect();
@@ -167,16 +173,59 @@ export function Hero() {
           engine.world,
           Bodies.rectangle(
             r.left - box.left + r.width / 2,
-            r.top - box.top + r.height * 0.62,
-            r.width * 0.5,
-            r.height * 0.76,
+            r.top - box.top + r.height * 0.66,
+            r.width * 0.46,
+            r.height * 0.68,
             {
               isStatic: true,
-              chamfer: { radius: 60 },
+              friction: 0, // slippery: letters slide off his shoulders instead of getting stuck
+              chamfer: { radius: 80 },
             },
           ),
         );
       }
+
+      // Solid page elements that can move or change size:
+      // the bottom text, the button, and the scroll rail.
+      // Re-measured a few times a second; if one grows (2 → 3 lines),
+      // its solid box grows too and pushes the letters sitting on it.
+      const solids = new Map<string, Solid>();
+      const syncSolid = (key: string, el: Element | null) => {
+        const b = section.getBoundingClientRect();
+        const r = el?.getBoundingClientRect();
+        const old = solids.get(key);
+        if (!r || r.width === 0 || r.height === 0) {
+          if (old) {
+            Composite.remove(engine.world, old);
+            solids.delete(key);
+          }
+          return;
+        }
+        const x = r.left - b.left + r.width / 2;
+        const y = r.top - b.top + r.height / 2;
+        if (old) {
+          const ow = old.bounds.max.x - old.bounds.min.x;
+          const oh = old.bounds.max.y - old.bounds.min.y;
+          const same =
+            Math.abs(ow - r.width) < 1 &&
+            Math.abs(oh - r.height) < 1 &&
+            Math.abs(old.position.x - x) < 1 &&
+            Math.abs(old.position.y - y) < 1;
+          if (same) return;
+          Composite.remove(engine.world, old);
+        }
+        const body = Bodies.rectangle(x, y, r.width, r.height, {
+          isStatic: true,
+        });
+        Composite.add(engine.world, body);
+        solids.set(key, body);
+      };
+      const syncAll = () => {
+        syncSolid("copy", section.querySelector("[data-solid='copy']"));
+        syncSolid("cta", section.querySelector("[data-solid='cta']"));
+        syncSolid("rail", document.querySelector("[data-rail]"));
+      };
+      syncAll();
 
       // one physics body per letter, starting exactly where the letter is
       const items = letters.map((el) => {
@@ -202,8 +251,10 @@ export function Hero() {
       );
 
       let raf = 0;
+      let frame = 0;
       let last = performance.now();
       const tick = (now: number) => {
+        if (++frame % 8 === 0) syncAll(); // ~7 times a second
         Engine.update(engine, Math.min(now - last, 32));
         last = now;
         for (const { el, body, cx, cy } of items) {
@@ -223,6 +274,15 @@ export function Hero() {
       stop();
     };
   }, [mode]);
+
+  const buildIt = () => {
+    setSide("build");
+    modeStore.set("build");
+  };
+  const breakIt = () => {
+    setSide("break");
+    modeStore.set("break");
+  };
 
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
@@ -247,35 +307,41 @@ export function Hero() {
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="hero-bg relative flex min-h-svh flex-col overflow-hidden px-6 pb-8 pt-24 md:block md:px-10"
+      className="hero-bg relative flex min-h-[100svh] select-none flex-col overflow-hidden px-6 pb-8 pt-24 md:block md:px-10"
     >
-      {/* BUILD IT. (click = build) */}
-      <button
-        type="button"
-        onClick={() => {
-          setSide("build");
-          modeStore.set("build");
-        }}
-        className="relative z-20 self-start text-left md:absolute md:left-[6%] md:top-[28%]"
-      >
+      {/* Layers, back to front: console 10 · avatar 20 · bottom text 30 · letters 40 */}
+
+      {mode !== "build" && <Console mode={mode} />}
+
+      {/* BUILD IT. — only the letters are clickable */}
+      <div className="pointer-events-none relative z-40 self-start text-left md:absolute md:left-[6%] md:top-[28%]">
+        {/* keyboard / screen-reader version of the same action */}
+        <button
+          type="button"
+          onClick={buildIt}
+          className="sr-only focus:not-sr-only"
+        >
+          Build it
+        </button>
         <span
-          className={`hero-label mb-3 block font-mono text-xs tracking-widest ${side === "build" ? "is-on" : ""}`}
+          className={`hero-label mb-3 block font-mono text-xs tracking-[0.1em] ${side === "build" ? "is-on" : ""}`}
         >
           01 — THE BUILDER
         </span>
         <span
+          aria-hidden="true"
           className={`hero-word headline block text-[clamp(3.5rem,8.5vw,10rem)] ${side === "build" ? "is-on" : ""}`}
         >
-          <Letters text="BUILD" />
+          <Letters text="BUILD" onActivate={buildIt} />
           <br />
-          <Letters text="IT." />
+          <Letters text="IT." onActivate={buildIt} />
         </span>
-      </button>
+      </div>
 
       {/* Avatar */}
       <div
         data-avatar
-        className="relative z-25 mx-auto my-4 w-[min(70vw,300px)] md:absolute md:bottom-[14%] md:left-1/2 md:my-0 md:w-[min(30vw,420px)] md:-translate-x-1/2"
+        className="pointer-events-none relative z-20 mx-auto my-4 w-[min(70vw,300px)] md:absolute md:bottom-[14%] md:left-1/2 md:my-0 md:w-[min(30vw,420px)] md:-translate-x-1/2"
       >
         <Image
           src="/avatar/avatar-placeholder.webp"
@@ -295,35 +361,34 @@ export function Hero() {
         />
       </div>
 
-      {/* BREAK IT. (click = break) */}
-      <button
-        type="button"
-        onClick={() => {
-          setSide("break");
-          modeStore.set("break");
-        }}
-        className="relative z-20 self-end text-right md:absolute md:right-[6%] md:top-[34%]"
-      >
+      {/* BREAK IT. — only the letters are clickable */}
+      <div className="pointer-events-none relative z-40 self-end text-right md:absolute md:right-[6%] md:top-[34%]">
+        <button
+          type="button"
+          onClick={breakIt}
+          className="sr-only focus:not-sr-only"
+        >
+          Break it
+        </button>
         <span
-          className={`hero-label mb-3 block font-mono text-xs tracking-widest ${side === "break" ? "is-on" : ""}`}
+          className={`hero-label mb-3 block font-mono text-xs tracking-[0.1em] ${side === "break" ? "is-on" : ""}`}
         >
           02 — THE BREAKER
         </span>
         <span
+          aria-hidden="true"
           className={`hero-word headline block text-[clamp(3.5rem,8.5vw,10rem)] ${side === "break" ? "is-on" : ""}`}
         >
-          <Letters text="BREAK" />
+          <Letters text="BREAK" onActivate={breakIt} />
           <br />
-          <Letters text="IT." />
+          <Letters text="IT." onActivate={breakIt} />
         </span>
-      </button>
+      </div>
 
-      {mode !== "build" && <Console mode={mode} />}
-
-      {/* Bottom text + button */}
+      {/* Bottom text + button (both solid: letters land on them) */}
       <div className="relative z-30 mt-auto flex flex-col gap-5 pt-8 md:absolute md:inset-x-10 md:bottom-8 md:flex-row md:items-end md:justify-between md:pt-0">
-        <div className="max-w-sm">
-          <p className="mb-2 font-mono text-[11px] tracking-widest text-accent">
+        <div data-solid="copy" className="max-w-sm">
+          <p className="mb-2 font-mono text-[11px] tracking-[0.1em] text-accent">
             SOLOMON ISU · SOLO.DEVX
           </p>
           <p aria-live="polite" className="text-[15px] leading-relaxed">
@@ -331,6 +396,7 @@ export function Hero() {
           </p>
         </div>
         <Link
+          data-solid="cta"
           href={c.href}
           className="inline-flex w-fit items-center whitespace-nowrap rounded-full border border-line bg-tint px-5 py-3.5 text-sm font-medium"
         >

@@ -27,7 +27,6 @@ export function ScrollRail() {
         const el = document.getElementById(s.id);
         if (el && el.getBoundingClientRect().top <= mid) idx = i;
       });
-      // at the very bottom, the footer is active
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 4
@@ -62,8 +61,9 @@ export function ScrollRail() {
 
   return (
     <nav
+      data-rail
       aria-label="Sections"
-      className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex lg:right-8"
+      className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex lg:right-4"
     >
       {sections.map((s, i) => (
         <button
@@ -72,9 +72,8 @@ export function ScrollRail() {
           onClick={() => go(s)}
           aria-label={`Go to ${s.label}`}
           aria-current={active === i ? "true" : undefined}
-          className="group relative flex h-4 w-8 items-center justify-center"
+          className="group flex h-4 w-8 items-center justify-center"
         >
-          {/* the tick: centred, longer + accent when active */}
           <span
             className={`h-px transition-all duration-300 ${
               active === i
@@ -82,10 +81,6 @@ export function ScrollRail() {
                 : "w-3 bg-muted/50 group-hover:w-5 group-hover:bg-fg"
             }`}
           />
-          {/* section name on hover */}
-          <span className="pointer-events-none absolute right-10 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.15em] text-muted opacity-0 transition-opacity group-hover:opacity-100">
-            {s.label}
-          </span>
         </button>
       ))}
     </nav>
