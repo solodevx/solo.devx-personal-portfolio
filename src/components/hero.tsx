@@ -168,35 +168,7 @@ export function Hero() {
         Bodies.rectangle(W + t / 2, H / 2, t, H * 3, { isStatic: true }),
       ]);
 
-      // The avatar is solid: a circle for his head, sloped shoulders below.
-      // Slippery, so letters hit him, tumble and slide off.
-      const av = section.querySelector<HTMLElement>("[data-avatar]");
-      if (av) {
-        const r = av.getBoundingClientRect();
-        const ax = r.left - box.left;
-        const ay = r.top - box.top;
-        const head = Bodies.circle(
-          ax + r.width * 0.47,
-          ay + r.height * 0.27,
-          r.width * 0.17,
-          {
-            isStatic: true,
-            friction: 0.02,
-          },
-        );
-        const shoulders = Bodies.trapezoid(
-          ax + r.width * 0.5,
-          ay + r.height * 0.74,
-          r.width * 0.96,
-          r.height * 0.52,
-          0.28,
-          {
-            isStatic: true,
-            friction: 0.02,
-          },
-        );
-        Composite.add(engine.world, [head, shoulders]);
-      }
+      // The avatar is NOT solid: letters fall straight through him (they are drawn in front of him).
 
       // Solid page elements that can move or change size:
       // the bottom text, the button, and the scroll rail.
@@ -322,7 +294,7 @@ export function Hero() {
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="hero-bg relative flex min-h-svh select-none flex-col overflow-hidden px-6 pb-8 pt-24 md:block md:px-10"
+      className="hero-bg relative flex min-h-[100svh] select-none flex-col overflow-hidden px-6 pb-8 pt-24 md:block md:px-10"
     >
       {/* Layers, back to front: console 10 · avatar 20 · bottom text 30 · letters 40 */}
 
@@ -339,7 +311,7 @@ export function Hero() {
           Build it
         </button>
         <span
-          className={`hero-label mb-3 block font-mono text-xs tracking-widest ${side === "build" ? "is-on" : ""}`}
+          className={`hero-label mb-3 block font-mono text-xs tracking-[0.1em] ${side === "build" ? "is-on" : ""}`}
         >
           01 — THE BUILDER
         </span>
@@ -379,7 +351,7 @@ export function Hero() {
           Break it
         </button>
         <span
-          className={`hero-label mb-3 block font-mono text-xs tracking-widest ${side === "break" ? "is-on" : ""}`}
+          className={`hero-label mb-3 block font-mono text-xs tracking-[0.1em] ${side === "break" ? "is-on" : ""}`}
         >
           02 — THE BREAKER
         </span>
@@ -404,7 +376,7 @@ export function Hero() {
       {/* Bottom text + button (both solid: letters land on them) */}
       <div className="relative z-30 mt-auto flex flex-col gap-5 pt-8 md:absolute md:inset-x-10 md:bottom-8 md:flex-row md:items-end md:justify-between md:pt-0">
         <div data-solid="copy" className="max-w-sm">
-          <p className="mb-2 font-mono text-[11px] tracking-widest text-accent">
+          <p className="mb-2 font-mono text-[11px] tracking-[0.1em] text-accent">
             SOLOMON ISU · SOLO.DEVX
           </p>
           <p aria-live="polite" className="text-[15px] leading-relaxed">
