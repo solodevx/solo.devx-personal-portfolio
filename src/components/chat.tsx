@@ -2,36 +2,23 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { HiOutlineChatBubbleOvalLeftEllipsis } from "react-icons/hi2";
 
 type Msg = { from: "you" | "bot"; text: string };
 
-// Ready answers until the real AI is connected
 const starters = [
-  {
-    q: "What do you build?",
-    a: "Websites and web apps (online stores, business sites, dashboards) with Next.js, React and Tailwind. The Work section shows real ones.",
-  },
-  {
-    q: "Are you available for work?",
-    a: "Yes. I take freelance projects through solo.devx Studio. Tell me about your project on the Studio page and I'll come back with a plan and a quote.",
-  },
-  {
-    q: "What's your stack?",
-    a: "Next.js, React, TypeScript, Tailwind, MongoDB, Better Auth and Cloudinary, deployed on Vercel. I'm also learning cybersecurity so I can test what I build.",
-  },
-  {
-    q: "How do I start a project?",
-    a: "Go to the Studio page and request a quote: a short form about your idea, budget and timeline.",
-  },
+  "What do you build?",
+  "Are you available for work?",
+  "What's your stack?",
+  "How do I start a project?",
 ];
-const fallback =
-  "My AI brain goes live soon. For now, try one of the questions below, or reach me through the contact form.";
 
 export function Chat() {
   const [open, setOpen] = useState(false);
   const [hint, setHint] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -57,25 +44,56 @@ export function Chat() {
   // Keep the newest message in view
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [msgs]);
+  }, [msgs, busy]);
 
-  const ask = (q: string) => {
+  const ask = async (q: string) => {
     const clean = q.trim();
-    if (!clean) return;
-    const hit = starters.find((s) => s.q.toLowerCase() === clean.toLowerCase());
-    setMsgs((m) => [
-      ...m,
-      { from: "you", text: clean },
-      { from: "bot", text: hit ? hit.a : fallback },
-    ]);
+    if (!clean || busy) return;
+    const next: Msg[] = [...msgs, { from: "you", text: clean }];
+    setMsgs(next);
     setText("");
+    setBusy(true);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          // last 12 messages only, in Gemini's format
+          messages: next
+            .slice(-12)
+            .map((m) => ({
+              role: m.from === "you" ? "user" : "model",
+              text: m.text,
+            })),
+        }),
+      });
+      const data = await res.json();
+      setMsgs((m) => [
+        ...m,
+        {
+          from: "bot",
+          text: data.reply ?? data.error ?? "Something went wrong.",
+        },
+      ]);
+    } catch {
+      setMsgs((m) => [
+        ...m,
+        {
+          from: "bot",
+          text: "I couldn't connect. Check your internet and try again.",
+        },
+      ]);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
     <>
       {/* Floating button */}
       {!open && (
-        <div className="fixed bottom-10 right-6 z-70 flex items-center gap-3">
+        <div className="fixed bottom-10 right-6 z-70 flex items-center gap-3 md:right-10">
           {hint && (
             <button
               type="button"
@@ -83,7 +101,7 @@ export function Chat() {
                 setOpen(true);
                 setHint(false);
               }}
-              className="hidden rounded-full border border-line bg-surface px-4 py-2 text-sm shadow-xl sm:block"
+              className="hidden rounded-full border border-line bg-canvas/80 px-4 py-2 text-sm text-fg backdrop-blur-md sm:block"
             >
               Hi! How can I help?
             </button>
@@ -95,19 +113,9 @@ export function Chat() {
               setOpen(true);
               setHint(false);
             }}
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl transition-transform hover:scale-105"
+            className="chat-btn text-accent transition-transform duration-300 hover:scale-110"
           >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-            </svg>
+            <HiOutlineChatBubbleOvalLeftEllipsis className="h-9 w-9" />
           </button>
         </div>
       )}
@@ -132,7 +140,6 @@ export function Chat() {
           </div>
 
           <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col overflow-hidden px-6 pb-8">
-            {/* Messages, or the intro if empty */}
             <div className="flex-1 overflow-y-auto">
               {msgs.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
@@ -154,11 +161,11 @@ export function Chat() {
                   </p>
                 </div>
               ) : (
-                <ul className="flex flex-col gap-4 py-4">
+                <ul aria-live="polite" className="flex flex-col gap-4 py-4">
                   {msgs.map((m, i) => (
                     <li
                       key={i}
-                      className={`max-w-[85%] rounded-card px-4 py-3 text-sm leading-relaxed ${
+                      className={`max-w-[85%] whitespace-pre-wrap rounded-card px-4 py-3 text-sm leading-relaxed ${
                         m.from === "you"
                           ? "self-end bg-brand text-white"
                           : "self-start border border-line bg-surface"
@@ -167,12 +174,18 @@ export function Chat() {
                       {m.text}
                     </li>
                   ))}
+                  {busy && (
+                    <li className="self-start rounded-card border border-line bg-surface px-4 py-3 text-sm text-muted">
+                      <span className="chat-typing" aria-label="Typing">
+                        •••
+                      </span>
+                    </li>
+                  )}
                   <div ref={endRef} />
                 </ul>
               )}
             </div>
 
-            {/* Input */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -191,22 +204,23 @@ export function Chat() {
               />
               <button
                 type="submit"
-                className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white"
+                disabled={busy || !text.trim()}
+                className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
               >
                 Send
               </button>
             </form>
 
-            {/* Starter questions */}
             <div className="mt-4 flex flex-wrap justify-center gap-2">
-              {starters.map((s) => (
+              {starters.map((q) => (
                 <button
-                  key={s.q}
+                  key={q}
                   type="button"
-                  onClick={() => ask(s.q)}
-                  className="rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-fg"
+                  disabled={busy}
+                  onClick={() => ask(q)}
+                  className="rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-fg disabled:opacity-50"
                 >
-                  {s.q}
+                  {q}
                 </button>
               ))}
             </div>

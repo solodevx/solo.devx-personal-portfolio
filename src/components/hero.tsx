@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { modeStore, useMode } from "@/lib/mode-store";
+import { AvatarTurn } from "./avatar-turn";
 
 type Side = "mid" | "build" | "break";
 
@@ -30,9 +30,11 @@ const copy: Record<Side, { text: string; cta: string; href: string }> = {
 function Letters({
   text,
   onActivate,
+  onHover,
 }: {
   text: string;
   onActivate: () => void;
+  onHover: () => void;
 }) {
   return (
     <>
@@ -42,6 +44,7 @@ function Letters({
           data-letter
           data-cursor
           onClick={onActivate}
+          onPointerEnter={onHover}
           className="pointer-events-auto inline-block will-change-transform"
         >
           {ch}
@@ -165,24 +168,34 @@ export function Hero() {
         Bodies.rectangle(W + t / 2, H / 2, t, H * 3, { isStatic: true }),
       ]);
 
-      // the avatar is solid
+      // The avatar is solid: a circle for his head, sloped shoulders below.
+      // Slippery, so letters hit him, tumble and slide off.
       const av = section.querySelector<HTMLElement>("[data-avatar]");
       if (av) {
         const r = av.getBoundingClientRect();
-        Composite.add(
-          engine.world,
-          Bodies.rectangle(
-            r.left - box.left + r.width / 2,
-            r.top - box.top + r.height * 0.66,
-            r.width * 0.46,
-            r.height * 0.68,
-            {
-              isStatic: true,
-              friction: 0, // slippery: letters slide off his shoulders instead of getting stuck
-              chamfer: { radius: 80 },
-            },
-          ),
+        const ax = r.left - box.left;
+        const ay = r.top - box.top;
+        const head = Bodies.circle(
+          ax + r.width * 0.47,
+          ay + r.height * 0.27,
+          r.width * 0.17,
+          {
+            isStatic: true,
+            friction: 0.02,
+          },
         );
+        const shoulders = Bodies.trapezoid(
+          ax + r.width * 0.5,
+          ay + r.height * 0.74,
+          r.width * 0.96,
+          r.height * 0.52,
+          0.28,
+          {
+            isStatic: true,
+            friction: 0.02,
+          },
+        );
+        Composite.add(engine.world, [head, shoulders]);
       }
 
       // Solid page elements that can move or change size:
@@ -291,6 +304,8 @@ export function Hero() {
     const y = (e.clientY - r.top) / r.height;
     ref.current.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
     ref.current.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+    // On a letter, that letter's word stays lit (wherever it has fallen)
+    if ((e.target as Element).closest("[data-letter]")) return;
     const next: Side = x < 0.4 ? "build" : x > 0.6 ? "break" : "mid";
     if (next !== side) setSide(next);
   };
@@ -307,7 +322,7 @@ export function Hero() {
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="hero-bg relative flex min-h-[100svh] select-none flex-col overflow-hidden px-6 pb-8 pt-24 md:block md:px-10"
+      className="hero-bg relative flex min-h-svh select-none flex-col overflow-hidden px-6 pb-8 pt-24 md:block md:px-10"
     >
       {/* Layers, back to front: console 10 · avatar 20 · bottom text 30 · letters 40 */}
 
@@ -324,7 +339,7 @@ export function Hero() {
           Build it
         </button>
         <span
-          className={`hero-label mb-3 block font-mono text-xs tracking-[0.1em] ${side === "build" ? "is-on" : ""}`}
+          className={`hero-label mb-3 block font-mono text-xs tracking-widest ${side === "build" ? "is-on" : ""}`}
         >
           01 — THE BUILDER
         </span>
@@ -332,33 +347,26 @@ export function Hero() {
           aria-hidden="true"
           className={`hero-word headline block text-[clamp(3.5rem,8.5vw,10rem)] ${side === "build" ? "is-on" : ""}`}
         >
-          <Letters text="BUILD" onActivate={buildIt} />
+          <Letters
+            text="BUILD"
+            onActivate={buildIt}
+            onHover={() => setSide("build")}
+          />
           <br />
-          <Letters text="IT." onActivate={buildIt} />
+          <Letters
+            text="IT."
+            onActivate={buildIt}
+            onHover={() => setSide("build")}
+          />
         </span>
       </div>
 
       {/* Avatar */}
       <div
         data-avatar
-        className="pointer-events-none relative z-20 mx-auto my-4 w-[min(70vw,300px)] md:absolute md:bottom-[14%] md:left-1/2 md:my-0 md:w-[min(30vw,420px)] md:-translate-x-1/2"
+        className="pointer-events-none relative z-20 mx-auto my-4 w-[min(82vw,380px)] md:absolute md:bottom-[11%] md:left-1/2 md:my-0 md:w-[min(34vw,480px)] md:-translate-x-1/2"
       >
-        <Image
-          src="/avatar/avatar-placeholder.webp"
-          alt="3D avatar of Solomon"
-          width={960}
-          height={1200}
-          priority
-          className="h-auto w-full"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 5%, #000 65%, transparent 100%)",
-            WebkitMaskComposite: "source-in",
-            maskImage:
-              "linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 5%, #000 65%, transparent 100%)",
-            maskComposite: "intersect",
-          }}
-        />
+        <AvatarTurn className="avatar-fade-bottom h-auto w-full" />
       </div>
 
       {/* BREAK IT. — only the letters are clickable */}
@@ -371,7 +379,7 @@ export function Hero() {
           Break it
         </button>
         <span
-          className={`hero-label mb-3 block font-mono text-xs tracking-[0.1em] ${side === "break" ? "is-on" : ""}`}
+          className={`hero-label mb-3 block font-mono text-xs tracking-widest ${side === "break" ? "is-on" : ""}`}
         >
           02 — THE BREAKER
         </span>
@@ -379,16 +387,24 @@ export function Hero() {
           aria-hidden="true"
           className={`hero-word headline block text-[clamp(3.5rem,8.5vw,10rem)] ${side === "break" ? "is-on" : ""}`}
         >
-          <Letters text="BREAK" onActivate={breakIt} />
+          <Letters
+            text="BREAK"
+            onActivate={breakIt}
+            onHover={() => setSide("break")}
+          />
           <br />
-          <Letters text="IT." onActivate={breakIt} />
+          <Letters
+            text="IT."
+            onActivate={breakIt}
+            onHover={() => setSide("break")}
+          />
         </span>
       </div>
 
       {/* Bottom text + button (both solid: letters land on them) */}
       <div className="relative z-30 mt-auto flex flex-col gap-5 pt-8 md:absolute md:inset-x-10 md:bottom-8 md:flex-row md:items-end md:justify-between md:pt-0">
         <div data-solid="copy" className="max-w-sm">
-          <p className="mb-2 font-mono text-[11px] tracking-[0.1em] text-accent">
+          <p className="mb-2 font-mono text-[11px] tracking-widest text-accent">
             SOLOMON ISU · SOLO.DEVX
           </p>
           <p aria-live="polite" className="text-[15px] leading-relaxed">
