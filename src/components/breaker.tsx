@@ -96,10 +96,16 @@ export function Breaker() {
 
           <div className="rounded-card border border-line bg-surface p-6">
             <p className="mb-4 font-mono text-[11px] tracking-[0.15em] text-muted">
-              LABS COMPLETED
+              {security.labs.count > 0 ? "LABS COMPLETED" : "HANDS-ON LABS"}
             </p>
-            <p className="headline text-6xl">{security.labs.count}</p>
-            <p className="mt-2 font-mono text-xs text-muted">on {security.labs.platform}</p>
+            <p className="headline text-6xl">
+              {security.labs.count > 0 ? security.labs.count : "Soon"}
+            </p>
+            <p className="mt-2 font-mono text-xs text-muted">
+              {security.labs.count > 0
+                ? `on ${security.labs.platform}`
+                : `starting on ${security.labs.platform}`}
+            </p>
           </div>
 
           <Link
