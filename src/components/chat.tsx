@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { HiOutlineChatBubbleOvalLeftEllipsis } from "react-icons/hi2";
+import { site } from "@/data/site";
+import { buildTools } from "@/data/tools";
 
 type Msg = { from: "you" | "bot"; text: string };
 
@@ -13,6 +15,24 @@ const starters = [
   "How do I start a project?",
 ];
 
+const AVATAR = "/avatar/chat-avatar.webp";
+
+// Pre-written answers for the starter questions, used if the AI is down or busy
+const backup: Record<string, string> = {
+  "what do you build":
+    "I build full-stack websites and web apps for real businesses, from online stores to dashboards. I also study web security, so I test what I ship before attackers do.",
+  "are you available for work": `Yes, I'm open to new projects and remote roles. Reach me through the contact form at the bottom of the page, at ${site.email}, or on WhatsApp at ${site.whatsappLabel}.`,
+  "what's your stack": `Mostly ${buildTools.slice(0, 8).join(", ")}. For security, I test my own sites before they go live.`,
+  "how do i start a project": `Request a quote on my Studio page and tell me what you need. Pricing is set per project, so we agree on the scope first. You can also message me on WhatsApp at ${site.whatsappLabel}.`,
+};
+const backupFor = (q: string) =>
+  backup[
+    q
+      .toLowerCase()
+      .replace(/[?!.\s]+$/, "")
+      .trim()
+  ];
+
 export function Chat() {
   const [open, setOpen] = useState(false);
   const [hint, setHint] = useState(false);
@@ -22,7 +42,7 @@ export function Chat() {
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  // "Hi! How can I help?" bubble after 4 seconds
+  // "Hi! I'm Solexy" bubble after 4 seconds
   useEffect(() => {
     const t = setTimeout(() => setHint(true), 4000);
     return () => clearTimeout(t);
@@ -60,28 +80,20 @@ export function Chat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           // last 12 messages only, in Gemini's format
-          messages: next.slice(-12).map((m) => ({
-            role: m.from === "you" ? "user" : "model",
-            text: m.text,
-          })),
+          messages: next
+            .slice(-12)
+            .map((m) => ({ role: m.from === "you" ? "user" : "model", text: m.text })),
         }),
       });
-      const data = await res.json();
-      setMsgs((m) => [
-        ...m,
-        {
-          from: "bot",
-          text: data.reply ?? data.error ?? "Something went wrong.",
-        },
-      ]);
+      const data = await res.json().catch(() => ({}));
+      const reply: string =
+        (res.ok && data.reply) ||
+        backupFor(clean) ||
+        `${data.error ?? "Something went wrong."} You can also email me at ${site.email}.`;
+      setMsgs((m) => [...m, { from: "bot", text: reply }]);
     } catch {
-      setMsgs((m) => [
-        ...m,
-        {
-          from: "bot",
-          text: "I couldn't connect. Check your internet and try again.",
-        },
-      ]);
+      const reply = backupFor(clean) ?? "I couldn't connect. Check your internet and try again.";
+      setMsgs((m) => [...m, { from: "bot", text: reply }]);
     } finally {
       setBusy(false);
     }
@@ -101,12 +113,12 @@ export function Chat() {
               }}
               className="hidden rounded-full border border-line bg-canvas/80 px-4 py-2 text-sm text-fg backdrop-blur-md sm:block"
             >
-              Hi! How can I help?
+              Hi! I&apos;m Solexy
             </button>
           )}
           <button
             type="button"
-            aria-label="Open chat"
+            aria-label="Open chat with Solexy"
             onClick={() => {
               setOpen(true);
               setHint(false);
@@ -123,7 +135,7 @@ export function Chat() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Chat with Solomon"
+          aria-label="Chat with Solexy"
           className="fixed inset-0 z-80 flex flex-col bg-canvas/95 backdrop-blur-xl"
         >
           <div className="flex justify-end p-5">
@@ -141,40 +153,67 @@ export function Chat() {
             <div className="no-scrollbar flex-1 overflow-y-auto pt-10 mask-[linear-gradient(to_bottom,transparent,black_48px)]">
               {msgs.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <Image
-                    src="/avatar/avatar-placeholder.webp"
-                    alt=""
-                    width={72}
-                    height={72}
-                    className="mb-5 h-18 w-18 rounded-full object-cover object-top"
-                  />
+                  <span className="relative mb-5">
+                    <Image
+                      src={AVATAR}
+                      alt=""
+                      width={80}
+                      height={80}
+                      className="h-20 w-20 rounded-full border border-line object-cover"
+                    />
+                    <span
+                      className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-canvas bg-[#22c55e]"
+                      aria-hidden
+                    />
+                  </span>
                   <h2 className="font-display text-4xl font-bold md:text-5xl">
-                    I&apos;m <span className="text-accent">Solomon</span>,
+                    I&apos;m <span className="text-accent">Solexy</span>,
                     <br />
                     how can I help?
                   </h2>
                   <p className="mt-3 text-sm text-muted">
-                    This is my AI assistant. Ask about my work, stack or availability.
+                    Solomon&apos;s AI twin. I answer as him: ask about his work, stack or
+                    availability.
                   </p>
                 </div>
               ) : (
                 <ul aria-live="polite" className="flex flex-col gap-4 py-4">
-                  {msgs.map((m, i) => (
-                    <li
-                      key={i}
-                      className={`max-w-[85%] whitespace-pre-wrap rounded-card px-4 py-3 text-sm leading-relaxed ${
-                        m.from === "you"
-                          ? "self-end bg-brand text-white"
-                          : "self-start border border-line bg-surface"
-                      }`}
-                    >
-                      {m.text}
-                    </li>
-                  ))}
+                  {msgs.map((m, i) =>
+                    m.from === "you" ? (
+                      <li
+                        key={i}
+                        className="max-w-[85%] self-end whitespace-pre-wrap rounded-card bg-brand px-4 py-3 text-sm leading-relaxed text-white"
+                      >
+                        {m.text}
+                      </li>
+                    ) : (
+                      <li key={i} className="flex max-w-[90%] items-end gap-2 self-start">
+                        <Image
+                          src={AVATAR}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="h-7 w-7 shrink-0 rounded-full object-cover"
+                        />
+                        <span className="whitespace-pre-wrap rounded-card border border-line bg-surface px-4 py-3 text-sm leading-relaxed">
+                          {m.text}
+                        </span>
+                      </li>
+                    )
+                  )}
                   {busy && (
-                    <li className="self-start rounded-card border border-line bg-surface px-4 py-3 text-sm text-muted">
-                      <span className="chat-typing" aria-label="Typing">
-                        •••
+                    <li className="flex items-end gap-2 self-start">
+                      <Image
+                        src={AVATAR}
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="h-7 w-7 shrink-0 rounded-full object-cover"
+                      />
+                      <span className="rounded-card border border-line bg-surface px-4 py-3 text-sm text-muted">
+                        <span className="chat-typing" aria-label="Typing">
+                          •••
+                        </span>
                       </span>
                     </li>
                   )}
