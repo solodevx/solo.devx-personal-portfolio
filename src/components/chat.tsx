@@ -140,7 +140,7 @@ export function Chat() {
           </div>
 
           <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col overflow-hidden px-6 pb-8">
-            <div className="flex-1 overflow-y-auto">
+            <div className="no-scrollbar flex-1 overflow-y-auto pt-10 mask-[linear-gradient(to_bottom,transparent,black_48px)]">
               {msgs.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <Image
