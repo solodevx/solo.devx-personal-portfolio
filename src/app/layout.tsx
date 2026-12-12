@@ -27,6 +27,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://solodevx.vercel.app"),
   title: "solo.devx — Full-stack developer",
   description: "Full-stack developer. Build it. Break it.",
 };
