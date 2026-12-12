@@ -11,28 +11,30 @@ const sections = [
   { id: "certificates", label: "Verified", align: "center" },
   { id: "security", label: "The breaker", align: "start" },
   { id: "tools", label: "Tools", align: "center" },
+  { id: "contact", label: "Contact", align: "start" },
   { id: "footer", label: "Footer", align: "end" },
 ] as const;
 
 export function ScrollRail() {
   const [active, setActive] = useState(0);
 
-  // Active = the last section whose top has passed the middle of the screen
   useEffect(() => {
     let raf = 0;
     const update = () => {
-      const mid = window.innerHeight / 2;
+      // Active = the section most in view (short ones like the footer count as fully seen)
+      const vh = window.innerHeight;
       let idx = 0;
+      let best = -1;
       sections.forEach((s, i) => {
         const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top <= mid) idx = i;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const seen = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh);
+        if (seen > best) {
+          best = seen;
+          idx = i;
+        }
       });
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4
-      ) {
-        idx = sections.length - 1;
-      }
       setActive((cur) => (cur === idx ? cur : idx));
       raf = 0;
     };
@@ -54,9 +56,7 @@ export function ScrollRail() {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    document
-      .getElementById(s.id)
-      ?.scrollIntoView({ behavior: "smooth", block: s.align });
+    document.getElementById(s.id)?.scrollIntoView({ behavior: "smooth", block: s.align });
   };
 
   return (
@@ -76,9 +76,7 @@ export function ScrollRail() {
         >
           <span
             className={`h-px transition-all duration-300 ${
-              active === i
-                ? "w-7 bg-accent"
-                : "w-3 bg-muted/50 group-hover:w-5 group-hover:bg-fg"
+              active === i ? "w-7 bg-accent" : "w-3 bg-muted/50 group-hover:w-5 group-hover:bg-fg"
             }`}
           />
         </button>

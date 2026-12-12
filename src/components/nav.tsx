@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { modeStore, useMode } from "@/lib/mode-store";
+import { SoundToggle } from "./sound-toggle";
 
 /* ---------- Live Lagos clock ---------- */
 // Ticks every 10s; shows "--:--" on the server so server & browser HTML match
@@ -118,6 +119,7 @@ export function Nav() {
               Blog
             </Link>
             <ModeSwitch />
+            <SoundToggle />
             <ThemeToggle />
             <Link
               href="/#contact"

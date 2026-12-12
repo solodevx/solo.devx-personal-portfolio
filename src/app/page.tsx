@@ -7,6 +7,7 @@ import { ToolsStrip } from "@/components/tools-strip";
 import { Loader } from "@/components/loader";
 import { About } from "@/components/about";
 import { ScrollRail } from "@/components/scroll-rail";
+import { Contact } from "@/components/contact";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       </div>
       <Breaker />
       <ToolsStrip />
+      <Contact />
     </main>
   );
 }

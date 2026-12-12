@@ -1,6 +1,8 @@
 export const site = {
   name: "Solomon Isu",
-  email: "", // ← add a public email whenever you want one shown
+  email: "chukwunnoso.isu@gmail.com",
+  whatsapp: "2348133558855", // digits only, for the wa.me link
+  whatsappLabel: "+234 813 355 8855",
   socials: [
     { label: "GitHub", href: "https://github.com/solodevx" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/chukwunnoso-isu/" },
