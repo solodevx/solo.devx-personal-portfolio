@@ -43,7 +43,10 @@ export default function NotFound() {
         <p className="mt-6 font-mono text-sm text-muted">
           <span className="text-accent">$</span> GET {path}{" "}
           <span className="text-[#ef4444]">→ 404 Not Found</span>
-          <span className="nf-caret ml-1 inline-block h-4 w-2 translate-y-0.5 bg-accent" aria-hidden />
+          <span
+            className="nf-caret ml-1 inline-block h-4 w-2 translate-y-0.5 bg-accent"
+            aria-hidden
+          />
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">

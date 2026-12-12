@@ -21,8 +21,8 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <PrivacyBadge />
           <p className="font-mono text-xs text-muted">
-            © <FooterYear /> <span className="text-accent">[solo.devx]</span> ·
-            Build it. Break it. Iterate.
+            © <FooterYear /> <span className="text-accent">[solo.devx]</span> · Build it. Break it.
+            Iterate.
           </p>
         </div>
 
@@ -42,10 +42,7 @@ export function Footer() {
               </a>
             );
           })}
-          <Link
-            href="/privacy"
-            className="text-sm text-muted transition-colors hover:text-fg"
-          >
+          <Link href="/privacy" className="text-sm text-muted transition-colors hover:text-fg">
             Privacy
           </Link>
         </nav>

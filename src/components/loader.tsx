@@ -8,9 +8,7 @@ export function Loader() {
   const [gone, setGone] = useState(false); // removed
 
   useEffect(() => {
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let cancelled = false;
     document.documentElement.style.overflow = "hidden";
 

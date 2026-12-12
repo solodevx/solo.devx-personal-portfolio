@@ -20,25 +20,14 @@ const parts = [
 
 export function Logo({ className = "h-7 w-auto", mode = "static" }: LogoProps) {
   return (
-    <svg
-      viewBox="261 191 178 318"
-      className={`logo logo-${mode} ${className}`}
-      aria-hidden="true"
-    >
+    <svg viewBox="261 191 178 318" className={`logo logo-${mode} ${className}`} aria-hidden="true">
       {/* the coloured shapes */}
       {parts.map((p, i) => (
-        <path
-          key={`f${i}`}
-          className={`logo-fill logo-fill-${i + 1}`}
-          d={p.d}
-          fill={p.c}
-        />
+        <path key={`f${i}`} className={`logo-fill logo-fill-${i + 1}`} d={p.d} fill={p.c} />
       ))}
       {/* the outlines (only for the animated versions) */}
       {mode !== "static" &&
-        parts.map((p, i) => (
-          <path key={`l${i}`} className="logo-line" d={p.d} pathLength={1} />
-        ))}
+        parts.map((p, i) => <path key={`l${i}`} className="logo-line" d={p.d} pathLength={1} />)}
     </svg>
   );
 }

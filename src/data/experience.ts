@@ -12,9 +12,7 @@ export const experience: Commit[] = [
     ref: "HEAD → present · 2026",
     title: "Taka Signature Spaces Ltd",
     role: "Contract web developer · remote",
-    details: [
-      "Building the company's web presence from Lagos for a Benin City team.",
-    ],
+    details: ["Building the company's web presence from Lagos for a Benin City team."],
   },
   {
     hash: "b42f0d1",

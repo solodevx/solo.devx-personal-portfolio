@@ -3,8 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // What counts as "clickable" → cursor becomes a target
-const CLICKABLE =
-  'a, button, [role="button"], label, select, summary, [data-cursor]';
+const CLICKABLE = 'a, button, [role="button"], label, select, summary, [data-cursor]';
 
 export function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,8 +21,7 @@ export function Cursor() {
     // React rewrites <html class="..."> and wipes our class → the arrow came back.
     // This watches <html> and puts the class back whenever it disappears.
     const keep = new MutationObserver(() => {
-      if (!root.classList.contains("has-cursor"))
-        root.classList.add("has-cursor");
+      if (!root.classList.contains("has-cursor")) root.classList.add("has-cursor");
     });
     keep.observe(root, { attributes: true, attributeFilter: ["class"] });
 
@@ -32,8 +30,7 @@ export function Cursor() {
     let cx = x,
       cy = y; // where the cursor is drawn (trails slightly)
     let raf = 0;
-    const pad = (n: number) =>
-      String(Math.max(0, Math.round(n))).padStart(4, "0");
+    const pad = (n: number) => String(Math.max(0, Math.round(n))).padStart(4, "0");
 
     const move = (e: PointerEvent) => {
       x = e.clientX;
@@ -42,8 +39,7 @@ export function Cursor() {
       const t = e.target as Element | null;
       el.dataset.hover = t?.closest(CLICKABLE) ? "true" : "false";
       // page coordinates (Y includes how far you've scrolled)
-      if (coords.current)
-        coords.current.textContent = `X ${pad(x)} · Y ${pad(y + window.scrollY)}`;
+      if (coords.current) coords.current.textContent = `X ${pad(x)} · Y ${pad(y + window.scrollY)}`;
     };
     const hide = () => (el.style.opacity = "0");
 

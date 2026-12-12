@@ -24,7 +24,7 @@ export function CraftedBy() {
       setOut(
         TEXT.split("")
           .map((ch, i) => (ch === " " ? " " : i < revealed ? ch : pick()))
-          .join(""),
+          .join("")
       );
       if (f >= frames) {
         window.clearInterval(timer.current!);

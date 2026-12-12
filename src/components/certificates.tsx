@@ -2,13 +2,8 @@ import { certificates } from "@/data/certificates";
 
 export function Certificates() {
   return (
-    <section
-      id="certificates"
-      className="mx-auto max-w-6xl px-6 pb-24 md:px-10 md:pb-32"
-    >
-      <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent">
-        06 — CERTIFICATES
-      </p>
+    <section id="certificates" className="mx-auto max-w-6xl px-6 pb-24 md:px-10 md:pb-32">
+      <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent">06 — CERTIFICATES</p>
       <h2 className="headline mb-12 text-5xl md:text-7xl">VERIFIED.</h2>
 
       {/* header row (desktop) */}

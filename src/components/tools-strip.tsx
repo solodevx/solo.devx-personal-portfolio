@@ -1,18 +1,10 @@
 import { buildTools, breakTools } from "@/data/tools";
 
-function Row({
-  items,
-  reverse = false,
-}: {
-  items: string[];
-  reverse?: boolean;
-}) {
+function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
   const row = [...items, ...items]; // twice, for a seamless loop
   return (
     <div className="marquee overflow-hidden border-b border-line last:border-b-0">
-      <ul
-        className={`marquee-track flex w-max ${reverse ? "marquee-reverse" : ""}`}
-      >
+      <ul className={`marquee-track flex w-max ${reverse ? "marquee-reverse" : ""}`}>
         {row.map((t, i) => (
           <li
             key={i}
@@ -30,11 +22,7 @@ function Row({
 
 export function ToolsStrip() {
   return (
-    <section
-      id="tools"
-      aria-label="Tools I use"
-      className="border-y border-line"
-    >
+    <section id="tools" aria-label="Tools I use" className="border-y border-line">
       <Row items={buildTools} />
       <Row items={breakTools} reverse />
     </section>

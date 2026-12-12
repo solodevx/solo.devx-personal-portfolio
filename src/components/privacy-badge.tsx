@@ -52,9 +52,7 @@ export function PrivacyBadge() {
           aria-label="Privacy check"
           className="absolute left-0 top-11 z-30 w-72 rounded-card border border-line bg-surface p-5 shadow-2xl"
         >
-          <p className="mb-3 font-mono text-[11px] tracking-[0.15em] text-accent">
-            PRIVACY CHECK
-          </p>
+          <p className="mb-3 font-mono text-[11px] tracking-[0.15em] text-accent">PRIVACY CHECK</p>
           <ul className="flex flex-col gap-1.5 text-sm">
             <li>✓ No cookies</li>
             <li>✓ No ads or trackers</li>

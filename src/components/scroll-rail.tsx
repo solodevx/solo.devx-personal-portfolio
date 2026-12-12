@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { scrollToSection } from "./smooth-scroll";
 
 // One tick per home-page section, and where to land when clicked
 const sections = [
@@ -52,11 +53,9 @@ export function ScrollRail() {
   }, []);
 
   const go = (s: (typeof sections)[number]) => {
-    if (s.id === "hero") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    document.getElementById(s.id)?.scrollIntoView({ behavior: "smooth", block: s.align });
+    if (s.id === "hero") return scrollToSection("top");
+    const el = document.getElementById(s.id);
+    if (el) scrollToSection(el, s.align);
   };
 
   return (

@@ -60,7 +60,10 @@ Email: ${site.email}
 WhatsApp: ${site.whatsappLabel}
 
 LINKS
-${site.socials.filter((s) => s.href).map((s) => `${s.label}: ${s.href}`).join("\n")}
+${site.socials
+  .filter((s) => s.href)
+  .map((s) => `${s.label}: ${s.href}`)
+  .join("\n")}
 `.trim();
 
 /* --- simple rate limit: 20 messages per 5 minutes per visitor --- */
@@ -104,7 +107,10 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (tooMany(ip)) {
     return Response.json(
-      { error: "That's a lot of questions! Give me a few minutes, or reach me through the contact form." },
+      {
+        error:
+          "That's a lot of questions! Give me a few minutes, or reach me through the contact form.",
+      },
       { status: 429 }
     );
   }
@@ -135,12 +141,18 @@ export async function POST(req: Request) {
 
     if (!res.ok) {
       console.error("Gemini error", res.status, await res.text());
-      return Response.json({ error: "My AI brain is resting. Try again in a bit." }, { status: 502 });
+      return Response.json(
+        { error: "My AI brain is resting. Try again in a bit." },
+        { status: 502 }
+      );
     }
 
     const data = await res.json();
     const reply: string =
-      data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("").trim() ?? "";
+      data?.candidates?.[0]?.content?.parts
+        ?.map((p: { text?: string }) => p.text ?? "")
+        .join("")
+        .trim() ?? "";
 
     return Response.json({ reply: reply || "Sorry, I didn't catch that. Could you rephrase?" });
   } catch (err) {

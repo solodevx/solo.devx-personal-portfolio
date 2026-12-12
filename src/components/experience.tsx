@@ -19,17 +19,14 @@ export function Experience() {
           io.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.25 }
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
-    <section
-      id="experience"
-      className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32"
-    >
+    <section id="experience" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
       <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent">
         05 — EXPERIENCE &amp; EDUCATION
       </p>
@@ -38,10 +35,7 @@ export function Experience() {
         $ git log --graph --author=&quot;solomon&quot;
       </p>
 
-      <ol
-        ref={listRef}
-        className={`border-l border-line ${visible ? "is-visible" : ""}`}
-      >
+      <ol ref={listRef} className={`border-l border-line ${visible ? "is-visible" : ""}`}>
         {experience.map((c, i) => {
           const isOpen = open === c.hash;
           return (

@@ -85,10 +85,7 @@ export function Contact() {
   }
 
   return (
-    <section
-      id="contact"
-      className="relative isolate overflow-hidden bg-[#0b0a10] text-white"
-    >
+    <section id="contact" className="relative isolate overflow-hidden bg-[#0b0a10] text-white">
       {/* Misty mountain photo + purple tint + fades for readable text */}
       <Image
         src="/contact/mist.webp"
@@ -126,11 +123,18 @@ export function Contact() {
 
               <span className="mt-8 block h-px w-14 bg-[#b0a6dd]" aria-hidden />
               <div className="mt-6 space-y-2 text-lg">
-                <a href={wa} target="_blank" rel="noopener noreferrer"
-                   className="flex w-fit items-center gap-2 text-[#b0a6dd] hover:text-white">
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-fit items-center gap-2 text-[#b0a6dd] hover:text-white"
+                >
                   <FaWhatsapp className="h-5 w-5" aria-hidden /> {site.whatsappLabel}
                 </a>
-                <a href={`mailto:${site.email}`} className="block w-fit text-[#b0a6dd] hover:text-white">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="block w-fit text-[#b0a6dd] hover:text-white"
+                >
                   {site.email}
                 </a>
               </div>
@@ -147,7 +151,9 @@ export function Contact() {
                 />
               </div>
               <p className="mt-4 text-lg">Solomon Isu</p>
-              <p className="font-mono text-xs tracking-[0.2em] text-white/60">FOUNDER · SOLO.DEVX</p>
+              <p className="font-mono text-xs tracking-[0.2em] text-white/60">
+                FOUNDER · SOLO.DEVX
+              </p>
             </div>
           </div>
 
@@ -159,7 +165,12 @@ export function Contact() {
                 <p className="text-3xl font-medium">Got it. Thank you!</p>
                 <p className="text-white/70">
                   I&apos;ll reply within 24 hours. Faster?{" "}
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="text-[#b0a6dd] underline hover:text-white">
+                  <a
+                    href={wa}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#b0a6dd] underline hover:text-white"
+                  >
                     Ping me on WhatsApp
                   </a>
                   .
@@ -179,30 +190,66 @@ export function Contact() {
             ) : (
               <form onSubmit={onSubmit} className="space-y-9">
                 {/* bots fill this; people never see it */}
-                <input type="text" name="website" tabIndex={-1} autoComplete="off"
-                       className="absolute -left-[9999px] h-0 w-0 opacity-0" aria-hidden />
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                  aria-hidden
+                />
 
                 <div>
-                  <label htmlFor="c-name" className={label}>Name{req}</label>
-                  <input id="c-name" name="name" required maxLength={80}
-                         placeholder="Full name" autoComplete="name" className={field} />
+                  <label htmlFor="c-name" className={label}>
+                    Name{req}
+                  </label>
+                  <input
+                    id="c-name"
+                    name="name"
+                    required
+                    maxLength={80}
+                    placeholder="Full name"
+                    autoComplete="name"
+                    className={field}
+                  />
                 </div>
                 <div>
-                  <label htmlFor="c-email" className={label}>Email{req}</label>
-                  <input id="c-email" name="email" type="email" required maxLength={120}
-                         placeholder="Email address" autoComplete="email" className={field} />
+                  <label htmlFor="c-email" className={label}>
+                    Email{req}
+                  </label>
+                  <input
+                    id="c-email"
+                    name="email"
+                    type="email"
+                    required
+                    maxLength={120}
+                    placeholder="Email address"
+                    autoComplete="email"
+                    className={field}
+                  />
                 </div>
                 <div>
-                  <label htmlFor="c-phone" className={label}>WhatsApp / phone</label>
-                  <input id="c-phone" name="phone" type="tel" maxLength={30}
-                         placeholder="+234 …" autoComplete="tel" className={field} />
+                  <label htmlFor="c-phone" className={label}>
+                    WhatsApp / phone
+                  </label>
+                  <input
+                    id="c-phone"
+                    name="phone"
+                    type="tel"
+                    maxLength={30}
+                    placeholder="+234 …"
+                    autoComplete="tel"
+                    className={field}
+                  />
                 </div>
 
                 <fieldset>
                   <legend className={label}>How can I help?</legend>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {SERVICES.map((s) => (
-                      <Chip key={s} on={services.includes(s)} onClick={() => toggle(s)}>{s}</Chip>
+                      <Chip key={s} on={services.includes(s)} onClick={() => toggle(s)}>
+                        {s}
+                      </Chip>
                     ))}
                   </div>
                 </fieldset>
@@ -211,28 +258,52 @@ export function Contact() {
                   <legend className={label}>Budget</legend>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {BUDGETS.map((b) => (
-                      <Chip key={b} on={budget === b} onClick={() => setBudget(budget === b ? "" : b)}>{b}</Chip>
+                      <Chip
+                        key={b}
+                        on={budget === b}
+                        onClick={() => setBudget(budget === b ? "" : b)}
+                      >
+                        {b}
+                      </Chip>
                     ))}
                   </div>
                 </fieldset>
 
                 <div>
-                  <label htmlFor="c-msg" className={label}>Message{req}</label>
-                  <textarea id="c-msg" name="message" required minLength={10} maxLength={3000} rows={3}
-                            placeholder="Tell me about your idea" className={`${field} resize-y`} />
+                  <label htmlFor="c-msg" className={label}>
+                    Message{req}
+                  </label>
+                  <textarea
+                    id="c-msg"
+                    name="message"
+                    required
+                    minLength={10}
+                    maxLength={3000}
+                    rows={3}
+                    placeholder="Tell me about your idea"
+                    className={`${field} resize-y`}
+                  />
                 </div>
 
                 <label className="flex items-center gap-3 text-sm text-white/75">
-                  <input type="checkbox" name="privacy" required
-                         className="h-4 w-4 accent-[#3319a4]" />
+                  <input
+                    type="checkbox"
+                    name="privacy"
+                    required
+                    className="h-4 w-4 accent-[#3319a4]"
+                  />
                   <span>
                     I accept the{" "}
-                    <Link href="/privacy" className="underline hover:text-white">privacy policy</Link>
+                    <Link href="/privacy" className="underline hover:text-white">
+                      privacy policy
+                    </Link>
                   </span>
                 </label>
 
                 {status === "error" && (
-                  <p role="alert" className="text-sm text-[#ff8a73]">{error}</p>
+                  <p role="alert" className="text-sm text-[#ff8a73]">
+                    {error}
+                  </p>
                 )}
 
                 <button

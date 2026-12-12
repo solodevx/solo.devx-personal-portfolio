@@ -22,19 +22,28 @@ function tooMany(ip: string) {
 
 // Make visitor text safe to put inside the email's HTML
 const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+  s.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
+  );
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO;
   if (!key || !to) {
-    return Response.json({ error: "Contact form isn't set up yet. Email me directly." }, { status: 500 });
+    return Response.json(
+      { error: "Contact form isn't set up yet. Email me directly." },
+      { status: 500 }
+    );
   }
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (tooMany(ip)) {
-    return Response.json({ error: "Too many messages. Try again in a few minutes." }, { status: 429 });
+    return Response.json(
+      { error: "Too many messages. Try again in a few minutes." },
+      { status: 429 }
+    );
   }
 
   let body: Record<string, unknown>;
@@ -54,13 +63,16 @@ export async function POST(req: Request) {
   const services = Array.isArray(body.services)
     ? body.services.filter((s): s is string => typeof s === "string" && SERVICES.includes(s))
     : [];
-  const budget = typeof body.budget === "string" && BUDGETS.includes(body.budget) ? body.budget : "";
+  const budget =
+    typeof body.budget === "string" && BUDGETS.includes(body.budget) ? body.budget : "";
 
   if (!name) return Response.json({ error: "Please add your name." }, { status: 400 });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
     return Response.json({ error: "Please check your email address." }, { status: 400 });
-  if (message.length < 10) return Response.json({ error: "Tell me a little more (10+ characters)." }, { status: 400 });
-  if (body.privacy !== true) return Response.json({ error: "Please accept the privacy policy." }, { status: 400 });
+  if (message.length < 10)
+    return Response.json({ error: "Tell me a little more (10+ characters)." }, { status: 400 });
+  if (body.privacy !== true)
+    return Response.json({ error: "Please accept the privacy policy." }, { status: 400 });
 
   const sentAt = new Date().toLocaleString("en-GB", {
     timeZone: "Africa/Lagos",
@@ -96,11 +108,17 @@ export async function POST(req: Request) {
     });
     if (!res.ok) {
       console.error("Resend error", res.status, await res.text());
-      return Response.json({ error: "Couldn't send right now. Try WhatsApp instead." }, { status: 502 });
+      return Response.json(
+        { error: "Couldn't send right now. Try WhatsApp instead." },
+        { status: 502 }
+      );
     }
     return Response.json({ ok: true });
   } catch {
-    return Response.json({ error: "Couldn't send right now. Try WhatsApp instead." }, { status: 500 });
+    return Response.json(
+      { error: "Couldn't send right now. Try WhatsApp instead." },
+      { status: 500 }
+    );
   }
 }
 

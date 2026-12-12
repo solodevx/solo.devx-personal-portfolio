@@ -35,10 +35,7 @@ export function About() {
   }, []);
 
   return (
-    <section
-      id="about"
-      className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-36"
-    >
+    <section id="about" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-36">
       <div className="mb-10 flex items-center justify-between font-mono text-xs tracking-[0.2em]">
         <span className="text-accent">03 — ABOUT</span>
         <span className="text-muted">@SOLODEVX</span>
@@ -73,9 +70,7 @@ export function About() {
         <dl className="flex gap-12">
           {about.stats.map((s) => (
             <div key={s.label}>
-              <dt className="mb-1 font-mono text-[11px] text-muted">
-                {s.label}
-              </dt>
+              <dt className="mb-1 font-mono text-[11px] text-muted">{s.label}</dt>
               <dd className="text-4xl font-medium md:text-5xl">{s.value}</dd>
             </div>
           ))}

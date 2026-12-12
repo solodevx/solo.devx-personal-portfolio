@@ -20,8 +20,7 @@ const SETS = {
   sm: { dir: "/avatar/frames/v6/sm", w: 680, h: 716 }, // phones
 };
 function pickSet(el: HTMLElement) {
-  const need =
-    el.getBoundingClientRect().width * (window.devicePixelRatio || 1);
+  const need = el.getBoundingClientRect().width * (window.devicePixelRatio || 1);
   if (need > 1080) return SETS.xl;
   if (need > 700) return SETS.lg;
   return SETS.sm;
@@ -59,16 +58,13 @@ export function AvatarTurn({ className = "" }: { className?: string }) {
     // Main take first (centre outwards), then the second take
     const frames: HTMLImageElement[] = new Array(COUNT);
     const order = Array.from({ length: COUNT }, (_, i) => i).sort(
-      (a, b) => Math.abs(a - MID) - Math.abs(b - MID),
+      (a, b) => Math.abs(a - MID) - Math.abs(b - MID)
     );
     for (const i of order) frames[i] = loadImg(pad(i));
     const alt = new Map<number, HTMLImageElement>();
-    for (let i = ALT_FROM; i <= ALT_TO; i++)
-      alt.set(i, loadImg(`alt-${pad(i)}`));
+    for (let i = ALT_FROM; i <= ALT_TO; i++) alt.set(i, loadImg(`alt-${pad(i)}`));
 
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const last = COUNT - 1;
     const idleRange = Math.round(COUNT / 5);
 
@@ -100,7 +96,7 @@ export function AvatarTurn({ className = "" }: { className?: string }) {
             coverUntil = performance.now() + BLINK_MS;
           scheduleBlink();
         },
-        3000 + Math.random() * 3000,
+        3000 + Math.random() * 3000
       );
     };
     scheduleBlink();
@@ -110,8 +106,7 @@ export function AvatarTurn({ className = "" }: { className?: string }) {
       lastTime = now;
 
       // No cursor for 3 s → slow look-around
-      if (now - lastMove > 3000)
-        target = MID + Math.sin(now / 2200) * idleRange;
+      if (now - lastMove > 3000) target = MID + Math.sin(now / 2200) * idleRange;
 
       if (reduce) {
         current = target;
@@ -119,10 +114,7 @@ export function AvatarTurn({ className = "" }: { className?: string }) {
         // Same smoothness on 60/120/144 Hz screens, with a speed cap for fast flicks
         const alpha = 1 - Math.exp(-0.08 * 68 * dt);
         const maxStep = 2.4 * last * dt;
-        current += Math.max(
-          -maxStep,
-          Math.min(maxStep, (target - current) * alpha),
-        );
+        current += Math.max(-maxStep, Math.min(maxStep, (target - current) * alpha));
         smoothY += (pointerY - smoothY) * (1 - Math.exp(-8 * dt));
       }
 

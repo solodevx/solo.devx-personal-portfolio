@@ -25,10 +25,7 @@ function LagosClock() {
   const time = useSyncExternalStore(subscribe, lagosTime, () => "--:--");
   return (
     <span className="flex items-center gap-2 font-mono text-xs tracking-widest text-muted">
-      <span
-        className="h-1.5 w-1.5 rounded-full bg-green-400"
-        aria-hidden="true"
-      />
+      <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" />
       LAGOS {time} WAT
     </span>
   );
@@ -106,16 +103,10 @@ export function Nav() {
 
           {/* Right (desktop) */}
           <div className="hidden items-center gap-5 md:flex">
-            <Link
-              href="/studio"
-              className="text-sm text-muted transition-colors hover:text-fg"
-            >
+            <Link href="/studio" className="text-sm text-muted transition-colors hover:text-fg">
               Studio
             </Link>
-            <Link
-              href="/blog"
-              className="text-sm text-muted transition-colors hover:text-fg"
-            >
+            <Link href="/blog" className="text-sm text-muted transition-colors hover:text-fg">
               Blog
             </Link>
             <ModeSwitch />

@@ -60,12 +60,10 @@ export function Chat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           // last 12 messages only, in Gemini's format
-          messages: next
-            .slice(-12)
-            .map((m) => ({
-              role: m.from === "you" ? "user" : "model",
-              text: m.text,
-            })),
+          messages: next.slice(-12).map((m) => ({
+            role: m.from === "you" ? "user" : "model",
+            text: m.text,
+          })),
         }),
       });
       const data = await res.json();
@@ -156,8 +154,7 @@ export function Chat() {
                     how can I help?
                   </h2>
                   <p className="mt-3 text-sm text-muted">
-                    This is my AI assistant. Ask about my work, stack or
-                    availability.
+                    This is my AI assistant. Ask about my work, stack or availability.
                   </p>
                 </div>
               ) : (

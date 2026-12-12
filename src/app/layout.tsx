@@ -6,6 +6,7 @@ import { Cursor } from "@/components/cursor";
 import "./globals.css";
 import { Footer } from "@/components/footer";
 import { Chat } from "@/components/chat";
+import { SmoothScroll } from "@/components/smooth-scroll";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -32,9 +33,7 @@ export const metadata: Metadata = {
   description: "Full-stack developer. Build it. Break it.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
@@ -43,6 +42,7 @@ export default function RootLayout({
     >
       <body className="antialiased">
         <ThemeProvider>
+        <SmoothScroll />
           <Cursor />
           <Nav />
           {children}

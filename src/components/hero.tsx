@@ -81,7 +81,7 @@ const glyphAt = (i: number) => {
   return GLYPHS[(h >>> 0) % GLYPHS.length];
 };
 const rainColumns = Array.from({ length: 9 }, (_, c) =>
-  Array.from({ length: 28 }, (_, r) => glyphAt(c * 97 + r)).join("\n"),
+  Array.from({ length: 28 }, (_, r) => glyphAt(c * 97 + r)).join("\n")
 );
 
 function Console({ mode }: { mode: "break" | "fixed" }) {
@@ -109,11 +109,7 @@ function Console({ mode }: { mode: "break" | "fixed" }) {
       <span aria-hidden="true" className="xr-corner xr-corner-bl" />
       <div className="relative flex flex-col gap-2.5 p-5 font-mono text-[11px] leading-relaxed">
         {log.map((line, i) => (
-          <p
-            key={line}
-            className="xr-line"
-            style={{ animationDelay: `${0.3 + i * 0.35}s` }}
-          >
+          <p key={line} className="xr-line" style={{ animationDelay: `${0.3 + i * 0.35}s` }}>
             {line}
           </p>
         ))}
@@ -133,9 +129,7 @@ export function Hero() {
   useEffect(() => {
     const section = ref.current;
     if (!section) return;
-    const letters = Array.from(
-      section.querySelectorAll<HTMLSpanElement>("[data-letter]"),
-    );
+    const letters = Array.from(section.querySelectorAll<HTMLSpanElement>("[data-letter]"));
 
     if (mode !== "break") {
       letters.forEach((l) => {
@@ -232,7 +226,7 @@ export function Hero() {
       });
       Composite.add(
         engine.world,
-        items.map((i) => i.body),
+        items.map((i) => i.body)
       );
 
       let raf = 0;
@@ -303,11 +297,7 @@ export function Hero() {
       {/* BUILD IT. — only the letters are clickable */}
       <div className="pointer-events-none relative z-40 self-start text-left md:absolute md:left-[6%] md:top-[28%]">
         {/* keyboard / screen-reader version of the same action */}
-        <button
-          type="button"
-          onClick={buildIt}
-          className="sr-only focus:not-sr-only"
-        >
+        <button type="button" onClick={buildIt} className="sr-only focus:not-sr-only">
           Build it
         </button>
         <span
@@ -319,17 +309,9 @@ export function Hero() {
           aria-hidden="true"
           className={`hero-word headline block text-[clamp(3.5rem,8.5vw,10rem)] ${side === "build" ? "is-on" : ""}`}
         >
-          <Letters
-            text="BUILD"
-            onActivate={buildIt}
-            onHover={() => setSide("build")}
-          />
+          <Letters text="BUILD" onActivate={buildIt} onHover={() => setSide("build")} />
           <br />
-          <Letters
-            text="IT."
-            onActivate={buildIt}
-            onHover={() => setSide("build")}
-          />
+          <Letters text="IT." onActivate={buildIt} onHover={() => setSide("build")} />
         </span>
       </div>
 
@@ -343,11 +325,7 @@ export function Hero() {
 
       {/* BREAK IT. — only the letters are clickable */}
       <div className="pointer-events-none relative z-40 self-end text-right md:absolute md:right-[6%] md:top-[34%]">
-        <button
-          type="button"
-          onClick={breakIt}
-          className="sr-only focus:not-sr-only"
-        >
+        <button type="button" onClick={breakIt} className="sr-only focus:not-sr-only">
           Break it
         </button>
         <span
@@ -359,17 +337,9 @@ export function Hero() {
           aria-hidden="true"
           className={`hero-word headline block text-[clamp(3.5rem,8.5vw,10rem)] ${side === "break" ? "is-on" : ""}`}
         >
-          <Letters
-            text="BREAK"
-            onActivate={breakIt}
-            onHover={() => setSide("break")}
-          />
+          <Letters text="BREAK" onActivate={breakIt} onHover={() => setSide("break")} />
           <br />
-          <Letters
-            text="IT."
-            onActivate={breakIt}
-            onHover={() => setSide("break")}
-          />
+          <Letters text="IT." onActivate={breakIt} onHover={() => setSide("break")} />
         </span>
       </div>
 

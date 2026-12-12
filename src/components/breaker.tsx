@@ -54,20 +54,11 @@ export function Breaker() {
       className="relative overflow-hidden px-6 py-28 md:px-10 md:py-40"
     >
       <div className="mx-auto max-w-6xl">
-        <p className="mb-6 font-mono text-xs tracking-[0.2em] text-accent">
-          07 — THE BREAKER
-        </p>
+        <p className="mb-6 font-mono text-xs tracking-[0.2em] text-accent">07 — THE BREAKER</p>
 
-        <h2
-          aria-label={LINE}
-          className="glitch headline text-[clamp(2.8rem,8.5vw,8.5rem)]"
-        >
+        <h2 aria-label={LINE} className="glitch headline text-[clamp(2.8rem,8.5vw,8.5rem)]">
           {LINE.split(" ").map((word, w) => (
-            <span
-              key={w}
-              aria-hidden="true"
-              className="mr-[0.3em] inline-block whitespace-nowrap"
-            >
+            <span key={w} aria-hidden="true" className="mr-[0.3em] inline-block whitespace-nowrap">
               {word.split("").map((ch) => {
                 const i = n++;
                 return (
@@ -92,9 +83,7 @@ export function Breaker() {
 
         <div className="mt-20 grid gap-4 md:grid-cols-3">
           <div className="rounded-card border border-line bg-surface p-6">
-            <p className="mb-4 font-mono text-[11px] tracking-[0.15em] text-muted">
-              LEARNING NOW
-            </p>
+            <p className="mb-4 font-mono text-[11px] tracking-[0.15em] text-muted">LEARNING NOW</p>
             <ul className="flex flex-col gap-2 text-sm">
               {security.learning.map((l) => (
                 <li key={l} className="flex gap-2">
@@ -110,9 +99,7 @@ export function Breaker() {
               LABS COMPLETED
             </p>
             <p className="headline text-6xl">{security.labs.count}</p>
-            <p className="mt-2 font-mono text-xs text-muted">
-              on {security.labs.platform}
-            </p>
+            <p className="mt-2 font-mono text-xs text-muted">on {security.labs.platform}</p>
           </div>
 
           <Link
@@ -122,14 +109,10 @@ export function Breaker() {
             <p className="mb-4 font-mono text-[11px] tracking-[0.15em] text-muted">
               LATEST SECURITY NOTE
             </p>
-            <p className="font-display text-xl font-bold">
-              {security.latestNote.title}
-            </p>
+            <p className="font-display text-xl font-bold">{security.latestNote.title}</p>
             <p className="mt-6 font-mono text-xs text-accent">
               Read on the blog{" "}
-              <span className="inline-block transition-transform group-hover:translate-x-1">
-                →
-              </span>
+              <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
             </p>
           </Link>
         </div>

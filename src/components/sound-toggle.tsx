@@ -40,11 +40,7 @@ const soundPref = {
 
 export function SoundToggle() {
   // Server render: always "off" (no localStorage there); the browser then reads the real value
-  const on = useSyncExternalStore(
-    soundPref.subscribe,
-    soundPref.get,
-    () => false,
-  );
+  const on = useSyncExternalStore(soundPref.subscribe, soundPref.get, () => false);
   const ctxRef = useRef<AudioContext | null>(null);
   const gainRef = useRef<GainNode | null>(null);
   const srcRef = useRef<AudioBufferSourceNode | null>(null);

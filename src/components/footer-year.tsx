@@ -9,7 +9,7 @@ export function FooterYear() {
   const year = useSyncExternalStore(
     noSubscribe,
     () => String(new Date().getFullYear()), // in the browser
-    () => "2026", // on the server
+    () => "2026" // on the server
   );
   return <>{year}</>;
 }

@@ -23,9 +23,7 @@ function Shot({ p }: { p: Project }) {
   }
   return (
     <div className="flex aspect-16/10 w-full items-center justify-center bg-tint">
-      <span className="headline px-4 text-center text-xl text-accent">
-        {p.name}
-      </span>
+      <span className="headline px-4 text-center text-xl text-accent">{p.name}</span>
     </div>
   );
 }
@@ -50,11 +48,8 @@ export function Work() {
   const pos = useRef({ x: 0, y: 0, cx: 0, cy: 0 });
 
   // Only show filters that have at least one project
-  const filters = allFilters.filter(
-    (f) => f === "All" || projects.some((p) => p.type === f),
-  );
-  const list =
-    filter === "All" ? projects : projects.filter((p) => p.type === filter);
+  const filters = allFilters.filter((f) => f === "All" || projects.some((p) => p.type === f));
+  const list = filter === "All" ? projects : projects.filter((p) => p.type === filter);
 
   // Desktop: the preview card trails the cursor
   useEffect(() => {
@@ -82,16 +77,11 @@ export function Work() {
   }, []);
 
   return (
-    <section
-      id="work"
-      className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32"
-    >
+    <section id="work" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
       {/* Heading + filters */}
       <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent">
-            04 — SELECTED WORK
-          </p>
+          <p className="mb-3 font-mono text-xs tracking-[0.2em] text-accent">04 — SELECTED WORK</p>
           <h2 className="headline text-5xl md:text-7xl">WORK.</h2>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -102,9 +92,7 @@ export function Work() {
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
               className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.15em] transition-colors ${
-                filter === f
-                  ? "border-accent text-fg"
-                  : "border-line text-muted hover:text-fg"
+                filter === f ? "border-accent text-fg" : "border-line text-muted hover:text-fg"
               }`}
             >
               [ {f === "Product" ? "Products" : f === "Lab" ? "Labs" : f} ]
@@ -138,14 +126,10 @@ export function Work() {
                   <span className="block font-display text-xl font-bold transition-transform duration-300 group-hover:translate-x-2">
                     {p.name}
                   </span>
-                  <span className="mt-1 block text-sm text-muted">
-                    {p.summary}
-                  </span>
+                  <span className="mt-1 block text-sm text-muted">{p.summary}</span>
                 </span>
                 <span className="font-mono text-xs text-muted">{p.type}</span>
-                <span className="font-mono text-xs text-muted">
-                  {p.stack.join(" · ")}
-                </span>
+                <span className="font-mono text-xs text-muted">{p.stack.join(" · ")}</span>
                 <span className="font-mono text-xs text-muted">{p.year}</span>
                 <span className="font-mono text-xs text-muted">
                   <StatusDot status={p.status} />
@@ -183,9 +167,7 @@ export function Work() {
                   </span>
                   <StatusDot status={p.status} />
                 </div>
-                <h3 className="mt-3 font-display text-xl font-bold">
-                  {p.name}
-                </h3>
+                <h3 className="mt-3 font-display text-xl font-bold">{p.name}</h3>
                 <p className="mt-1 text-sm text-muted">{p.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {p.stack.map((s) => (

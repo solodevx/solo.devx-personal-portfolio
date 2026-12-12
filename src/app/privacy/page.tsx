@@ -60,9 +60,7 @@ const sections = [
   },
   {
     title: "Changes",
-    body: [
-      "If anything here changes, I'll update this page and the date at the top.",
-    ],
+    body: ["If anything here changes, I'll update this page and the date at the top."],
   },
 ];
 
@@ -70,9 +68,7 @@ export default function PrivacyPage() {
   return (
     <main className="px-6 pb-28 pt-36 md:px-10 md:pt-44">
       <div className="mx-auto max-w-3xl">
-        <p className="mb-6 font-mono text-xs tracking-[0.2em] text-accent">
-          PRIVACY
-        </p>
+        <p className="mb-6 font-mono text-xs tracking-[0.2em] text-accent">PRIVACY</p>
         <h1 className="headline text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95]">
           Privacy, in plain words.
         </h1>
@@ -81,9 +77,7 @@ export default function PrivacyPage() {
         </p>
 
         <div className="mt-12 rounded-[12px] border border-line bg-surface p-6 md:p-8">
-          <p className="font-mono text-xs tracking-[0.2em] text-muted">
-            THE SHORT VERSION
-          </p>
+          <p className="font-mono text-xs tracking-[0.2em] text-muted">THE SHORT VERSION</p>
           <ul className="mt-4 space-y-3">
             {short.map((s) => (
               <li key={s} className="flex gap-3 text-fg">
@@ -99,13 +93,8 @@ export default function PrivacyPage() {
 
         <div className="mt-14 divide-y divide-line">
           {sections.map((sec) => (
-            <section
-              key={sec.title}
-              className="py-8 md:grid md:grid-cols-[220px_1fr] md:gap-10"
-            >
-              <h2 className="mb-3 text-lg font-semibold text-fg md:mb-0">
-                {sec.title}
-              </h2>
+            <section key={sec.title} className="py-8 md:grid md:grid-cols-[220px_1fr] md:gap-10">
+              <h2 className="mb-3 text-lg font-semibold text-fg md:mb-0">{sec.title}</h2>
               <div className="space-y-3 leading-relaxed text-muted">
                 {sec.body.map((p) => (
                   <p key={p}>{p}</p>
@@ -116,9 +105,7 @@ export default function PrivacyPage() {
         </div>
 
         <div className="mt-6 border-t border-line pt-10">
-          <h2 className="text-lg font-semibold text-fg">
-            Questions or requests
-          </h2>
+          <h2 className="text-lg font-semibold text-fg">Questions or requests</h2>
           <p className="mt-3 text-muted">
             Email{" "}
             <a
@@ -128,10 +115,7 @@ export default function PrivacyPage() {
               {site.email}
             </a>{" "}
             or use the{" "}
-            <Link
-              href="/#contact"
-              className="text-accent underline-offset-4 hover:underline"
-            >
+            <Link href="/#contact" className="text-accent underline-offset-4 hover:underline">
               contact form
             </Link>
             .

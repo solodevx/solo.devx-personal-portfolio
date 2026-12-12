@@ -23,9 +23,5 @@ export const modeStore = {
 
 // Any component can call useMode() to read it and re-render when it changes
 export function useMode() {
-  return useSyncExternalStore(
-    modeStore.subscribe,
-    modeStore.get,
-    () => "build" as Mode,
-  );
+  return useSyncExternalStore(modeStore.subscribe, modeStore.get, () => "build" as Mode);
 }
