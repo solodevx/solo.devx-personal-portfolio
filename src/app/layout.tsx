@@ -7,6 +7,7 @@ import "./globals.css";
 import { Footer } from "@/components/footer";
 import { Chat } from "@/components/chat";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SiteChrome } from "@/components/site-chrome";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -42,12 +43,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body className="antialiased">
         <ThemeProvider>
-        <SmoothScroll />
-          <Cursor />
-          <Nav />
+          <SiteChrome>
+            <SmoothScroll />
+            <Cursor />
+            <Nav />
+          </SiteChrome>
           {children}
-          <Footer />
-          <Chat />
+          <SiteChrome>
+            <Footer />
+            <Chat />
+          </SiteChrome>
         </ThemeProvider>
       </body>
     </html>

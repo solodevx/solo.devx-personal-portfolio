@@ -1,6 +1,54 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { Noto_Sans_Canadian_Aboriginal, Noto_Sans_Tifinagh } from "next/font/google";
+import { StudioHero } from "@/components/studio/studio-hero";
+import { StudioFX } from "@/components/studio/studio-fx";
+import { Services } from "@/components/studio/sections/services";
+import { Cases } from "@/components/studio/sections/cases";
+import { Process } from "@/components/studio/sections/process";
+import { Testimonials } from "@/components/studio/sections/testimonials";
+import { Tools } from "@/components/studio/sections/tools";
+import { Faq } from "@/components/studio/sections/faq";
+import { Quote } from "@/components/studio/sections/quote";
+import { AfterHours } from "@/components/studio/sections/after-hours";
+import { StudioFooter } from "@/components/studio/sections/studio-footer";
+import "./studio.css";
+import "./sections.css";
 
-// Temporary: until the Studio page is built, send visitors to the contact form
+const tifinagh = Noto_Sans_Tifinagh({
+  subsets: ["tifinagh"],
+  weight: "400",
+  variable: "--font-tifinagh",
+  display: "swap",
+});
+
+const cans = Noto_Sans_Canadian_Aboriginal({
+  subsets: ["canadian-aboriginal"],
+  weight: "500",
+  variable: "--font-cans",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Studio — solo.devx",
+  description: "Websites, web apps, security and AI. Built to last, tested to break, secured to launch.",
+};
+
 export default function Studio() {
-  redirect("/#contact");
+  return (
+    <div className={`sx ${tifinagh.variable} ${cans.variable}`}>
+      <StudioHero />
+      <main className="sx-sections">
+        <Services />
+        <Cases />
+        <Process />
+        <Testimonials />
+        <Tools />
+        <Faq />
+        <Quote />
+        <AfterHours />
+      </main>
+      <StudioFooter />
+      <StudioFX />
+    </div>
+  );
 }

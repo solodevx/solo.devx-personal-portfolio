@@ -6,27 +6,46 @@ import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { modeStore, useMode } from "@/lib/mode-store";
 import { SoundToggle } from "./sound-toggle";
+import { NavGlobe } from "./nav-globe";
 
-/* ---------- Live Lagos clock ---------- */
-// Ticks every 10s; shows "--:--" on the server so server & browser HTML match
+/* ---------- Live Lagos clock (24-hour, with seconds) ---------- */
+// Shows "--:--:--" on the server so server & browser HTML match
 const subscribe = (cb: () => void) => {
-  const id = setInterval(cb, 10_000);
+  const id = setInterval(cb, 1000);
   return () => clearInterval(id);
 };
 const lagosTime = () =>
   new Intl.DateTimeFormat("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
     hour12: false,
     timeZone: "Africa/Lagos",
   }).format(new Date());
+const useLagosTime = () => useSyncExternalStore(subscribe, lagosTime, () => "--:--:--");
 
 function LagosClock() {
-  const time = useSyncExternalStore(subscribe, lagosTime, () => "--:--");
+  const time = useLagosTime();
   return (
-    <span className="flex items-center gap-2 font-mono text-xs tracking-widest text-muted">
-      <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" />
-      LAGOS {time} WAT
+    <span className="font-mono text-[11px] leading-snug tracking-[0.08em] text-muted tabular-nums">
+      <b className="text-sm font-medium tracking-[0.04em] text-fg">{time}</b>
+      <br />
+      LAGOS · WAT · GMT+1
+    </span>
+  );
+}
+
+// Phones: tap the globe to see the time for a few seconds
+function GlobeTime({ show }: { show: boolean }) {
+  const time = useLagosTime();
+  return (
+    <span
+      aria-hidden={!show}
+      className={`pointer-events-none absolute left-0 top-full mt-2 whitespace-nowrap rounded-full border border-line bg-canvas/90 px-3 py-1.5 font-mono text-[11px] tracking-[0.08em] text-muted tabular-nums backdrop-blur-md transition-all duration-300 sm:hidden ${
+        show ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
+      }`}
+    >
+      <b className="font-medium text-fg">{time}</b> WAT
     </span>
   );
 }
@@ -69,6 +88,12 @@ const menuLinks = [
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const [tip, setTip] = useState(false);
+  useEffect(() => {
+    if (!tip) return;
+    const id = setTimeout(() => setTip(false), 4000);
+    return () => clearTimeout(id);
+  }, [tip]);
 
   // Full-screen menu: lock page scroll + close with Escape
   useEffect(() => {
@@ -85,24 +110,28 @@ export function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas/70 backdrop-blur-md">
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 md:px-10">
-          {/* Left: logo */}
+        <nav className="mx-auto grid h-16 max-w-7xl sm:h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 md:px-10">
+          {/* Left: globe + live clock */}
+          <div className="relative flex items-center gap-3">
+            <NavGlobe className="h-11! w-11! sm:h-[58px]! sm:w-[58px]!" onTap={() => setTip((v) => !v)} />
+            <div className="hidden sm:block">
+              <LagosClock />
+            </div>
+            <GlobeTime show={tip} />
+          </div>
+
+          {/* Centre: logo */}
           <Link
             href="/"
             aria-label="solo.devx home"
-            className="logo-link flex items-center"
+            className="logo-link flex items-center justify-self-center"
             onClick={() => setOpen(false)}
           >
             <Logo mode="nav" className="h-12 w-auto" />
           </Link>
 
-          {/* Middle: live clock (desktop) */}
-          <div className="hidden lg:block">
-            <LagosClock />
-          </div>
-
           {/* Right (desktop) */}
-          <div className="hidden items-center gap-5 md:flex">
+          <div className="hidden items-center justify-end gap-5 md:flex">
             <Link href="/studio" className="text-sm text-muted transition-colors hover:text-fg">
               Studio
             </Link>
@@ -121,7 +150,7 @@ export function Nav() {
           </div>
 
           {/* Right (mobile) */}
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center justify-end gap-3 md:hidden">
             <ThemeToggle />
             <button
               type="button"

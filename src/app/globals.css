@@ -439,16 +439,17 @@ html.has-cursor textarea {
 
 /* ---------- Footer ---------- */
 .footer-mark {
-  display: inline-block;
-  font-size: 24vw;
+  display: block;
+  width: max-content;
+  font-size: 17vw;
   line-height: 0.78;
   white-space: nowrap;
   margin-left: -0.3em; /* slide left: S and D get cut off */
-  margin-bottom: -0.18em; /* slide down: bottom gets cut off */
+  margin-bottom: -0.44em; /* slide down: half of DEVX sinks out of view */
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--fg) 16%, transparent),
-    transparent 90%
+    color-mix(in srgb, var(--fg) 18%, transparent) 15%,
+    transparent 85%
   );
   -webkit-background-clip: text;
   background-clip: text;

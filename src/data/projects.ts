@@ -10,7 +10,7 @@ export type Project = {
   status: "Live" | "In progress";
   live?: string; // ? = optional
   repo?: string;
-  image?: string; // screenshot in /public/work/ — leave out until you have it
+  image?: string; // desktop screenshot — leave out until you have it
 };
 
 export const projects: Project[] = [
@@ -24,6 +24,7 @@ export const projects: Project[] = [
     status: "Live",
     live: "https://crowns-and-auras.vercel.app",
     repo: "https://github.com/solodevx/crowns-and-auras",
+    image: "/studio/work/crowns-and-auras.webp",
   },
   {
     slug: "venarium",
@@ -35,6 +36,7 @@ export const projects: Project[] = [
     status: "Live",
     live: "https://venarium-job-application-tracker.vercel.app",
     repo: "https://github.com/solodevx/venarium-job-application-tracker",
+    image: "/studio/work/venarium.webp",
   },
   {
     slug: "middleman-real-estate",
@@ -56,5 +58,6 @@ export const projects: Project[] = [
     status: "Live",
     live: "https://www.gilbertconstructions.com.ng",
     repo: "https://github.com/solodevx/gilbert-constructions",
+    image: "/studio/work/gilbert.webp",
   },
 ];

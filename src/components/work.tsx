@@ -15,9 +15,9 @@ function Shot({ p }: { p: Project }) {
       <Image
         src={p.image}
         alt={`${p.name} screenshot`}
-        width={1440}
-        height={900}
-        className="aspect-16/10 w-full object-cover object-top"
+        width={1348}
+        height={680}
+        className="h-auto w-full"
       />
     );
   }
