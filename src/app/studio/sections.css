@@ -2826,6 +2826,10 @@
   min-height: 0;
   pointer-events: none;
 }
+/* The overlay lets clicks pass through to the form, except the "Send another" button */
+.sx .quote-grid .signal .sent button {
+  pointer-events: auto;
+}
 .sx .quote-in {
   grid-column: 1;
   grid-row: 1;

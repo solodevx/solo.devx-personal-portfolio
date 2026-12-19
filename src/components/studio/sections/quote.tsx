@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alien } from "../alien";
 import { QuoteSky } from "./particle-sky";
 
@@ -12,6 +12,7 @@ export function Quote() {
   const [budget, setBudget] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "drawing" | "sent" | "error">("idle");
   const [err, setErr] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (state !== "drawing") return;
@@ -75,7 +76,11 @@ export function Quote() {
           </p>
         </header>
         <div className="quote-grid">
-          <form onSubmit={submit} className={state === "drawing" || state === "sent" ? "gone" : ""}>
+          <form
+            ref={formRef}
+            onSubmit={submit}
+            className={state === "drawing" || state === "sent" ? "gone" : ""}
+          >
             <label>
               <Alien text="Name" className="mono" />
               <input name="name" required autoComplete="name" />
@@ -142,7 +147,16 @@ export function Quote() {
               <div className="sent">
                 <Alien as="h3" text="Transmission received." />
                 <p>Thanks. I&apos;ll read it and get back to you shortly.</p>
-                <button className="mono" onClick={() => setState("idle")}>
+                <button
+                  className="mono"
+                  onClick={() => {
+                    // Fresh, empty form for the next quote
+                    formRef.current?.reset();
+                    setPicked([]);
+                    setBudget("");
+                    setState("idle");
+                  }}
+                >
                   SEND ANOTHER
                 </button>
               </div>
