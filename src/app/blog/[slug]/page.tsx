@@ -17,11 +17,23 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPost((await params).slug);
   if (!p) return { title: "Xcripte — solo.devx" };
+  // Posts written here are the original; Medium posts point back to Medium
+  const canonical = p.source === "medium" && p.original ? p.original : `/blog/${p.slug}`;
   return {
     title: `${p.title} — Xcripte`,
-    alternates: p.original ? { canonical: p.original } : undefined,
     description: p.excerpt,
+    alternates: { canonical },
     openGraph: {
+      type: "article",
+      title: p.title,
+      description: p.excerpt,
+      url: `/blog/${p.slug}`,
+      publishedTime: p.date,
+      authors: ["Solomon Isu"],
+      images: p.image ? [{ url: p.image.url, alt: p.image.alt }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
       title: p.title,
       description: p.excerpt,
       images: p.image ? [p.image.url] : undefined,
@@ -105,9 +117,24 @@ async function Article({ params }: Props) {
   if (!p) notFound();
   const c = tile(p.color);
   const more = all.filter((x) => x.slug !== p.slug).slice(0, 3);
+  // Article details for Google (author, date, picture); not shown on the page
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.excerpt,
+    datePublished: p.date,
+    image: p.image?.url,
+    url: `https://solodevx.vercel.app/blog/${p.slug}`,
+    author: { "@type": "Person", name: "Solomon Isu", url: "https://solodevx.vercel.app" },
+  };
 
   return (
     <main className="pb-24 pt-28 md:pt-36">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }}
+      />
       <header className="mx-auto max-w-7xl px-6 md:px-10">
         <Link
           href="/blog"

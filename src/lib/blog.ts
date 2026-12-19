@@ -91,8 +91,10 @@ const tag = (xml: string, name: string) =>
 // Strip anything that could run code from Medium's HTML (it's my own writing, but stay safe)
 const clean = (html: string) =>
   html
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/\son\w+="[^"]*"/gi, "")
+    .replace(/<(script|style|object|embed|form)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(script|object|embed|base|meta|link)[^>]*>/gi, "")
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/(href|src)\s*=\s*(["'])\s*(javascript|data|vbscript):[^"']*\2/gi, '$1="#"')
     .replace(/<img[^>]+medium\.com\/_\/stat[^>]*>/gi, ""); // Medium's tracking pixel
 
 type MediumPost = Post & { html: string };

@@ -32,10 +32,43 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "Solomon Isu (solo.devx): full-stack developer in Lagos, Nigeria. Websites and web apps for businesses, with security testing and AI built in.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://solodevx.vercel.app"),
   title: "solo.devx — Full-stack developer",
-  description: "Full-stack developer. Build it. Break it.",
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  authors: [{ name: "Solomon Isu", url: "https://solodevx.vercel.app" }],
+  creator: "Solomon Isu",
+  openGraph: {
+    type: "website",
+    siteName: "solo.devx",
+    locale: "en_NG",
+    url: "/",
+    title: "solo.devx — Full-stack developer",
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image", creator: "@_solodevx" },
+};
+
+// Tells Google who this site is about (shows up as structured data, not on the page)
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Solomon Isu",
+  alternateName: "solo.devx",
+  url: "https://solodevx.vercel.app",
+  jobTitle: "Full-stack developer",
+  address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
+  sameAs: [
+    "https://github.com/solodevx",
+    "https://www.linkedin.com/in/chukwunnoso-isu/",
+    "https://x.com/_solodevx",
+    "https://medium.com/@chukwunnoso.isu",
+    "https://substack.com/@solodevx",
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -46,6 +79,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${archivo.variable} ${inter.variable} ${jetbrains.variable}`}
     >
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }}
+        />
         <ThemeProvider>
           <Suspense fallback={null}>
             <SiteChrome>

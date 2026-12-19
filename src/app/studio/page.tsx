@@ -34,6 +34,14 @@ export const metadata: Metadata = {
   title: "Studio — solo.devx",
   description:
     "Websites, web apps, security and AI. Built to last, tested to break, secured to launch.",
+  alternates: { canonical: "/studio" },
+  openGraph: {
+    title: "Studio — solo.devx",
+    description:
+      "Websites, web apps, security and AI. Built to last, tested to break, secured to launch.",
+    url: "/studio",
+    images: ["/opengraph-image.jpg"],
+  },
 };
 
 export default function Studio() {

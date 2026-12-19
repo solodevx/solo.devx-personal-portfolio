@@ -5,6 +5,13 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Privacy — solo.devx",
   description: "What this site collects, why, and how to have it deleted.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy — solo.devx",
+    description: "What this site collects, why, and how to have it deleted.",
+    url: "/privacy",
+    images: ["/opengraph-image.jpg"],
+  },
 };
 
 const UPDATED = "19 December 2026";

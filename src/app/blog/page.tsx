@@ -6,6 +6,13 @@ import { Newsletter } from "@/components/blog/newsletter";
 export const metadata: Metadata = {
   title: "Xcripte — the solo.devx blog",
   description: "Notes on building, breaking and shipping for the web.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Xcripte — the solo.devx blog",
+    description: "Notes on building, breaking and shipping for the web.",
+    url: "/blog",
+    images: ["/opengraph-image.jpg"],
+  },
 };
 
 export default async function BlogPage() {
