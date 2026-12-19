@@ -22,8 +22,8 @@ export function Newsletter({ color = "#e0197d", fg = "#ffffff" }: { color?: stri
             straight to your inbox.
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed opacity-85">
-            Notes on building, breaking and shipping for the web. One email when something new is
-            out. No spam, unsubscribe any time.
+            New insights on development, security and AI, delivered whenever something new is
+            published. No spam. Unsubscribe at any time.
           </p>
         </div>
         <form

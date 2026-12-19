@@ -773,59 +773,65 @@
 }
 .sx .stage-vis.is-architect img {
   width: auto;
-  height: 36cqh;
+  height: 38cqh;
   margin-top: -2cqh;
-  animation: none;
-  opacity: 0.92;
-  -webkit-mask-image: linear-gradient(180deg, #000 75%, transparent);
-  mask-image: linear-gradient(180deg, #000 75%, transparent);
+  opacity: 0.95;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: drop-shadow(0 0 6px rgba(182, 170, 240, 0.35));
+  animation: stFloat 9s ease-in-out infinite;
 }
-.sx .stage-vis.is-architect svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: rgba(182, 170, 240, 0.55);
-  stroke-width: 0.3;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 4 5;
-  animation: stDash 14s linear infinite;
-}
-.sx .stage-vis.is-build img {
-  width: 150cqw;
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
-  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+.sx .stage-vis.is-build .sat {
+  position: relative;
+  width: 125cqw;
+  aspect-ratio: 1344 / 756;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
   animation:
     stFloat 8s ease-in-out infinite,
     stTilt 16s ease-in-out infinite;
 }
+.sx .stage-vis.is-build .sat img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: none;
+  mask-image: none;
+  animation: none;
+}
+/* the two outer parts slide in along the satellite's axis, lock, then slide out */
+.sx .stage-vis.is-build .sat .sat-l {
+  animation: satL 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.sx .stage-vis.is-build .sat .sat-r {
+  animation: satR 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes satL {
+  0%,
+  12%,
+  100% {
+    translate: -2% -1%;
+  }
+  45%,
+  70% {
+    translate: 4.4% 3.2%;
+  }
+}
+@keyframes satR {
+  0%,
+  12%,
+  100% {
+    translate: 2% 1%;
+  }
+  45%,
+  70% {
+    translate: -4.2% -2.4%;
+  }
+}
 .sx .stage-vis.is-support img {
   width: 125cqw;
   animation: stDrift 10s ease-in-out infinite;
-}
-.sx .pings {
-  position: absolute;
-  left: 52%;
-  top: 42%;
-  width: 0;
-  height: 0;
-}
-.sx .pings i {
-  position: absolute;
-  left: -6px;
-  top: -6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1px solid rgba(182, 170, 240, 0.9);
-  animation: stPing 3.6s ease-out infinite;
-}
-.sx .pings i:nth-child(2) {
-  animation-delay: 1.2s;
-}
-.sx .pings i:nth-child(3) {
-  animation-delay: 2.4s;
 }
 @keyframes stFloat {
   0%,
@@ -873,21 +879,6 @@
     mask-position:
       0 0,
       0 0;
-  }
-}
-@keyframes stDash {
-  to {
-    stroke-dashoffset: -180;
-  }
-}
-@keyframes stPing {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(9);
-    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2080,14 +2071,12 @@
     opacity 0.8s ease,
     transform 1.2s ease;
 }
-.sx .games-img img.alt {
+.sx .games-img img {
   opacity: 0;
 }
-.sx .games:hover .games-img img {
-  transform: scale(1.06);
-}
-.sx .games:hover .games-img img.alt {
+.sx .games-img img.on {
   opacity: 1;
+  transform: scale(1.04);
 }
 .sx .games ul {
   list-style: none;

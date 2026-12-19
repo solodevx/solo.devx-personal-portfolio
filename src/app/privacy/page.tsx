@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   description: "What this site collects, why, and how to have it deleted.",
 };
 
-const UPDATED = "12 December 2026";
+const UPDATED = "19 December 2026";
 
 const short = [
-  "I only collect what you choose to send me through the contact form or the chat.",
-  "No ads, no tracking cookies, and I never sell or share your details.",
-  "Email me any time and I'll delete what I have.",
+  "I only collect information you choose to share through the contact form, chatbot or newsletter.",
+  "I don't sell your personal information.",
+  "Third-party services may process certain information to provide their respective features.",
 ];
 
 const sections = [
@@ -38,6 +38,12 @@ const sections = [
     ],
   },
   {
+    title: "Newsletter",
+    body: [
+      "Newsletter subscriptions are managed by Substack. When you subscribe, your email address is processed by Substack under its own privacy policy.",
+    ],
+  },
+  {
     title: "Cookies and your browser",
     body: [
       "This site uses no tracking or advertising cookies.",
@@ -47,14 +53,14 @@ const sections = [
   {
     title: "Hosting and analytics",
     body: [
-      "The site is hosted on Vercel, which keeps standard technical logs (such as IP address and browser type) to keep the site running and secure.",
-      "There is no analytics on the site right now. If I add any, it will be a privacy-friendly tool without cookies, and this page will say so first.",
+      "This site is hosted on Vercel, which may collect standard technical information for security and operational purposes.",
+      "Visitor analytics are provided by Umami to help me understand website usage. No advertising cookies are used.",
     ],
   },
   {
     title: "Your rights",
     body: [
-      "You can ask what information I have about you, ask me to correct it, or ask me to delete it. This follows Nigeria's Data Protection Act 2023 and similar laws such as the GDPR.",
+      "You may request access to your personal information, correction of inaccurate details or deletion where applicable, in accordance with relevant data protection legislation, including the Nigeria Data Protection Act 2023.",
       "Email me with your request and I'll reply within 7 days.",
     ],
   },

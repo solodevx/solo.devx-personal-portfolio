@@ -11,22 +11,23 @@ function Visual({ kind }: { kind: (typeof art)[number] }) {
   if (kind === "moon") return null;
   return (
     <div className={`stage-vis is-${kind}`} aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/studio/stages/${kind}.webp`} alt="" loading="lazy" />
-      {kind === "architect" && (
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <circle cx="50" cy="62" r="34" />
-          <circle cx="50" cy="62" r="24" />
-          <ellipse cx="50" cy="62" rx="46" ry="18" />
-          <path d="M4 62 H96 M50 20 V98" />
-        </svg>
-      )}
-      {kind === "build" && (
-        <span className="pings">
-          <i />
-          <i />
-          <i />
-        </span>
+      {kind === "build" ? (
+        // satellite in three parts that drift together, lock, then drift apart again
+        <div className="sat">
+          {(["m", "l", "r"] as const).map((p) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={p}
+              className={`sat-${p}`}
+              src={`/studio/stages/build-${p}.webp`}
+              alt=""
+              loading="lazy"
+            />
+          ))}
+        </div>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/studio/stages/${kind}.webp`} alt="" loading="lazy" />
       )}
     </div>
   );

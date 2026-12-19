@@ -17,7 +17,7 @@ export const projects: Project[] = [
   {
     slug: "crowns-and-auras",
     name: "Crowns & Auras",
-    summary: "Online store for a perfume vendor.",
+    summary: "E-commerce store for a fragrance retailer.",
     type: "Client work",
     stack: ["Next.js", "MongoDB", "Zod", "JWT auth"],
     year: 2026,
@@ -29,7 +29,7 @@ export const projects: Project[] = [
   {
     slug: "venarium",
     name: "Venarium",
-    summary: "Kanban-style job application tracker.",
+    summary: "Kanban-based job application tracker.",
     type: "Product",
     stack: ["Next.js", "Better Auth", "MongoDB", "dnd-kit", "Cloudinary"],
     year: 2026,
@@ -51,7 +51,7 @@ export const projects: Project[] = [
   {
     slug: "gilbert-constructions",
     name: "Gilbert Constructions",
-    summary: "Website for a Benin City construction and remodelling company.",
+    summary: "Website for a construction and remodelling company in Benin City.",
     type: "Client work",
     stack: ["Next.js", "Tailwind", "Framer Motion", "shadcn/ui"],
     year: 2024,

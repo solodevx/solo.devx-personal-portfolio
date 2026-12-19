@@ -350,6 +350,50 @@ function Translator() {
   );
 }
 
+/* Games picture: switches between the controller and the gaming room by itself.
+   Hover (or tap) shows a game I'm playing, picked at random; stay a while and it swaps to the other. */
+const SCENES = ["/studio/gaming-controller.jpg", "/studio/gaming-desk.webp"];
+const PLAYING = ["/studio/game-acb.webp", "/studio/game-sleeping-dogs.webp"];
+
+function GamesPicture() {
+  const [scene, setScene] = useState(0);
+  const [game, setGame] = useState(-1); // -1 = not hovering
+  useEffect(() => {
+    const t = setInterval(
+      () => {
+        if (game < 0) setScene((s) => (s + 1) % SCENES.length);
+        else setGame((g) => (g + 1) % PLAYING.length);
+      },
+      game < 0 ? 4500 : 3500
+    );
+    return () => clearInterval(t);
+  }, [game]);
+  const show = () => setGame(Math.floor(Math.random() * PLAYING.length));
+  return (
+    <div
+      className="games-img"
+      onMouseEnter={show}
+      onMouseLeave={() => setGame(-1)}
+      onClick={() => (game < 0 ? show() : setGame(-1))}
+    >
+      {SCENES.map((src, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={src}
+          src={src}
+          alt={i === 0 ? "Purple game controller on a dark desk" : ""}
+          aria-hidden={i !== 0}
+          className={game < 0 && scene === i ? "on" : ""}
+        />
+      ))}
+      {PLAYING.map((src, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={src} src={src} alt="" aria-hidden="true" className={game === i ? "on" : ""} />
+      ))}
+    </div>
+  );
+}
+
 export function AfterHours() {
   const [time, setTime] = useState("--:--:--");
   useEffect(() => {
@@ -384,12 +428,7 @@ export function AfterHours() {
         </article>
 
         <article className="card games" data-rv="up">
-          <div className="games-img">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/studio/gaming-controller.jpg" alt="Purple game controller on a dark desk" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="alt" src="/studio/gaming-desk.webp" alt="" aria-hidden="true" />
-          </div>
+          <GamesPicture />
           <p className="mono k">ON THE CONSOLE</p>
           <ul>
             {games.map((g) => (

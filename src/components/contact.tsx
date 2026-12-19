@@ -118,7 +118,8 @@ export function Contact() {
                 Got a project? Let&apos;s build it right.
               </h2>
               <p className="mt-5 max-w-md text-white/70">
-                Outline the idea you&apos;d like built or secured. I reply within 24 hours.
+                Tell me what you&apos;d like to build or secure. I&apos;ll get back to you within 24
+                hours.
               </p>
 
               <span className="mt-8 block h-px w-14 bg-[#b0a6dd]" aria-hidden />

@@ -20,9 +20,9 @@ const AVATAR = "/avatar/chat-avatar.webp";
 // Pre-written answers for the starter questions, used if the AI is down or busy
 const backup: Record<string, string> = {
   "what do you build":
-    "I build full-stack websites and web apps for real businesses, from online stores to dashboards. I also study web security, so I test what I ship before attackers do.",
+    "I build full-stack websites and web applications for businesses, from online stores to dashboards. I also study web security and build security testing into my development process.",
   "are you available for work": `Yes, I'm open to new projects and remote roles. Reach me through the contact form at the bottom of the page, at ${site.email}, or on WhatsApp at ${site.whatsappLabel}.`,
-  "what's your stack": `Mostly ${buildTools.slice(0, 8).join(", ")}. For security, I test my own sites before they go live.`,
+  "what's your stack": `${buildTools.slice(0, 7).join(", ")} and ${buildTools[7]}. I also use various tools for development and security testing.`,
   "how do i start a project": `Request a quote on my Studio page and tell me what you need. Pricing is set per project, so we agree on the scope first. You can also message me on WhatsApp at ${site.whatsappLabel}.`,
 };
 const backupFor = (q: string) =>
@@ -172,8 +172,7 @@ export function Chat() {
                     how can I help?
                   </h2>
                   <p className="mt-3 text-sm text-muted">
-                    Solomon&apos;s AI twin. I answer as him: ask about his work, stack or
-                    availability.
+                    Solomon&apos;s AI twin. Ask me about his work, skills, projects or availability.
                   </p>
                 </div>
               ) : (

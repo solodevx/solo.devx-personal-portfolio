@@ -21,8 +21,8 @@ export default async function BlogPage() {
         </h1>
         <div className="md:pb-3">
           <p className="max-w-sm text-base leading-relaxed text-muted">
-            Notes on building, breaking and shipping for the web: client work, security, AI and what
-            I learn along the way.
+            Notes on building, testing and shipping for the web: development, security, AI and
+            lessons along the way.
           </p>
           <a
             href={SUBSTACK}

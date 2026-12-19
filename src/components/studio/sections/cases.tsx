@@ -55,7 +55,7 @@ export function Cases() {
         <span>@SOLO.DEVX</span>
       </div>
       <div className="ox-head">
-        <h2>Projects with real things to prove</h2>
+        <h2>Work built to solve real problems.</h2>
         <div className="ox-pair">
           <Link href="/#work" aria-label="View more projects">
             ⇥

@@ -71,7 +71,7 @@ export function Quote() {
           <p className="kick mono">07 · OPEN A CHANNEL</p>
           <Alien as="h2" text="Request a quote." />
           <p className="lede">
-            Tell me what you&apos;re building. Your message leaves as a signal.
+            Tell me what you&apos;re building, and let&apos;s discuss how to bring it to life.
           </p>
         </header>
         <div className="quote-grid">
