@@ -35,8 +35,9 @@ export function Cursor() {
     const move = (e: PointerEvent) => {
       x = e.clientX;
       y = e.clientY;
-      el.style.opacity = "1";
       const t = e.target as Element | null;
+      // The globe draws its own spin cursor, so this one steps aside there
+      el.style.opacity = t?.closest(".nav-globe") ? "0" : "1";
       el.dataset.hover = t?.closest(CLICKABLE) ? "true" : "false";
       // page coordinates (Y includes how far you've scrolled)
       if (coords.current) coords.current.textContent = `X ${pad(x)} · Y ${pad(y + window.scrollY)}`;

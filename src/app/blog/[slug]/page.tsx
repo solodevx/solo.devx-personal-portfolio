@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import { getPost, getPosts, getSlugs, imageUrl } from "@/lib/blog";
+import { focus, getPost, getPosts, getSlugs, imageUrl } from "@/lib/blog";
 import { tile, when } from "@/components/blog/colors";
 import { Share } from "@/components/blog/share";
 import { Newsletter } from "@/components/blog/newsletter";
@@ -83,10 +83,11 @@ const body: PortableTextComponents = {
           src={imageUrl(value, 1400)}
           alt={value?.alt ?? ""}
           loading="lazy"
-          className="w-full rounded-[var(--radius-card)]"
+          style={{ objectPosition: focus(value) }}
+          className="block aspect-[4/3] w-full rounded-[var(--radius-card)] object-cover sm:aspect-[16/10]"
         />
         {value?.caption && (
-          <figcaption className="mt-3 text-sm text-muted">{value.caption}</figcaption>
+          <figcaption className="mt-3 text-center text-sm text-muted">{value.caption}</figcaption>
         )}
       </figure>
     ),
@@ -132,14 +133,17 @@ async function Article({ params }: Props) {
       </header>
 
       {p.image && (
-        <figure className="mx-auto mt-10 max-w-7xl px-6 md:px-10">
+        <figure className="mx-auto mt-10 max-w-[908px] px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={p.image.url}
             alt={p.image.alt}
-            className="max-h-[70vh] w-full rounded-[var(--radius-card)] object-cover"
+            style={{ objectPosition: p.image.focus }}
+            className="block aspect-[4/3] w-full rounded-[var(--radius-card)] object-cover sm:aspect-[16/10]"
           />
-          {p.caption && <figcaption className="mt-3 text-sm text-muted">{p.caption}</figcaption>}
+          {p.caption && (
+            <figcaption className="mt-3 text-center text-sm text-muted">{p.caption}</figcaption>
+          )}
         </figure>
       )}
 

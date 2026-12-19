@@ -36,7 +36,10 @@ export function Tools() {
 
     const frame = () => {
       raf = requestAnimationFrame(frame);
-      const tr = track.current!.getBoundingClientRect();
+      // Leaving the Studio removes these parts; skip the frame instead of crashing
+      if (!track.current || !stage.current || !rise.current || !sun.current || !astro.current)
+        return;
+      const tr = track.current.getBoundingClientRect();
       if (tr.bottom < -200 || tr.top > innerHeight * 1.5) return;
       const W = stage.current!.clientWidth,
         H = stage.current!.clientHeight;

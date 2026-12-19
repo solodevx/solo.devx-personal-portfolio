@@ -17,7 +17,7 @@ export type Post = {
   color: string;
   featured: boolean;
   date: string;
-  image: { url: string; alt: string } | null;
+  image: { url: string; alt: string; focus?: string } | null;
   minutes: number;
   source: "site" | "medium";
   href: string;
@@ -30,12 +30,19 @@ export type FullPost = Post & { caption: string; body: PortableTextBlock[]; html
 const client = sanityReady ? createClient({ projectId, dataset, apiVersion, useCdn: true }) : null;
 const builder = sanityReady ? createImageUrlBuilder({ projectId, dataset }) : null;
 
+// The spot to keep in view when a picture is trimmed to landscape (set with the hotspot tool in /admin)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const focus = (src: any) =>
+  src?.hotspot
+    ? `${Math.round(src.hotspot.x * 100)}% ${Math.round(src.hotspot.y * 100)}%`
+    : "50% 45%";
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const imageUrl = (src: any, w = 1600) =>
   builder && src?.asset ? builder.image(src).width(w).auto("format").quality(80).url() : "";
 
 const FIELDS = `_id, title, "slug": slug.current, excerpt, category, color, featured, publishedAt, mainImage, original,
-  "minutes": round(length(pt::text(body)) / 5 / 200)`;
+  "minutes": coalesce(readTime, round(length(pt::text(body)) / 5 / 238))`;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const shape = (d: any): Post => ({
@@ -48,7 +55,7 @@ const shape = (d: any): Post => ({
   featured: !!d.featured,
   date: d.publishedAt ?? new Date().toISOString(),
   image: d.mainImage?.asset
-    ? { url: imageUrl(d.mainImage, 1400), alt: d.mainImage.alt ?? "" }
+    ? { url: imageUrl(d.mainImage, 1400), alt: d.mainImage.alt ?? "", focus: focus(d.mainImage) }
     : null,
   minutes: Math.max(1, d.minutes ?? 1),
   source: "site",
@@ -131,11 +138,20 @@ async function mediumPosts(): Promise<MediumPost[]> {
   }
 }
 
+const sameTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const plainLink = (u: string) => u.split("?")[0].replace(/\/+$/, "");
+
 export async function getPosts(): Promise<Post[]> {
   "use cache";
   cacheLife("minutes");
   const [a, b] = await Promise.all([sitePosts(), mediumPosts()]);
-  const all = [...a, ...b.map(({ html: _html, ...p }) => p)].sort(
+  // A post written here and also imported to Medium shows once: the site's own copy wins
+  const titles = new Set(a.map((p) => sameTitle(p.title)));
+  const links = new Set(a.map((p) => p.original && plainLink(p.original)).filter(Boolean));
+  const extra = b.filter(
+    (m) => !titles.has(sameTitle(m.title)) && !links.has(plainLink(m.original ?? ""))
+  );
+  const all = [...a, ...extra.map(({ html: _html, ...p }) => p)].sort(
     (x, y) => +new Date(y.date) - +new Date(x.date)
   );
   if (!all.length && process.env.NODE_ENV === "development") return SAMPLE;

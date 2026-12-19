@@ -9,6 +9,7 @@ import "./globals.css";
 import { Footer } from "@/components/footer";
 import { Chat } from "@/components/chat";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { ScrollPill } from "@/components/scroll-pill";
 import { SiteChrome, NotOnBlog, OnlyOnBlog } from "@/components/site-chrome";
 import { BlogFooter } from "@/components/blog/blog-footer";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Suspense fallback={null}>
             <SiteChrome>
               <SmoothScroll />
+              <ScrollPill />
               <NotOnBlog>
                 <Cursor />
               </NotOnBlog>

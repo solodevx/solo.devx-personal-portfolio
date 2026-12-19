@@ -23,6 +23,32 @@ export function NavGlobe({
   useEffect(() => {
     const c = ref.current!,
       x = c.getContext("2d")!;
+    // Mouse only: over the globe the cursor becomes a ring with ‹ › (green while spinning), like the Studio
+    const fine = matchMedia("(pointer: fine)").matches;
+    const h = document.createElement("div");
+    h.className = "globe-cur";
+    h.setAttribute("aria-hidden", "true");
+    h.innerHTML = "<span></span><span></span>";
+    if (fine) document.body.appendChild(h);
+    let over = false;
+    const place = (e: PointerEvent) => {
+      if (!fine || e.pointerType !== "mouse") return;
+      h.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    };
+    const showHint = () => {
+      h.classList.toggle("on", fine && (over || !!drag));
+      h.classList.toggle("drag", !!drag);
+    };
+    const enter = (e: PointerEvent) => {
+      over = true;
+      place(e);
+      showHint();
+    };
+    const leave = () => {
+      over = false;
+      showHint();
+    };
+    if (fine) c.style.cursor = "none";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fit = () => {
       const d = Math.min(devicePixelRatio || 1, 2);
@@ -59,8 +85,10 @@ export function NavGlobe({
       moved = 0;
       vel = 0;
       c.setPointerCapture(e.pointerId);
+      showHint();
     };
     const move = (e: PointerEvent) => {
+      place(e);
       if (!drag) return;
       moved = Math.max(moved, Math.abs(e.clientX - drag.x));
       const nr = drag.r + (e.clientX - drag.x) * 0.02;
@@ -70,10 +98,14 @@ export function NavGlobe({
     const up = () => {
       if (drag && moved < 5) tap.current?.();
       drag = null;
+      showHint();
     };
     c.addEventListener("pointerdown", down);
     c.addEventListener("pointermove", move);
     c.addEventListener("pointerup", up);
+    c.addEventListener("pointercancel", up);
+    c.addEventListener("pointerenter", enter);
+    c.addEventListener("pointerleave", leave);
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
@@ -132,11 +164,15 @@ export function NavGlobe({
     };
     raf = requestAnimationFrame(draw);
     return () => {
+      h.remove();
       cancelAnimationFrame(raf);
       ro.disconnect();
       c.removeEventListener("pointerdown", down);
       c.removeEventListener("pointermove", move);
       c.removeEventListener("pointerup", up);
+      c.removeEventListener("pointercancel", up);
+      c.removeEventListener("pointerenter", enter);
+      c.removeEventListener("pointerleave", leave);
     };
   }, [size]);
 

@@ -3,6 +3,7 @@ import { Noto_Sans_Canadian_Aboriginal, Noto_Sans_Tifinagh } from "next/font/goo
 import { StudioHero } from "@/components/studio/studio-hero";
 import { StudioFX } from "@/components/studio/studio-fx";
 import { DepthFx } from "@/components/studio/depth-fx";
+import { ScrollParticles } from "@/components/studio/scroll-particles";
 import { Services } from "@/components/studio/sections/services";
 import { Cases } from "@/components/studio/sections/cases";
 import { Process } from "@/components/studio/sections/process";
@@ -52,6 +53,7 @@ export default function Studio() {
       <StudioFooter />
       <StudioFX />
       <DepthFx />
+      <ScrollParticles />
     </div>
   );
 }

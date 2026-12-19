@@ -25,6 +25,12 @@ export function scrollToSection(target: HTMLElement | "top", align: Align = "sta
   lenis.scrollTo(target, { offset });
 }
 
+// Jump straight to a spot (used when dragging the scrollbar)
+export function scrollToY(y: number) {
+  if (lenis) lenis.scrollTo(y, { immediate: true });
+  else window.scrollTo({ top: y, behavior: "instant" });
+}
+
 export function SmoothScroll() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

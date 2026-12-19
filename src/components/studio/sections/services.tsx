@@ -158,14 +158,16 @@ export function Services() {
   // Scroll through the pinned panel: each quarter of the track is one service
   useEffect(() => {
     const onScroll = () => {
-      const r = track.current!.getBoundingClientRect();
+      const el = track.current;
+      if (!el) return; // the Studio was left; nothing to update
+      const r = el.getBoundingClientRect();
       const p = Math.max(0, Math.min(0.999, -r.top / (r.height - innerHeight)));
       const i = Math.floor(p * services.length);
       if (i !== act.current) {
         act.current = i;
         setActive(i);
       }
-      track.current!.style.setProperty("--p", String(p));
+      el.style.setProperty("--p", String(p));
     };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
