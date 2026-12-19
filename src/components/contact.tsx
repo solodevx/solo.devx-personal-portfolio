@@ -141,13 +141,13 @@ export function Contact() {
             </div>
 
             <div>
-              <div className="relative h-36 w-36 overflow-hidden rounded-xl border border-white/20 bg-gradient-to-b from-[#2c1872] to-[#140b33]">
+              <div className="relative h-40 w-36 overflow-hidden rounded-xl border border-white/20 bg-[#1a1a1a]">
                 <Image
-                  src="/avatar/frames/v6/sm/44.webp"
+                  src="/founder.webp"
                   alt="Solomon Isu"
                   fill
                   sizes="144px"
-                  className="object-cover object-top"
+                  className="object-cover object-top grayscale"
                 />
               </div>
               <p className="mt-4 text-lg">Solomon Isu</p>

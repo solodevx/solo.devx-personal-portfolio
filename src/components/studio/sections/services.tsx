@@ -62,7 +62,7 @@ const DRAW: ((x: Ctx, t: number, a: number) => void)[] = [
     x.stroke();
     for (let i = 0; i < 3; i++) x.strokeRect(125 + i * 72, 220, 66, 95);
     for (let i = 0; i < 6; i++) {
-      const p = ((t * 0.4 + i / 6) % 1),
+      const p = (t * 0.4 + i / 6) % 1,
         px = 160 + p * 140,
         py = 270 + Math.sin(p * 6.28) * 18;
       x.fillStyle = `rgba(${i % 2 ? WHITE : GREEN},${a * (1 - Math.abs(p - 0.5) * 1.6)})`;
@@ -107,7 +107,10 @@ const DRAW: ((x: Ctx, t: number, a: number) => void)[] = [
   // AI: small neural network with signals travelling through it
   (x, t, a) => {
     const cols = [3, 5, 5, 2].map((n, c) =>
-      Array.from({ length: n }, (_, i) => [80 + c * 80, 200 + (i - (n - 1) / 2) * 52] as [number, number])
+      Array.from(
+        { length: n },
+        (_, i) => [80 + c * 80, 200 + (i - (n - 1) / 2) * 52] as [number, number]
+      )
     );
     x.strokeStyle = `rgba(${LAV},${0.25 * a})`;
     for (let c = 0; c < 3; c++)

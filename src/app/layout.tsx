@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import Script from "next/script";
 import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Nav } from "@/components/nav";
@@ -7,7 +9,8 @@ import "./globals.css";
 import { Footer } from "@/components/footer";
 import { Chat } from "@/components/chat";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { SiteChrome } from "@/components/site-chrome";
+import { SiteChrome, NotOnBlog, OnlyOnBlog } from "@/components/site-chrome";
+import { BlogFooter } from "@/components/blog/blog-footer";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -43,17 +46,36 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body className="antialiased">
         <ThemeProvider>
-          <SiteChrome>
-            <SmoothScroll />
-            <Cursor />
-            <Nav />
-          </SiteChrome>
+          <Suspense fallback={null}>
+            <SiteChrome>
+              <SmoothScroll />
+              <NotOnBlog>
+                <Cursor />
+              </NotOnBlog>
+              <Nav />
+            </SiteChrome>
+          </Suspense>
           {children}
-          <SiteChrome>
-            <Footer />
-            <Chat />
-          </SiteChrome>
+          <Suspense fallback={null}>
+            <SiteChrome>
+              <NotOnBlog>
+                <Footer />
+                <Chat />
+              </NotOnBlog>
+              <OnlyOnBlog>
+                <BlogFooter />
+              </OnlyOnBlog>
+            </SiteChrome>
+          </Suspense>
         </ThemeProvider>
+        {/* Umami visitor counter: only runs when NEXT_PUBLIC_UMAMI_ID is set */}
+        {process.env.NEXT_PUBLIC_UMAMI_ID && (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={process.env.NEXT_PUBLIC_UMAMI_ID}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

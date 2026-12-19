@@ -48,14 +48,21 @@ export function Process() {
             className={`poster${art[i] === "moon" ? " is-warm" : ""}`}
             data-open={open === i || undefined}
             data-rv="up"
-            style={{ transitionDelay: `${i * 110}ms`, "--n": s.title.length } as React.CSSProperties}
+            style={
+              { transitionDelay: `${i * 110}ms`, "--n": s.title.length } as React.CSSProperties
+            }
           >
             <StageArt kind={art[i] === "moon" ? "moon" : "stars"} seed={i + 1} />
             <Visual kind={art[i]} />
             <h3>{s.title.toUpperCase()}</h3>
             <p className="poster-tag">{s.tag}</p>
             <p className="poster-text">{s.text}</p>
-            <button type="button" className="poster-btn mono" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
+            <button
+              type="button"
+              className="poster-btn mono"
+              onClick={() => setOpen(open === i ? -1 : i)}
+              aria-expanded={open === i}
+            >
               {open === i ? "CLOSE" : "EXPLORE STAGE"}
             </button>
             <div className="poster-dots" aria-hidden="true">

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FaGithub, FaLinkedinIn, FaXTwitter, FaThreads } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaXTwitter, FaThreads, FaMedium } from "react-icons/fa6";
+import { SiSubstack } from "react-icons/si";
 import { site } from "@/data/site";
 import { FooterYear } from "./footer-year";
 import { PrivacyBadge } from "./privacy-badge";
@@ -7,8 +8,26 @@ import { CraftedBy } from "./crafted-by";
 import { Logo } from "./logo";
 
 const cols: [string, [string, string][]][] = [
-  ["Explore", [["Projects", "#work"], ["About", "#about"], ["Experience", "#experience"], ["Certificates", "#certificates"], ["Blog", "/blog"]]],
-  ["Studio", [["Services", "/studio#services"], ["How I work", "/studio#process"], ["Tools", "/studio#tools"], ["FAQ", "/studio#faq"], ["Get a quote", "/studio#quote"]]],
+  [
+    "Explore",
+    [
+      ["Projects", "#work"],
+      ["About", "#about"],
+      ["Experience", "#experience"],
+      ["Certificates", "#certificates"],
+      ["Blog", "/blog"],
+    ],
+  ],
+  [
+    "Studio",
+    [
+      ["Services", "/studio#services"],
+      ["How I work", "/studio#process"],
+      ["Tools", "/studio#tools"],
+      ["FAQ", "/studio#faq"],
+      ["Get a quote", "/studio#quote"],
+    ],
+  ],
 ];
 
 const icons = {
@@ -16,6 +35,8 @@ const icons = {
   LinkedIn: FaLinkedinIn,
   X: FaXTwitter,
   Threads: FaThreads,
+  Medium: FaMedium,
+  Substack: SiSubstack,
 } as const;
 
 export function Footer() {
@@ -40,11 +61,19 @@ export function Footer() {
             <p className="mb-1 text-sm font-semibold text-fg">{title}</p>
             {links.map(([label, href]) =>
               href.startsWith("/") ? (
-                <Link key={label} href={href} className="text-sm text-muted transition-colors hover:text-fg">
+                <Link
+                  key={label}
+                  href={href}
+                  className="text-sm text-muted transition-colors hover:text-fg"
+                >
                   {label}
                 </Link>
               ) : (
-                <a key={label} href={href} className="text-sm text-muted transition-colors hover:text-fg">
+                <a
+                  key={label}
+                  href={href}
+                  className="text-sm text-muted transition-colors hover:text-fg"
+                >
                   {label}
                 </a>
               )
@@ -58,7 +87,10 @@ export function Footer() {
             className="flex items-center justify-between gap-3 rounded-xl border border-line py-1.5 pl-3.5 pr-1.5 text-sm text-fg transition-colors hover:border-accent"
           >
             <span className="truncate">{site.email}</span>
-            <span aria-hidden="true" className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-accent text-white">
+            <span
+              aria-hidden="true"
+              className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-accent text-white"
+            >
               →
             </span>
           </a>

@@ -8,5 +8,7 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/chukwunnoso-isu/" },
     { label: "X", href: "https://x.com/_solodevx" },
     { label: "Threads", href: "https://www.threads.com/@solodevx" },
+    { label: "Medium", href: "https://medium.com/@chukwunnoso.isu" },
+    { label: "Substack", href: "https://substack.com/@solodevx" },
   ],
 };

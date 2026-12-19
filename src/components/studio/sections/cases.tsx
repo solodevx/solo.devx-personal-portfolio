@@ -118,8 +118,17 @@ export function Cases() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="ox-full" src={m.image} alt={`${m.name} on desktop`} />
                   {m.mobile && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img className="ox-phone" src={m.mobile} alt={`${m.name} on mobile`} />
+                    <div className="iph" aria-label={`${m.name} on mobile`} role="img">
+                      <i className="iph-btn iph-action" />
+                      <i className="iph-btn iph-vol1" />
+                      <i className="iph-btn iph-vol2" />
+                      <i className="iph-btn iph-power" />
+                      <div className="iph-glass">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={m.mobile} alt="" />
+                        <i className="iph-island" />
+                      </div>
+                    </div>
                   )}
                 </>
               ) : (

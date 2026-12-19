@@ -9,6 +9,11 @@ export function Faq() {
   const [open, setOpen] = useState(0);
   return (
     <section id="faq" className="sec faq" data-sec="faq">
+      <div className="faq-art" data-enter="rise" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/studio/art/astro-lantern.webp" alt="" data-depth="1" />
+        <i className="fa-glow" />
+      </div>
       <FaqSky />
       <header className="sec-head" data-rv="up">
         <p className="kick mono">06 · FAQ</p>

@@ -1,8 +1,14 @@
 export function startStudioHero(root) {
   const ls = [];
-  const on = (t, e, f, o) => { t.addEventListener(e, f, o); ls.push([t, e, f, o]); };
-  let raf = 0, alive = true;
-  const bhMode = 0, bhJets = 0, bhScale = 0.6;
+  const on = (t, e, f, o) => {
+    t.addEventListener(e, f, o);
+    ls.push([t, e, f, o]);
+  };
+  let raf = 0,
+    alive = true;
+  const bhMode = 0,
+    bhJets = 0,
+    bhScale = 0.6;
   let curScale = bhScale;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -13,97 +19,177 @@ export function startStudioHero(root) {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
-    hour12: false
+    hour12: false,
   });
-  const tick = () => { tEl.textContent = fmt.format(new Date()); };
+  const tick = () => {
+    tEl.textContent = fmt.format(new Date());
+  };
   tick();
   const clk = setInterval(tick, 1000);
 
   /* ---------- globe ---------- */
-  const LAND = "00000000000000000000000000000000000000000000000000000000000000000001fe0ff800000000000000000000000fe3fffc00d00000180000000000192fc7fff80000002003800000000018bec07ff800000201fff4100003c003cbf83fe0000c0037ffffff8087ffffffae3f80007fcff7ffffffff03ffffffbc1c0600effffffffffffe07fffff8300c0003dfffffffffff5c0083fff83a000022cfffffffffe0400000fffe3f0000209fffffffff80c000007fffbf80005ffffffffffff08000001ffffc00001ffffffffffff00000001ffffc00001ffd7bffffffd00000001ffff800005df877ffffff900000001fffe000007073fbfffff6000000001fffe000007097fbfffffa200000000fffc000003e00fffffff0c000000007ff8000007f98fffffff90000000001f0800000fffef7fffff80000000000f0000001fffff8fffff0000000000060400001ffff7f1fdfc0000000000072080001ffff3e0f1e8000000000001e000003ffffbc0e1f08000000000003000003fffff00607000000000000011d0001fffff80601000000000000003f0000fffff80000040000000000003fe00043fff00008300000000000003fe00001ffe00006e00000000000007ff80001ffc00002688000000000007ffe0000ff800002007000000000007fff0000ff800000c03800000000003fff0000ff800000000000000000001ffe0000ffc80000019000000000000ffe0000ff98000007d8000000000007fe0000ff1000000ff8000000000007fc00007f3000003ffc00000000000ff000007e0000003ffe00000000000ff000007e0000003ffe00000000000fe000003c0000001ffe00000000000fc0000020000000103c00000000001f80000000000000001c02000000001e00000000000000000002000000000c00000000000000000004000000001c0000000000000000000800000000180000000000000000000000000000180000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000004000000000f01fffff800000000000e000002efffefffffffc00000102f4f0001fffffffffffffff0001ffffff8001fffffffffffffffe0023fffffc01c3fffffffffffffffc0007fffffff3fffffffffffffffffe0ffdfffffffffffffffffffffffffffffffffffffffffffffffffffffffff";
-  const LW = 120, LH = 60;
+  const LAND =
+    "00000000000000000000000000000000000000000000000000000000000000000001fe0ff800000000000000000000000fe3fffc00d00000180000000000192fc7fff80000002003800000000018bec07ff800000201fff4100003c003cbf83fe0000c0037ffffff8087ffffffae3f80007fcff7ffffffff03ffffffbc1c0600effffffffffffe07fffff8300c0003dfffffffffff5c0083fff83a000022cfffffffffe0400000fffe3f0000209fffffffff80c000007fffbf80005ffffffffffff08000001ffffc00001ffffffffffff00000001ffffc00001ffd7bffffffd00000001ffff800005df877ffffff900000001fffe000007073fbfffff6000000001fffe000007097fbfffffa200000000fffc000003e00fffffff0c000000007ff8000007f98fffffff90000000001f0800000fffef7fffff80000000000f0000001fffff8fffff0000000000060400001ffff7f1fdfc0000000000072080001ffff3e0f1e8000000000001e000003ffffbc0e1f08000000000003000003fffff00607000000000000011d0001fffff80601000000000000003f0000fffff80000040000000000003fe00043fff00008300000000000003fe00001ffe00006e00000000000007ff80001ffc00002688000000000007ffe0000ff800002007000000000007fff0000ff800000c03800000000003fff0000ff800000000000000000001ffe0000ffc80000019000000000000ffe0000ff98000007d8000000000007fe0000ff1000000ff8000000000007fc00007f3000003ffc00000000000ff000007e0000003ffe00000000000ff000007e0000003ffe00000000000fe000003c0000001ffe00000000000fc0000020000000103c00000000001f80000000000000001c02000000001e00000000000000000002000000000c00000000000000000004000000001c0000000000000000000800000000180000000000000000000000000000180000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000004000000000f01fffff800000000000e000002efffefffffffc00000102f4f0001fffffffffffffff0001ffffff8001fffffffffffffffe0023fffffc01c3fffffffffffffffc0007fffffff3fffffffffffffffffe0ffdfffffffffffffffffffffffffffffffffffffffffffffffffffffffff";
+  const LW = 120,
+    LH = 60;
   const bits = [];
   for (const h of LAND) {
     const v = parseInt(h, 16);
     bits.push((v >> 3) & 1, (v >> 2) & 1, (v >> 1) & 1, v & 1);
   }
-  const gc = root.querySelector("#globe"), gx = gc.getContext("2d");
+  const gc = root.querySelector("#globe"),
+    gx = gc.getContext("2d");
   const gpts = [];
   for (let j = 0; j < LH; j++) {
-    const lat = (90 - (j + 0.5) * 180 / LH) * Math.PI / 180;
-    const n = Math.max(1, Math.round(LW * Math.cos(lat) / 1.15));
+    const lat = ((90 - ((j + 0.5) * 180) / LH) * Math.PI) / 180;
+    const n = Math.max(1, Math.round((LW * Math.cos(lat)) / 1.15));
     for (let k = 0; k < n; k++) {
-      const lon = (-180 + (k + 0.5) * 360 / n) * Math.PI / 180;
-      const i = Math.min(LW - 1, Math.floor((lon * 180 / Math.PI + 180) / 360 * LW));
+      const lon = ((-180 + ((k + 0.5) * 360) / n) * Math.PI) / 180;
+      const i = Math.min(LW - 1, Math.floor((((lon * 180) / Math.PI + 180) / 360) * LW));
       gpts.push([lat, lon, bits[j * LW + i]]);
     }
   }
-  const NG = [6.52 * Math.PI / 180, 3.38 * Math.PI / 180];
-  let rot = -NG[1] + 0.3, vel = 0.0052, drag = null;
+  const NG = [(6.52 * Math.PI) / 180, (3.38 * Math.PI) / 180];
+  let rot = -NG[1] + 0.3,
+    vel = 0.0052,
+    drag = null;
   function gsize() {
     const d = Math.min(devicePixelRatio || 1, 2);
     gc.width = gc.clientWidth * d;
     gc.height = gc.clientHeight * d;
   }
   gsize();
-  gc.addEventListener("pointerdown", e => { drag = { x: e.clientX, r: rot }; gc.setPointerCapture(e.pointerId); vel = 0; });
-  gc.addEventListener("pointermove", e => { if (drag) { const nr = drag.r + (e.clientX - drag.x) * 0.02; vel = nr - rot; rot = nr; } });
-  gc.addEventListener("pointerup", () => { drag = null; });
+  gc.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, r: rot };
+    gc.setPointerCapture(e.pointerId);
+    vel = 0;
+  });
+  gc.addEventListener("pointermove", (e) => {
+    if (drag) {
+      const nr = drag.r + (e.clientX - drag.x) * 0.02;
+      vel = nr - rot;
+      rot = nr;
+    }
+  });
+  gc.addEventListener("pointerup", () => {
+    drag = null;
+  });
   function drawGlobe(t) {
-    if (!drag) { rot += vel; vel += (0.0052 - vel) * 0.02; }
-    const W = gc.width, H = gc.height, R = W / 2 - 2, cx = W / 2, cy = H / 2, tilt = 0.25;
+    if (!drag) {
+      rot += vel;
+      vel += (0.0052 - vel) * 0.02;
+    }
+    const W = gc.width,
+      H = gc.height,
+      R = W / 2 - 2,
+      cx = W / 2,
+      cy = H / 2,
+      tilt = 0.25;
     gx.clearRect(0, 0, W, H);
     const g = gx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-    g.addColorStop(0, "#1a1240"); g.addColorStop(1, "#07050f");
-    gx.fillStyle = g; gx.beginPath(); gx.arc(cx, cy, R, 0, 7); gx.fill();
-    const ct = Math.cos(tilt), st = Math.sin(tilt);
+    g.addColorStop(0, "#1a1240");
+    g.addColorStop(1, "#07050f");
+    gx.fillStyle = g;
+    gx.beginPath();
+    gx.arc(cx, cy, R, 0, 7);
+    gx.fill();
+    const ct = Math.cos(tilt),
+      st = Math.sin(tilt);
     const proj = (lat, lon) => {
-      const x = Math.cos(lat) * Math.sin(lon + rot), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon + rot);
+      const x = Math.cos(lat) * Math.sin(lon + rot),
+        y = Math.sin(lat),
+        z = Math.cos(lat) * Math.cos(lon + rot);
       return [x, y * ct - z * st, y * st + z * ct];
     };
     const s = W / 58;
     for (const [lat, lon, l] of gpts) {
       const [x, y, z] = proj(lat, lon);
       if (z < 0) continue;
-      gx.fillStyle = l ? `rgba(182,170,240,${0.35 + z * 0.6})` : `rgba(182,170,240,${0.05 + z * 0.05})`;
+      gx.fillStyle = l
+        ? `rgba(182,170,240,${0.35 + z * 0.6})`
+        : `rgba(182,170,240,${0.05 + z * 0.05})`;
       const r = (l ? 1.05 : 0.6) * s;
       gx.fillRect(cx + x * R - r / 2, cy - y * R - r / 2, r, r);
     }
     const [x, y, z] = proj(NG[0], NG[1]);
     if (z > 0) {
-      const px = cx + x * R, py = cy - y * R, p = (t * 1.2) % 1;
+      const px = cx + x * R,
+        py = cy - y * R,
+        p = (t * 1.2) % 1;
       gx.strokeStyle = `rgba(34,197,94,${1 - p})`;
       gx.lineWidth = 1.5 * s;
-      gx.beginPath(); gx.arc(px, py, (2 + p * 8) * s, 0, 7); gx.stroke();
+      gx.beginPath();
+      gx.arc(px, py, (2 + p * 8) * s, 0, 7);
+      gx.stroke();
       gx.fillStyle = "#22c55e";
-      gx.beginPath(); gx.arc(px, py, 2.2 * s, 0, 7); gx.fill();
+      gx.beginPath();
+      gx.arc(px, py, 2.2 * s, 0, 7);
+      gx.fill();
     }
-    gx.strokeStyle = "rgba(182,170,240,.25)"; gx.lineWidth = 1;
-    gx.beginPath(); gx.arc(cx, cy, R, 0, 7); gx.stroke();
+    gx.strokeStyle = "rgba(182,170,240,.25)";
+    gx.lineWidth = 1;
+    gx.beginPath();
+    gx.arc(cx, cy, R, 0, 7);
+    gx.stroke();
   }
 
   /* ---------- headline scramble (calm 6s cycle + hover scramble) ---------- */
   const GL = "ⴰⴱⴳⴷⴹⴻⴼⴽⵀⵃⵄⵅⵇⵉⵊⵍⵎⵏⵓⵔⵕⵖⵙⵛⵜⵟⵡⵢⵣᐁᐃᐅᐊᐸᑌᑎᑐᑕᒉᒋᒍᒐᓀᓂᓄᓇᔦᔨᔪᔭᕓᕕᕗᕙ";
-  const head = root.querySelector("#head"), LINES = ["Built to\nlast.", "Tested to\nbreak.", "Secured to\nlaunch."];
-  let li = 0, cur = LINES[0], level = 0, target = 0, hovering = false, swapT = 0;
+  const head = root.querySelector("#head"),
+    LINES = ["Built to\nlast.", "Tested to\nbreak.", "Secured to\nlaunch."];
+  let li = 0,
+    cur = LINES[0],
+    level = 0,
+    target = 0,
+    hovering = false,
+    swapT = 0;
   const rg = () => GL[(Math.random() * GL.length) | 0];
-  const esc = c => c === "&" ? "&amp;" : c === "<" ? "&lt;" : c;
+  const esc = (c) => (c === "&" ? "&amp;" : c === "<" ? "&lt;" : c);
   let lastRender = "";
   function renderHead() {
     let html = "";
     for (let i = 0; i < cur.length; i++) {
       const c = cur[i];
-      if (c === " ") { html += " "; continue; }
-      if (c === "\n") { html += "<br>"; continue; }
+      if (c === " ") {
+        html += " ";
+        continue;
+      }
+      if (c === "\n") {
+        html += "<br>";
+        continue;
+      }
       const th = ((i * 37) % 100) / 100;
       html += level > th * 0.95 + 0.02 ? `<span class="g">${rg()}</span>` : esc(c);
     }
-    if (html !== lastRender) { head.innerHTML = html; lastRender = html; }
+    if (html !== lastRender) {
+      head.innerHTML = html;
+      lastRender = html;
+    }
   }
-  let hx = -1e4, hy = -1e4, tapT = -1e4;
-  on(window, "pointermove", e => { if (e.pointerType === "mouse") { hx = e.clientX; hy = e.clientY; } }, { passive: true });
-  on(document, "pointerleave", () => { hx = hy = -1e4; });
-  head.addEventListener("touchstart", () => { tapT = performance.now(); }, { passive: true });
+  let hx = -1e4,
+    hy = -1e4,
+    tapT = -1e4;
+  on(
+    window,
+    "pointermove",
+    (e) => {
+      if (e.pointerType === "mouse") {
+        hx = e.clientX;
+        hy = e.clientY;
+      }
+    },
+    { passive: true }
+  );
+  on(document, "pointerleave", () => {
+    hx = hy = -1e4;
+  });
+  head.addEventListener(
+    "touchstart",
+    () => {
+      tapT = performance.now();
+    },
+    { passive: true }
+  );
   function overText() {
     for (const r of head.getClientRects()) {
       if (hx >= r.left - 4 && hx <= r.right + 4 && hy >= r.top && hy <= r.bottom) return true;
@@ -114,38 +200,75 @@ export function startStudioHero(root) {
   function updateHead(now, dt) {
     hovering = overText() || now - tapT < 1600;
     swapT += dt;
-    if (!hovering && !reduce && swapT > 6.0) { swapT = 0; target = 1; }
-    if (target === 1 && level >= 1 && !hovering) { li = (li + 1) % LINES.length; cur = LINES[li]; target = 0; }
+    if (!hovering && !reduce && swapT > 6.0) {
+      swapT = 0;
+      target = 1;
+    }
+    if (target === 1 && level >= 1 && !hovering) {
+      li = (li + 1) % LINES.length;
+      cur = LINES[li];
+      target = 0;
+    }
     const goal = hovering ? 1 : target;
-    level += Math.sign(goal - level) * Math.min(Math.abs(goal - level), dt * (goal > level ? 2.6 : 1.6));
-    if (now - lastScr > 55) { lastScr = now; renderHead(); }
+    level +=
+      Math.sign(goal - level) * Math.min(Math.abs(goal - level), dt * (goal > level ? 2.6 : 1.6));
+    if (now - lastScr > 55) {
+      lastScr = now;
+      renderHead();
+    }
   }
 
   /* ---------- WebGL Particle Engine: Clean Studio Void Vortex (02) & Polar Quasar (04) ---------- */
   const cv = root.querySelector("#gl");
-  const gl = cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "high-performance" });
-  cv.addEventListener("webglcontextlost", e => e.preventDefault(), false);
+  const gl = cv.getContext("webgl", {
+    antialias: false,
+    alpha: false,
+    premultipliedAlpha: false,
+    powerPreference: "high-performance",
+  });
+  cv.addEventListener("webglcontextlost", (e) => e.preventDefault(), false);
 
   const PATHS = [
     "M350.297 300.5L328.578 290.481L267 262.076V319.994L350.297 352.532V300.5Z",
     "M432.293 232.141V197L267 262.076L328.578 290.481L432.293 232.141Z",
-    "M432.293 388.975V352.532L267 442.988V502.207L432.293 388.975Z"
+    "M432.293 388.975V352.532L267 442.988V502.207L432.293 388.975Z",
   ];
 
-  let W = 0, H = 0, DPR = 1, NS = 0, NB = 0;
+  let W = 0,
+    H = 0,
+    DPR = 1,
+    NS = 0,
+    NB = 0;
   let P, V, HOME, HEAT, SEED, BUF, LIT, COL, SZ, LIFE, EMBER, OX, OY;
-  let Scx = 0, Scy = 0, camZcX = 0, camZcY = 0, camPanX = 0, camPanY = 0;
+  let Scx = 0,
+    Scy = 0,
+    camZcX = 0,
+    camZcY = 0,
+    camPanX = 0,
+    camPanY = 0;
 
-  const hash = (x, y) => { const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); };
+  const hash = (x, y) => {
+    const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+    return h - Math.floor(h);
+  };
   const vnoise = (x, y) => {
-    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
-    const a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1);
+    const ix = Math.floor(x),
+      iy = Math.floor(y),
+      fx = x - ix,
+      fy = y - iy,
+      u = fx * fx * (3 - 2 * fx),
+      v = fy * fy * (3 - 2 * fy);
+    const a = hash(ix, iy),
+      b = hash(ix + 1, iy),
+      c = hash(ix, iy + 1),
+      d = hash(ix + 1, iy + 1);
     return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
   };
 
   const SMASK = (() => {
     const oc = document.createElement("canvas");
-    oc.width = 332; oc.height = 612;
+    oc.width = 332;
+    oc.height = 612;
     const o = oc.getContext("2d");
     o.setTransform(2, 0, 0, 2, -534, -394);
     PATHS.forEach((d, i) => {
@@ -157,23 +280,31 @@ export function startStudioHero(root) {
 
   function sPoint() {
     for (;;) {
-      const x = Math.random() * 332, y = Math.random() * 612, k = ((y | 0) * 332 + (x | 0)) * 4;
+      const x = Math.random() * 332,
+        y = Math.random() * 612,
+        k = ((y | 0) * 332 + (x | 0)) * 4;
       if (SMASK[k + 3] > 128) return [(x - 166) / 612, (y - 306) / 612, SMASK[k] > 128 ? 1 : 0];
     }
   }
 
-  let SL, SFACET, SFIT = { cx: 0, cy: 0, s: 1 };
+  let SL,
+    SFACET,
+    SFIT = { cx: 0, cy: 0, s: 1 };
   function sampleS(small) {
     const nCloud = small ? 13000 : 28000;
-    const out = [], facets = [];
+    const out = [],
+      facets = [];
     for (let j = 0; j < nCloud; j++) {
       const [x, y, isMidFold] = sPoint();
       const nn = vnoise(x * 7, y * 7) * 0.5 + 0.5;
       if (Math.random() > nn) continue;
-      let jx = (Math.random() - 0.5) * 0.009, jy = (Math.random() - 0.5) * 0.009;
+      let jx = (Math.random() - 0.5) * 0.009,
+        jy = (Math.random() - 0.5) * 0.009;
       if (Math.random() < 0.07) {
-        const r = (Math.random() ** 2) * 0.06, an = Math.random() * 6.283;
-        jx += Math.cos(an) * r; jy += Math.sin(an) * r;
+        const r = Math.random() ** 2 * 0.06,
+          an = Math.random() * 6.283;
+        jx += Math.cos(an) * r;
+        jy += Math.sin(an) * r;
       }
       out.push(x + jx, y + jy);
       facets.push(isMidFold);
@@ -185,48 +316,46 @@ export function startStudioHero(root) {
   const SPOSE = { size: 118, x: 12, y: 10, roll: 0 };
   function fitS() {
     const small = W < 760;
-    SFIT = { cx: W / 2 + SPOSE.x / 100 * W, cy: H / 2 + SPOSE.y / 100 * H, s: H * SPOSE.size / 100 * (small ? 0.75 : 1) };
+    SFIT = {
+      cx: W / 2 + (SPOSE.x / 100) * W,
+      cy: H / 2 + (SPOSE.y / 100) * H,
+      s: ((H * SPOSE.size) / 100) * (small ? 0.75 : 1),
+    };
   }
   function sUpdate(t) {
     const { cx, cy, s } = SFIT;
-    const rz = SPOSE.roll * Math.PI / 180, sc = s * (1 + Math.sin(t * 0.4) * 0.006);
-    const c = Math.cos(rz), sn = Math.sin(rz);
+    const rz = (SPOSE.roll * Math.PI) / 180,
+      sc = s * (1 + Math.sin(t * 0.4) * 0.006);
+    const c = Math.cos(rz),
+      sn = Math.sin(rz);
     for (let i = 0; i < NS; i++) {
-      const x = SL[i * 2] * sc, y = SL[i * 2 + 1] * sc;
+      const x = SL[i * 2] * sc,
+        y = SL[i * 2 + 1] * sc;
       HOME[i * 2] = cx + x * c - y * sn;
       HOME[i * 2 + 1] = cy + x * sn + y * c;
     }
-    Scx = cx; Scy = cy;
+    Scx = cx;
+    Scy = cy;
   }
 
   const SD = [
     [[-0.28, 0, -0.24, 1], [0.16, 0.35, 2.4, 0], [0, 0.62, 0.09, 0], 56000],
-    [[0.30, 0, 0.02, 1], [0.14, -0.4, 2.0, 1.7], [0, 0.56, -0.07, 0], 44000],
+    [[0.3, 0, 0.02, 1], [0.14, -0.4, 2.0, 1.7], [0, 0.56, -0.07, 0], 44000],
     [[-0.35, 0.3, -0.26, 0.8], [0.45, 0, 2.6, 0.5], [2, 0, 0.03, 0], 28000],
     [[-0.3, 0.3, -0.26, 0.98], [0.3, 0, 0, 0], [3, 0.004, 0.035, 0], 8000],
     [[0.45, 0.3, -0.26, 0.9], [0.26, 0, 0, 0], [3, 0.004, -0.03, 0], 7000],
     [[-0.05, 0.93, 0.3, 0.7], [0.58, 1.04, 1.06, 0.76], [4, 0.085, 2.2, 0.25], 42000],
-    [[0.03, 0.12, 0.27, 0.32], [0.24, 0.66, 0.5, 0.99], [5, 0.09, 5, 0.35], 22000],
-    [[0, 0, 0, 0], [0, 0, 0, 0], [9, 0, 0, 0], 0]
+    [[0.03, 0.12, 0.27, 0.32], [0.24, 0.66, 0.5, 0.99], [5, 0.09, 5, 0.35], 0],
+    [[0, 0, 0, 0], [0, 0, 0, 0], [9, 0, 0, 0], 0],
   ];
 
   const PAL = new Float32Array([
-    0.82, 0.76, 1.00,
-    0.60, 0.49, 1.00,
-    0.52, 0.40, 0.98,
-    0.40, 0.27, 0.92,
-    0.24, 0.12, 0.72,
-    0.34, 0.20, 1.00,
-    0.92, 0.92, 0.96,
-    0.76, 0.70, 1.00,
-    0.56, 0.48, 0.92,
-    0.42, 0.30, 0.84,
-    0.84, 0.76, 1.00,
-    0.60, 0.60, 0.64,
-    0.74, 0.74, 0.78,
-    0.96, 0.95, 1.00
+    0.82, 0.76, 1.0, 0.6, 0.49, 1.0, 0.52, 0.4, 0.98, 0.4, 0.27, 0.92, 0.24, 0.12, 0.72, 0.34, 0.2,
+    1.0, 0.92, 0.92, 0.96, 0.76, 0.7, 1.0, 0.56, 0.48, 0.92, 0.42, 0.3, 0.84, 0.84, 0.76, 1.0, 0.6,
+    0.6, 0.64, 0.74, 0.74, 0.78, 0.96, 0.95, 1.0,
   ]);
-  const BGC = [6, 6, 6, 13, 12, 12, 11], FUSE = [1, 1, 7, 10];
+  const BGC = [6, 6, 6, 13, 12, 12, 11],
+    FUSE = [1, 1, 7, 10];
 
   /* Program A: S Logo Particles with Velocity Speed-Streak Elongation */
   const VS = `
@@ -582,8 +711,12 @@ export function startStudioHero(root) {
   }
 
   let progA, progB, progBH, bufA, bufB, bufBH;
-  let UA = {}, UB = {}, UBH = {};
-  let LA = {}, LB = {}, LBH = {};
+  let UA = {},
+    UB = {},
+    UBH = {};
+  let LA = {},
+    LB = {},
+    LBH = {};
 
   if (gl) {
     progA = mk(VS, FS);
@@ -593,29 +726,76 @@ export function startStudioHero(root) {
     bufB = gl.createBuffer();
     bufBH = gl.createBuffer();
 
-    for (const n of ["res", "dpr", "zoom", "fade", "sc", "zc", "pan", "halo"]) UA[n] = gl.getUniformLocation(progA, n);
-    for (const n of ["res", "dpr", "zoom", "fade", "sc", "zc", "pan", "t", "rad", "tr", "r0", "r1", "r2", "bh", "mouse", "gravBoost", "uMode"]) UB[n] = gl.getUniformLocation(progB, n);
-    for (const n of ["res", "mouse", "mvel", "t", "rad", "bh", "zoom", "gravBoost", "uMode", "uJets"]) UBH[n] = gl.getUniformLocation(progBH, n);
+    for (const n of ["res", "dpr", "zoom", "fade", "sc", "zc", "pan", "halo"])
+      UA[n] = gl.getUniformLocation(progA, n);
+    for (const n of [
+      "res",
+      "dpr",
+      "zoom",
+      "fade",
+      "sc",
+      "zc",
+      "pan",
+      "t",
+      "rad",
+      "tr",
+      "r0",
+      "r1",
+      "r2",
+      "bh",
+      "mouse",
+      "gravBoost",
+      "uMode",
+    ])
+      UB[n] = gl.getUniformLocation(progB, n);
+    for (const n of [
+      "res",
+      "mouse",
+      "mvel",
+      "t",
+      "rad",
+      "bh",
+      "zoom",
+      "gravBoost",
+      "uMode",
+      "uJets",
+    ])
+      UBH[n] = gl.getUniformLocation(progBH, n);
 
-    LA = { aPosVel: gl.getAttribLocation(progA, "aPosVel"), aAttr: gl.getAttribLocation(progA, "aAttr") };
-    LB = { a0: gl.getAttribLocation(progB, "a0"), a1: gl.getAttribLocation(progB, "a1"), a2: gl.getAttribLocation(progB, "a2"), a3: gl.getAttribLocation(progB, "a3") };
+    LA = {
+      aPosVel: gl.getAttribLocation(progA, "aPosVel"),
+      aAttr: gl.getAttribLocation(progA, "aAttr"),
+    };
+    LB = {
+      a0: gl.getAttribLocation(progB, "a0"),
+      a1: gl.getAttribLocation(progB, "a1"),
+      a2: gl.getAttribLocation(progB, "a2"),
+      a3: gl.getAttribLocation(progB, "a3"),
+    };
     LBH = { aPos: gl.getAttribLocation(progBH, "aPos") };
 
     gl.useProgram(progA);
     gl.uniform3fv(gl.getUniformLocation(progA, "pal"), PAL);
     gl.useProgram(progB);
-    for (let j = 0; j < 3; j++) gl.uniform4fv(UB["r" + j], new Float32Array(SD.flatMap(r => r[j])));
+    for (let j = 0; j < 3; j++)
+      gl.uniform4fv(UB["r" + j], new Float32Array(SD.flatMap((r) => r[j])));
 
     gl.bindBuffer(gl.ARRAY_BUFFER, bufBH);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW
+    );
 
     gl.enable(gl.BLEND);
   }
 
   function build() {
     DPR = Math.min(devicePixelRatio || 1, 1.75);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * DPR; cv.height = H * DPR;
+    W = innerWidth;
+    H = innerHeight;
+    cv.width = W * DPR;
+    cv.height = H * DPR;
     gl.viewport(0, 0, cv.width, cv.height);
     const small = W < 760;
 
@@ -641,15 +821,17 @@ export function startStudioHero(root) {
       SEED[i] = Math.random();
       LIFE[i] = 1.0;
       EMBER[i] = 0.0;
-      const a = Math.random() * 6.283, r = Math.pow(Math.random(), 0.6);
-      OX[i] = Math.cos(a) * r; OY[i] = Math.sin(a) * r;
+      const a = Math.random() * 6.283,
+        r = Math.pow(Math.random(), 0.6);
+      OX[i] = Math.cos(a) * r;
+      OY[i] = Math.sin(a) * r;
     }
     sUpdate(0);
 
     for (let i = 0; i < NS; i++) {
       P[i * 2] = HOME[i * 2] + (Math.random() - 0.5) * W;
       P[i * 2 + 1] = HOME[i * 2 + 1] + (Math.random() - 0.5) * H;
-      const own = SFACET[i] ? (Math.random() < 0.72 ? 4 : 5) : (Math.random() < 0.65 ? 1 : 2);
+      const own = SFACET[i] ? (Math.random() < 0.72 ? 4 : 5) : Math.random() < 0.65 ? 1 : 2;
       const alt = [6, 13, 10][(Math.random() * 3) | 0];
       COL[i] = own * 16 + alt;
       const r = Math.random();
@@ -662,7 +844,8 @@ export function startStudioHero(root) {
     const B = new Float32Array((small ? 72000 : 210000) * 14);
     NB = 0;
     for (let r = 0; r < SD.length - 1; r++) {
-      const [, , , count] = SD[r], n = (count * (small ? 0.42 : 1)) | 0;
+      const [, , , count] = SD[r],
+        n = (count * (small ? 0.42 : 1)) | 0;
       for (let k = 0; k < n; k++) {
         const i = NB * 14;
         B[i] = Math.random();
@@ -670,24 +853,36 @@ export function startStudioHero(root) {
         B[i + 2] = (Math.random() + Math.random() + Math.random() - 1.5) * 4;
         B[i + 3] = (Math.random() + Math.random() + Math.random() - 1.5) * 4;
         B[i + 4] = r;
-        B[i + 5] = (Math.random() < 0.03 ? 4.5 + Math.random() * 2 : 0.9 + Math.random() * 0.8);
+        B[i + 5] = Math.random() < 0.03 ? 4.5 + Math.random() * 2 : 0.9 + Math.random() * 0.8;
         B[i + 6] = Math.random();
-        const c0 = r < 5 ? BGC[r] : 13, c1 = FUSE[r % 4];
-        B[i + 8] = PAL[c0 * 3]; B[i + 9] = PAL[c0 * 3 + 1]; B[i + 10] = PAL[c0 * 3 + 2];
-        B[i + 11] = PAL[c1 * 3]; B[i + 12] = PAL[c1 * 3 + 1]; B[i + 13] = PAL[c1 * 3 + 2];
+        const c0 = r < 5 ? BGC[r] : 13,
+          c1 = FUSE[r % 4];
+        B[i + 8] = PAL[c0 * 3];
+        B[i + 9] = PAL[c0 * 3 + 1];
+        B[i + 10] = PAL[c0 * 3 + 2];
+        B[i + 11] = PAL[c1 * 3];
+        B[i + 12] = PAL[c1 * 3 + 1];
+        B[i + 13] = PAL[c1 * 3 + 2];
         NB++;
       }
     }
     const nStars = small ? 3500 : 12000;
     for (let k = 0; k < nStars; k++) {
-      const i = NB * 14, col = BGC[(Math.random() * 7) | 0];
-      B[i] = 0; B[i + 1] = 0;
-      B[i + 2] = Math.random(); B[i + 3] = Math.random();
+      const i = NB * 14,
+        col = BGC[(Math.random() * 7) | 0];
+      B[i] = 0;
+      B[i + 1] = 0;
+      B[i + 2] = Math.random();
+      B[i + 3] = Math.random();
       B[i + 4] = -1;
-      B[i + 5] = (Math.random() < 0.04 ? 2.2 + Math.random() * 1.4 : 0.7 + Math.random() * 1.0);
+      B[i + 5] = Math.random() < 0.04 ? 2.2 + Math.random() * 1.4 : 0.7 + Math.random() * 1.0;
       B[i + 6] = Math.random();
-      B[i + 8] = PAL[col * 3]; B[i + 9] = PAL[col * 3 + 1]; B[i + 10] = PAL[col * 3 + 2];
-      B[i + 11] = PAL[39]; B[i + 12] = PAL[40]; B[i + 13] = PAL[41];
+      B[i + 8] = PAL[col * 3];
+      B[i + 9] = PAL[col * 3 + 1];
+      B[i + 10] = PAL[col * 3 + 2];
+      B[i + 11] = PAL[39];
+      B[i + 12] = PAL[40];
+      B[i + 13] = PAL[41];
       NB++;
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, bufB);
@@ -699,16 +894,36 @@ export function startStudioHero(root) {
   }
 
   const m = { x: -1e4, y: -1e4, vx: 0, vy: 0, px: -1e4, py: -1e4, on: false, down: false };
-  on(window, "pointermove", e => {
-    if (!m.on) { m.px = e.clientX; m.py = e.clientY; }
-    m.x = e.clientX; m.y = e.clientY; m.on = true;
-  }, { passive: true });
-  on(window, "pointerdown", () => { m.down = true; });
-  on(window, "pointerup", () => { m.down = false; });
-  on(document, "pointerleave", () => { m.on = false; m.down = false; });
+  on(
+    window,
+    "pointermove",
+    (e) => {
+      if (!m.on) {
+        m.px = e.clientX;
+        m.py = e.clientY;
+      }
+      m.x = e.clientX;
+      m.y = e.clientY;
+      m.on = true;
+    },
+    { passive: true }
+  );
+  on(window, "pointerdown", () => {
+    m.down = true;
+  });
+  on(window, "pointerup", () => {
+    m.down = false;
+  });
+  on(document, "pointerleave", () => {
+    m.on = false;
+    m.down = false;
+  });
 
   const TR = new Float32Array(96);
-  let TRL = [], BH = 0, gravBoost = 1.0, LOOSE = 0;
+  let TRL = [],
+    BH = 0,
+    gravBoost = 1.0,
+    LOOSE = 0;
 
   function trail(t) {
     const mOn = m.on ? 1 : 0;
@@ -718,10 +933,13 @@ export function startStudioHero(root) {
     if (m.on) {
       const L = TRL[TRL.length - 1];
       if (!L || Math.hypot(m.x - L.x, m.y - L.y) > 12) TRL.push({ x: m.x, y: m.y, t, s: 1 });
-      else { L.t = t; L.s = 1; }
+      else {
+        L.t = t;
+        L.s = 1;
+      }
     }
 
-    TRL = TRL.filter(q => t - q.t < 3.4);
+    TRL = TRL.filter((q) => t - q.t < 3.4);
     if (TRL.length > 60) TRL = TRL.slice(-60);
     TR.fill(0);
     for (let k = 0; k < 24; k++) TR[k * 4 + 2] = -1e4;
@@ -729,7 +947,10 @@ export function startStudioHero(root) {
     for (let k = 0; k < Math.min(24, n); k++) {
       const q = TRL[n - 1 - Math.floor(k * Math.max(1, n / 24))];
       if (!q) break;
-      TR[k * 4] = q.x; TR[k * 4 + 1] = q.y; TR[k * 4 + 2] = q.t; TR[k * 4 + 3] = q.s;
+      TR[k * 4] = q.x;
+      TR[k * 4 + 1] = q.y;
+      TR[k * 4 + 2] = q.t;
+      TR[k * 4 + 3] = q.s;
     }
   }
 
@@ -740,30 +961,34 @@ export function startStudioHero(root) {
     const rawVy = m.on ? m.y - m.py : 0;
     m.vx += (rawVx - m.vx) * 0.22;
     m.vy += (rawVy - m.vy) * 0.22;
-    m.px = m.x; m.py = m.y;
+    m.px = m.x;
+    m.py = m.y;
 
     trail(t);
     curScale += (bhScale - curScale) * 0.14;
 
     // Clean camera trajectory: zoom through the S and pan toward Top-Right Milky Way (0.80*W, 0.24*H)
-    const mwX = W * 0.80, mwY = H * 0.24;
+    const mwX = W * 0.8,
+      mwY = H * 0.24;
     const sStep = Math.max(0, Math.min(1, (zoom - 0.12) / 0.76));
     const steerT = sStep * sStep * (3 - 2 * sStep);
     camZcX = Scx + (mwX - Scx) * steerT;
     camZcY = Scy + (mwY - Scy) * steerT;
-    camPanX = (W * 0.50 - camZcX) * steerT * 0.78;
+    camPanX = (W * 0.5 - camZcX) * steerT * 0.78;
     camPanY = (H * 0.36 - camZcY) * steerT * 0.78;
 
     const R = Math.max(90, Math.min(W, H) * 0.13) * curScale * gravBoost;
     const RB = bhMode === 0 ? R * 2.95 : R * 2.65;
     const RB2 = RB * RB;
     const rHor = (bhMode === 0 ? 0.34 : 0.28) * R;
-    const Wd = R * 0.95, Wd2 = Wd * Wd;
+    const Wd = R * 0.95,
+      Wd2 = Wd * Wd;
 
     const dd = m.on ? Math.hypot(m.x - Scx, m.y - Scy) / (Math.min(W, H) * 0.5) : 0;
     const goal = m.on ? Math.max(0, Math.min(1, (dd - 0.35) / 0.7)) : 0;
     LOOSE += (goal - LOOSE) * 0.04;
-    const spread = Math.min(W, H) * 0.075 * LOOSE, shk = 4.5 * LOOSE;
+    const spread = Math.min(W, H) * 0.075 * LOOSE,
+      shk = 4.5 * LOOSE;
 
     const recent = [];
     for (let k = TRL.length - 1; k >= 0 && recent.length < 10; k -= 2) {
@@ -772,7 +997,8 @@ export function startStudioHero(root) {
     const cursorSpd = Math.hypot(m.vx, m.vy);
 
     for (let i = 0; i < NS; i++) {
-      const ix = i * 2, iy = ix + 1;
+      const ix = i * 2,
+        iy = ix + 1;
 
       if (LIFE[i] < 0.0) {
         LIFE[i] = Math.min(0.0, LIFE[i] + 0.016);
@@ -783,26 +1009,44 @@ export function startStudioHero(root) {
         EMBER[i] = Math.max(0.0, EMBER[i] - 0.015);
       }
 
-      const x = P[ix], y = P[iy];
-      let hx = HOME[ix] + Math.sin(t * 0.9 + HOME[iy] * 0.018) * 2.4 + OX[i] * spread + Math.sin(t * 9 + SEED[i] * 40) * shk;
-      let hy = HOME[iy] + Math.sin(t * 1.2 + HOME[ix] * 0.02) * 4.0 + OY[i] * spread + Math.cos(t * 8 + SEED[i] * 30) * shk;
+      const x = P[ix],
+        y = P[iy];
+      let hx =
+        HOME[ix] +
+        Math.sin(t * 0.9 + HOME[iy] * 0.018) * 2.4 +
+        OX[i] * spread +
+        Math.sin(t * 9 + SEED[i] * 40) * shk;
+      let hy =
+        HOME[iy] +
+        Math.sin(t * 1.2 + HOME[ix] * 0.02) * 4.0 +
+        OY[i] * spread +
+        Math.cos(t * 8 + SEED[i] * 30) * shk;
 
       let h = HEAT[i] * (EMBER[i] > 0.05 ? 0.976 : 0.955);
       let k = EMBER[i] > 0.05 ? 0.0045 : 0.024;
       let inBH = false;
 
-      const dx = x - m.x, dy = y - m.y;
+      const dx = x - m.x,
+        dy = y - m.y;
       const d2 = dx * dx + dy * dy;
 
       if (BH > 0.02 && d2 < RB2 && LIFE[i] >= 0.0) {
         inBH = true;
         const d = Math.sqrt(d2) + 0.01;
         const pull = (1 - d / RB) * BH;
-        const nx = -dx / d, ny = -dy / d;
-        const tx = -dy / d, ty = dx / d;
+        const nx = -dx / d,
+          ny = -dy / d;
+        const tx = -dy / d,
+          ty = dx / d;
 
         // Gentle trailing cooling embers when moving away
-        if (d > rHor * 1.08 && d < rHor * 1.95 && EMBER[i] <= 0.01 && SEED[i] < 0.11 && cursorSpd > 3.8) {
+        if (
+          d > rHor * 1.08 &&
+          d < rHor * 1.95 &&
+          EMBER[i] <= 0.01 &&
+          SEED[i] < 0.11 &&
+          cursorSpd > 3.8
+        ) {
           EMBER[i] = 1.0 + SEED[i] * 1.1;
           V[ix] += tx * 1.5 + m.vx * 0.11;
           V[iy] += ty * 1.5 + m.vy * 0.11;
@@ -825,7 +1069,7 @@ export function startStudioHero(root) {
 
           if (d < rHor * 0.74 || LIFE[i] <= 0.02) {
             if (bhMode === 1 && bhJets > 0.5 && SEED[i] < 0.16) {
-              const poleDir = (i % 2 === 0) ? -1 : 1;
+              const poleDir = i % 2 === 0 ? -1 : 1;
               P[ix] = m.x + (Math.random() - 0.5) * rHor * 0.4;
               P[iy] = m.y + poleDir * rHor * 1.05;
               V[ix] = (Math.random() - 0.5) * 1.1;
@@ -838,7 +1082,8 @@ export function startStudioHero(root) {
             // Carved Void Scar before silently regrowing at HOME
             P[ix] = hx + (Math.random() - 0.5) * 14;
             P[iy] = hy + (Math.random() - 0.5) * 14;
-            V[ix] = 0; V[iy] = 0;
+            V[ix] = 0;
+            V[iy] = 0;
             HEAT[i] = 0;
             EMBER[i] = 0;
             LIFE[i] = -(1.3 + SEED[i] * 1.1);
@@ -851,7 +1096,8 @@ export function startStudioHero(root) {
         let slow = 1.0;
         for (let qIdx = 0; qIdx < recent.length; qIdx++) {
           const q = recent[qIdx];
-          const ex = HOME[ix] - q.x, ey = HOME[iy] - q.y;
+          const ex = HOME[ix] - q.x,
+            ey = HOME[iy] - q.y;
           const e2 = ex * ex + ey * ey;
           if (e2 < Wd2) {
             const age = t - q.t;
@@ -870,7 +1116,7 @@ export function startStudioHero(root) {
         h = Math.max(h, Math.min(0.75, EMBER[i] * 0.36));
       }
 
-      const dm = inBH ? 0.865 : (EMBER[i] > 0.05 ? 0.945 : 0.90);
+      const dm = inBH ? 0.865 : EMBER[i] > 0.05 ? 0.945 : 0.9;
       V[ix] = (V[ix] + (hx - x) * k) * dm;
       V[iy] = (V[iy] + (hy - y) * k) * dm;
       P[ix] = x + V[ix];
@@ -880,7 +1126,10 @@ export function startStudioHero(root) {
   }
 
   let zoom = 0;
-  const copy = root.querySelector("#copy"), status = root.querySelector("#status"), hint = root.querySelector("#hint"), hero = root.querySelector("#hero");
+  const copy = root.querySelector("#copy"),
+    status = root.querySelector("#status"),
+    hint = root.querySelector("#hint"),
+    hero = root.querySelector("#hero");
 
   function draw(t) {
     gl.clearColor(0.02, 0.016, 0.035, 1.0);
@@ -891,10 +1140,14 @@ export function startStudioHero(root) {
     gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(progB);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufB);
-    gl.enableVertexAttribArray(LB.a0); gl.vertexAttribPointer(LB.a0, 4, gl.FLOAT, false, 56, 0);
-    gl.enableVertexAttribArray(LB.a1); gl.vertexAttribPointer(LB.a1, 4, gl.FLOAT, false, 56, 16);
-    gl.enableVertexAttribArray(LB.a2); gl.vertexAttribPointer(LB.a2, 3, gl.FLOAT, false, 56, 32);
-    gl.enableVertexAttribArray(LB.a3); gl.vertexAttribPointer(LB.a3, 3, gl.FLOAT, false, 56, 44);
+    gl.enableVertexAttribArray(LB.a0);
+    gl.vertexAttribPointer(LB.a0, 4, gl.FLOAT, false, 56, 0);
+    gl.enableVertexAttribArray(LB.a1);
+    gl.vertexAttribPointer(LB.a1, 4, gl.FLOAT, false, 56, 16);
+    gl.enableVertexAttribArray(LB.a2);
+    gl.vertexAttribPointer(LB.a2, 3, gl.FLOAT, false, 56, 32);
+    gl.enableVertexAttribArray(LB.a3);
+    gl.vertexAttribPointer(LB.a3, 3, gl.FLOAT, false, 56, 44);
     gl.uniform2f(UB.res, W, H);
     gl.uniform1f(UB.dpr, DPR);
     gl.uniform1f(UB.zoom, zoom);
@@ -910,13 +1163,15 @@ export function startStudioHero(root) {
     gl.uniform1f(UB.gravBoost, gravBoost);
     gl.uniform1f(UB.uMode, bhMode);
     gl.drawArrays(gl.POINTS, 0, NB);
-    gl.disableVertexAttribArray(LB.a0); gl.disableVertexAttribArray(LB.a1);
-    gl.disableVertexAttribArray(LB.a2); gl.disableVertexAttribArray(LB.a3);
+    gl.disableVertexAttribArray(LB.a0);
+    gl.disableVertexAttribArray(LB.a1);
+    gl.disableVertexAttribArray(LB.a2);
+    gl.disableVertexAttribArray(LB.a3);
 
     gl.blendFunc(gl.ONE, gl.ONE);
     for (let i = 0; i < NS; i++) {
       const j = i * 8;
-      BUF[j]     = P[i * 2];
+      BUF[j] = P[i * 2];
       BUF[j + 1] = P[i * 2 + 1];
       BUF[j + 2] = V[i * 2];
       BUF[j + 3] = V[i * 2 + 1];
@@ -928,8 +1183,10 @@ export function startStudioHero(root) {
     gl.useProgram(progA);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufA);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, BUF);
-    gl.enableVertexAttribArray(LA.aPosVel); gl.vertexAttribPointer(LA.aPosVel, 4, gl.FLOAT, false, 32, 0);
-    gl.enableVertexAttribArray(LA.aAttr);   gl.vertexAttribPointer(LA.aAttr, 4, gl.FLOAT, false, 32, 16);
+    gl.enableVertexAttribArray(LA.aPosVel);
+    gl.vertexAttribPointer(LA.aPosVel, 4, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(LA.aAttr);
+    gl.vertexAttribPointer(LA.aAttr, 4, gl.FLOAT, false, 32, 16);
     gl.uniform2f(UA.res, W, H);
     gl.uniform1f(UA.dpr, DPR);
     gl.uniform1f(UA.zoom, zoom);
@@ -937,9 +1194,12 @@ export function startStudioHero(root) {
     gl.uniform2f(UA.sc, Scx, Scy);
     gl.uniform2f(UA.zc, camZcX, camZcY);
     gl.uniform2f(UA.pan, camPanX, camPanY);
-    gl.uniform1f(UA.halo, 1); gl.drawArrays(gl.POINTS, 0, NS);
-    gl.uniform1f(UA.halo, 0); gl.drawArrays(gl.POINTS, 0, NS);
-    gl.disableVertexAttribArray(LA.aPosVel); gl.disableVertexAttribArray(LA.aAttr);
+    gl.uniform1f(UA.halo, 1);
+    gl.drawArrays(gl.POINTS, 0, NS);
+    gl.uniform1f(UA.halo, 0);
+    gl.drawArrays(gl.POINTS, 0, NS);
+    gl.disableVertexAttribArray(LA.aPosVel);
+    gl.disableVertexAttribArray(LA.aAttr);
 
     if (BH > 0.01 && !reduce) {
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -970,19 +1230,24 @@ export function startStudioHero(root) {
   const curGrab = curEl.querySelector(".cur-grab");
   const finePtr = matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce;
   const CUR = {
-    cx: -1e4, cy: -1e4,
-    rx: -1e4, ry: -1e4,
-    rw: 38, rh: 38,
-    trw: 38, trh: 38,
+    cx: -1e4,
+    cy: -1e4,
+    rx: -1e4,
+    ry: -1e4,
+    rw: 38,
+    rh: 38,
+    trw: 38,
+    trh: 38,
     hoverEl: null,
     hoverKind: "space",
-    vis: false
+    vis: false,
   };
   if (finePtr) {
     document.documentElement.classList.add("has-cur");
     const classifyTarget = (el) => {
       if (drag) return { kind: "grabbing", el: gc };
-      if (!el || el === document.documentElement || el === document.body) return { kind: "space", el: null };
+      if (!el || el === document.documentElement || el === document.body)
+        return { kind: "space", el: null };
       const globe = el.closest("#globe");
       if (globe) return { kind: "grab", el: globe };
       const link = el.closest("a, button, .cta, .ghost, .back-top");
@@ -991,29 +1256,50 @@ export function startStudioHero(root) {
       if (txt) return { kind: "text", el: txt };
       return { kind: "space", el: null };
     };
-    on(window, "pointermove", e => {
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      CUR.cx = e.clientX;
-      CUR.cy = e.clientY;
-      if (CUR.rx < -5000) { CUR.rx = CUR.cx; CUR.ry = CUR.cy; }
-      const hit = classifyTarget(e.target);
-      CUR.hoverKind = hit.kind;
-      CUR.hoverEl = hit.el;
-      if (!CUR.vis) { CUR.vis = true; curEl.classList.add("vis"); }
-    }, { passive: true });
-    on(window, "pointerdown", e => {
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      const hit = classifyTarget(e.target);
-      CUR.hoverKind = hit.kind;
-      CUR.hoverEl = hit.el;
-    }, { passive: true });
-    on(window, "pointerup", e => {
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      const el = document.elementFromPoint(CUR.cx, CUR.cy);
-      const hit = classifyTarget(el);
-      CUR.hoverKind = hit.kind;
-      CUR.hoverEl = hit.el;
-    }, { passive: true });
+    on(
+      window,
+      "pointermove",
+      (e) => {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        CUR.cx = e.clientX;
+        CUR.cy = e.clientY;
+        if (CUR.rx < -5000) {
+          CUR.rx = CUR.cx;
+          CUR.ry = CUR.cy;
+        }
+        const hit = classifyTarget(e.target);
+        CUR.hoverKind = hit.kind;
+        CUR.hoverEl = hit.el;
+        if (!CUR.vis) {
+          CUR.vis = true;
+          curEl.classList.add("vis");
+        }
+      },
+      { passive: true }
+    );
+    on(
+      window,
+      "pointerdown",
+      (e) => {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        const hit = classifyTarget(e.target);
+        CUR.hoverKind = hit.kind;
+        CUR.hoverEl = hit.el;
+      },
+      { passive: true }
+    );
+    on(
+      window,
+      "pointerup",
+      (e) => {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        const el = document.elementFromPoint(CUR.cx, CUR.cy);
+        const hit = classifyTarget(el);
+        CUR.hoverKind = hit.kind;
+        CUR.hoverEl = hit.el;
+      },
+      { passive: true }
+    );
     on(document, "pointerleave", () => {
       CUR.vis = false;
       curEl.classList.remove("vis");
@@ -1029,7 +1315,8 @@ export function startStudioHero(root) {
     let mode = drag ? "grabbing" : CUR.hoverKind;
     if (mode === "space" && zoom >= 0.72) mode = "page";
 
-    let tx = CUR.cx, ty = CUR.cy;
+    let tx = CUR.cx,
+      ty = CUR.cy;
     if (mode === "link" && CUR.hoverEl) {
       const r = CUR.hoverEl.getBoundingClientRect();
       if (r.width > 0 && r.height > 0) {
@@ -1038,19 +1325,23 @@ export function startStudioHero(root) {
         CUR.trw = Math.max(46, r.width + 14);
         CUR.trh = Math.max(32, r.height + 10);
       } else {
-        CUR.trw = 50; CUR.trh = 50;
+        CUR.trw = 50;
+        CUR.trh = 50;
       }
     } else if (mode === "grab" || mode === "grabbing") {
       const r = gc.getBoundingClientRect();
       tx = r.left + r.width * 0.5;
       ty = r.top + r.height * 0.5;
       const szG = mode === "grabbing" ? r.width + 14 : r.width + 10;
-      CUR.trw = szG; CUR.trh = szG;
+      CUR.trw = szG;
+      CUR.trh = szG;
     } else if (mode === "page") {
-      CUR.trw = 24; CUR.trh = 24;
+      CUR.trw = 24;
+      CUR.trh = 24;
     } else {
       const szS = m.down ? 24 : 38;
-      CUR.trw = szS; CUR.trh = szS;
+      CUR.trw = szS;
+      CUR.trh = szS;
     }
 
     const ease = mode === "link" || mode === "grab" || mode === "grabbing" ? 0.28 : 0.24;
@@ -1060,7 +1351,7 @@ export function startStudioHero(root) {
     CUR.rh += (CUR.trh - CUR.rh) * 0.24;
 
     curEl.dataset.mode = mode;
-    curEl.dataset.boost = (m.down && mode === "space") ? "1" : "0";
+    curEl.dataset.boost = m.down && mode === "space" ? "1" : "0";
 
     curCore.style.transform = `translate3d(${CUR.cx}px, ${CUR.cy}px, 0) translate(-50%, -50%)`;
     curIbeam.style.transform = `translate3d(${CUR.cx}px, ${CUR.cy}px, 0) translate(-50%, -50%) scaleY(${mode === "text" ? 1 : 0.7})`;
@@ -1101,7 +1392,10 @@ export function startStudioHero(root) {
   let rt;
   on(window, "resize", () => {
     clearTimeout(rt);
-    rt = setTimeout(() => { build(); gsize(); }, 150);
+    rt = setTimeout(() => {
+      build();
+      gsize();
+    }, 150);
   });
   renderHead();
   raf = requestAnimationFrame(frame);

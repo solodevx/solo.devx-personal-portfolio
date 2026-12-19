@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -9,20 +10,42 @@ import { SoundToggle } from "./sound-toggle";
 import { NavGlobe } from "./nav-globe";
 
 /* ---------- Live Lagos clock (24-hour, with seconds) ---------- */
-// Shows "--:--:--" on the server so server & browser HTML match
+// One shared ticking value: React needs the same string back until the clock really changes
+const fmt = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+  timeZone: "Africa/Lagos",
+});
+let now = "--:--:--";
+const listeners = new Set<() => void>();
+let timer: ReturnType<typeof setInterval> | null = null;
 const subscribe = (cb: () => void) => {
-  const id = setInterval(cb, 1000);
-  return () => clearInterval(id);
+  listeners.add(cb);
+  if (!timer) {
+    now = fmt.format(new Date());
+    timer = setInterval(() => {
+      now = fmt.format(new Date());
+      listeners.forEach((l) => l());
+    }, 1000);
+  }
+  return () => {
+    listeners.delete(cb);
+    if (!listeners.size && timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  };
 };
-const lagosTime = () =>
-  new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-    timeZone: "Africa/Lagos",
-  }).format(new Date());
-const useLagosTime = () => useSyncExternalStore(subscribe, lagosTime, () => "--:--:--");
+// Shows "--:--:--" on the server so server & browser HTML match
+const useLagosTime = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => now,
+    () => "--:--:--"
+  );
+export { useLagosTime };
 
 function LagosClock() {
   const time = useLagosTime();
@@ -86,7 +109,16 @@ const menuLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
+const blogLinks = [
+  { href: "/blog", label: "Posts" },
+  { href: "/blog#newsletter", label: "Newsletter" },
+  { href: "/", label: "Main" },
+  { href: "/studio", label: "Studio" },
+];
+
 export function Nav() {
+  const blog = usePathname()?.startsWith("/blog") ?? false; // the blog gets a calmer nav
+  const links = blog ? blogLinks : menuLinks;
   const [open, setOpen] = useState(false);
   const [tip, setTip] = useState(false);
   useEffect(() => {
@@ -113,7 +145,10 @@ export function Nav() {
         <nav className="mx-auto grid h-16 max-w-7xl sm:h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 md:px-10">
           {/* Left: globe + live clock */}
           <div className="relative flex items-center gap-3">
-            <NavGlobe className="h-11! w-11! sm:h-[58px]! sm:w-[58px]!" onTap={() => setTip((v) => !v)} />
+            <NavGlobe
+              className="h-11! w-11! sm:h-[58px]! sm:w-[58px]!"
+              onTap={() => setTip((v) => !v)}
+            />
             <div className="hidden sm:block">
               <LagosClock />
             </div>
@@ -121,33 +156,63 @@ export function Nav() {
           </div>
 
           {/* Centre: logo */}
-          <Link
-            href="/"
-            aria-label="solo.devx home"
-            className="logo-link flex items-center justify-self-center"
-            onClick={() => setOpen(false)}
-          >
-            <Logo mode="nav" className="h-12 w-auto" />
-          </Link>
+          {blog ? (
+            <Link
+              href="/blog"
+              aria-label="Blog home"
+              className="logo-link flex flex-col items-center justify-self-center"
+              onClick={() => setOpen(false)}
+            >
+              <Logo mode="nav" className="h-8 w-auto sm:h-9" />
+              <span className="mt-1 font-mono text-[8px] tracking-[0.35em] text-muted">
+                SOLO.DEVX
+              </span>
+              <span className="font-mono text-[13px] font-semibold tracking-[0.3em]">BLOG</span>
+            </Link>
+          ) : (
+            <Link
+              href="/"
+              aria-label="solo.devx home"
+              className="logo-link flex flex-col items-center justify-self-center"
+              onClick={() => setOpen(false)}
+            >
+              <Logo mode="nav" className="h-9 w-auto sm:h-10" />
+              <span className="mt-1 font-mono text-[10px] tracking-[0.35em] text-muted">
+                SOLO.DEVX
+              </span>
+            </Link>
+          )}
 
           {/* Right (desktop) */}
-          <div className="hidden items-center justify-end gap-5 md:flex">
-            <Link href="/studio" className="text-sm text-muted transition-colors hover:text-fg">
-              Studio
-            </Link>
-            <Link href="/blog" className="text-sm text-muted transition-colors hover:text-fg">
-              Blog
-            </Link>
-            <ModeSwitch />
-            <SoundToggle />
-            <ThemeToggle />
-            <Link
-              href="/#contact"
-              className="rounded-full bg-fg px-5 py-2.5 text-sm font-semibold text-canvas transition-opacity hover:opacity-85"
-            >
-              Let&apos;s talk →
-            </Link>
-          </div>
+          {blog ? (
+            <div className="hidden items-center justify-end gap-6 md:flex">
+              <Link href="/" className="text-sm text-muted transition-colors hover:text-fg">
+                Main
+              </Link>
+              <Link href="/studio" className="text-sm text-muted transition-colors hover:text-fg">
+                Studio
+              </Link>
+              <ThemeToggle />
+            </div>
+          ) : (
+            <div className="hidden items-center justify-end gap-5 md:flex">
+              <Link href="/studio" className="text-sm text-muted transition-colors hover:text-fg">
+                Studio
+              </Link>
+              <Link href="/blog" className="text-sm text-muted transition-colors hover:text-fg">
+                Blog
+              </Link>
+              <ModeSwitch />
+              <SoundToggle />
+              <ThemeToggle />
+              <Link
+                href="/#contact"
+                className="rounded-full bg-fg px-5 py-2.5 text-sm font-semibold text-canvas transition-opacity hover:opacity-85"
+              >
+                Let&apos;s talk →
+              </Link>
+            </div>
+          )}
 
           {/* Right (mobile) */}
           <div className="flex items-center justify-end gap-3 md:hidden">
@@ -186,7 +251,7 @@ export function Nav() {
           </div>
 
           <ul className="mt-16 flex flex-col gap-4">
-            {menuLinks.map((l, i) => (
+            {links.map((l, i) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -202,16 +267,35 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="mt-auto flex items-center justify-between">
-            <ModeSwitch />
-            <Link
-              href="/#contact"
-              onClick={() => setOpen(false)}
-              className="rounded-full bg-fg px-5 py-2.5 text-sm font-semibold text-canvas"
-            >
-              Let&apos;s talk →
-            </Link>
-          </div>
+          {blog && (
+            <div className="mt-auto flex items-center justify-between">
+              <div className="flex gap-5 font-mono text-xs tracking-[0.15em] text-muted">
+                <a
+                  href="https://medium.com/@chukwunnoso.isu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  MEDIUM ↗
+                </a>
+                <a href="https://solodevx.substack.com" target="_blank" rel="noopener noreferrer">
+                  SUBSTACK ↗
+                </a>
+              </div>
+              <ThemeToggle />
+            </div>
+          )}
+          {!blog && (
+            <div className="mt-auto flex items-center justify-between">
+              <ModeSwitch />
+              <Link
+                href="/#contact"
+                onClick={() => setOpen(false)}
+                className="rounded-full bg-fg px-5 py-2.5 text-sm font-semibold text-canvas"
+              >
+                Let&apos;s talk →
+              </Link>
+            </div>
+          )}
         </div>
       )}
     </>

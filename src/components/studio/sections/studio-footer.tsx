@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FaGithub, FaLinkedinIn, FaThreads, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaMedium, FaThreads, FaXTwitter } from "react-icons/fa6";
+import { SiSubstack } from "react-icons/si";
 import { Alien } from "../alien";
 import { Logo } from "@/components/logo";
 import { CraftedBy } from "@/components/crafted-by";
@@ -9,11 +10,30 @@ const SOCIAL = [
   [FaLinkedinIn, "LinkedIn", "https://www.linkedin.com/in/chukwunnoso-isu/"],
   [FaXTwitter, "X", "https://x.com/_solodevx"],
   [FaThreads, "Threads", "https://www.threads.com/@solodevx"],
+  [FaMedium, "Medium", "https://medium.com/@chukwunnoso.isu"],
+  [SiSubstack, "Substack", "https://substack.com/@solodevx"],
 ] as const;
 
 const COLS: [string, [string, string][]][] = [
-  ["Studio", [["Services", "#services"], ["Work", "#work"], ["How I work", "#process"], ["Tools", "#tools"], ["FAQ", "#faq"]]],
-  ["Earth", [["Projects", "/#work"], ["About", "/#about"], ["Blog", "/blog"], ["Contact", "/#contact"]]],
+  [
+    "Studio",
+    [
+      ["Services", "#services"],
+      ["Work", "#work"],
+      ["How I work", "#process"],
+      ["Tools", "#tools"],
+      ["FAQ", "#faq"],
+    ],
+  ],
+  [
+    "Earth",
+    [
+      ["Projects", "/#work"],
+      ["About", "/#about"],
+      ["Blog", "/blog"],
+      ["Contact", "/#contact"],
+    ],
+  ],
 ];
 
 const TREE = [
@@ -30,7 +50,7 @@ const CODE = [
   ["k", "export const"],
   ["f", " headers = ["],
   ["s", '  { key: "Content-Security-Policy",'],
-  ["s", '    value: "default-src \'self\'" },'],
+  ["s", "    value: \"default-src 'self'\" },"],
   ["s", '  { key: "X-Frame-Options", value: "DENY" },'],
   ["s", '  { key: "Strict-Transport-Security",'],
   ["s", '    value: "max-age=63072000" },'],
@@ -47,7 +67,16 @@ const CODE = [
 export function StudioFooter() {
   return (
     <footer className="sfoot" data-sec="footer">
-      <video className="sf-bg" src="/studio/footer-earth.mp4" poster="/studio/footer-earth-poster.jpg" autoPlay muted loop playsInline aria-hidden="true" />
+      <video
+        className="sf-bg"
+        src="/studio/footer-earth.mp4"
+        poster="/studio/footer-earth-poster.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      />
       <div className="sf-cta">
         <div className="sf-copy" data-rv="up">
           <p className="sf-pill mono">
@@ -58,7 +87,10 @@ export function StudioFooter() {
             <br />
             starts here.
           </h2>
-          <p className="sf-lede">Websites, web apps, security and AI. Tell me what you need and I&apos;ll reply within 24 hours.</p>
+          <p className="sf-lede">
+            Websites, web apps, security and AI. Tell me what you need and I&apos;ll reply within 24
+            hours.
+          </p>
           <a href="#quote" className="sf-btn">
             Get a quote
           </a>

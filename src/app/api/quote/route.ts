@@ -16,7 +16,10 @@ function tooMany(ip: string) {
 }
 
 const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+  s.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
+  );
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const pick = (v: unknown, list: string[]) => (typeof v === "string" && list.includes(v) ? v : "");
 
@@ -24,12 +27,18 @@ export async function POST(req: Request) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO;
   if (!key || !to) {
-    return Response.json({ error: "The quote form isn't set up yet. Email me directly." }, { status: 500 });
+    return Response.json(
+      { error: "The quote form isn't set up yet. Email me directly." },
+      { status: 500 }
+    );
   }
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (tooMany(ip)) {
-    return Response.json({ error: "Too many requests. Try again in a few minutes." }, { status: 429 });
+    return Response.json(
+      { error: "Too many requests. Try again in a few minutes." },
+      { status: 429 }
+    );
   }
 
   let body: Record<string, unknown>;
@@ -58,10 +67,19 @@ export async function POST(req: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
     return Response.json({ error: "Please check your email address." }, { status: 400 });
   if (!need) return Response.json({ error: "Pick what you need." }, { status: 400 });
-  if (message.length < 20) return Response.json({ error: "Tell me a little more about the project (20+ characters)." }, { status: 400 });
-  if (body.privacy !== true) return Response.json({ error: "Please accept the privacy policy." }, { status: 400 });
+  if (message.length < 20)
+    return Response.json(
+      { error: "Tell me a little more about the project (20+ characters)." },
+      { status: 400 }
+    );
+  if (body.privacy !== true)
+    return Response.json({ error: "Please accept the privacy policy." }, { status: 400 });
 
-  const sentAt = new Date().toLocaleString("en-GB", { timeZone: "Africa/Lagos", dateStyle: "medium", timeStyle: "short" });
+  const sentAt = new Date().toLocaleString("en-GB", {
+    timeZone: "Africa/Lagos",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
   const waDigits = phone.replace(/\D/g, "").replace(/^0/, "234");
   const rows: [string, string][] = [
     ["Email", email],
@@ -90,17 +108,34 @@ export async function POST(req: Request) {
         to: [to],
         reply_to: email,
         subject: `Quote request from ${name} · ${need}${budget ? ` · ${budget}` : ""}`,
-        html: renderEmail({ name, email, waDigits, rows, need, features, budget, timeline, message, sentAt }),
+        html: renderEmail({
+          name,
+          email,
+          waDigits,
+          rows,
+          need,
+          features,
+          budget,
+          timeline,
+          message,
+          sentAt,
+        }),
         text,
       }),
     });
     if (!res.ok) {
       console.error("Resend error", res.status, await res.text());
-      return Response.json({ error: "Couldn't send right now. Try WhatsApp instead." }, { status: 502 });
+      return Response.json(
+        { error: "Couldn't send right now. Try WhatsApp instead." },
+        { status: 502 }
+      );
     }
     return Response.json({ ok: true });
   } catch {
-    return Response.json({ error: "Couldn't send right now. Try WhatsApp instead." }, { status: 500 });
+    return Response.json(
+      { error: "Couldn't send right now. Try WhatsApp instead." },
+      { status: 500 }
+    );
   }
 }
 

@@ -4,11 +4,15 @@ import { useEffect, useRef } from "react";
 
 type Kind = "stars" | "moon";
 
-
 function stars(w: number, h: number, seed: number) {
   let s = seed;
-  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  return Array.from({ length: Math.round((w * h) / 2200) }, () => [rnd() * w, rnd() * h * 0.75, rnd() * 0.9 + 0.2, rnd()]);
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: Math.round((w * h) / 2200) }, () => [
+    rnd() * w,
+    rnd() * h * 0.75,
+    rnd() * 0.9 + 0.2,
+    rnd(),
+  ]);
 }
 
 export function StageArt({ kind, seed }: { kind: Kind; seed: number }) {
@@ -19,7 +23,10 @@ export function StageArt({ kind, seed }: { kind: Kind; seed: number }) {
     if (!cv) return;
     const ctx = cv.getContext("2d");
     if (!ctx) return;
-    let w = 0, h = 0, raf = 0, on = false;
+    let w = 0,
+      h = 0,
+      raf = 0,
+      on = false;
     let field: number[][] = [];
     const moon = new Image();
     if (kind === "moon") moon.src = "/studio/moon.webp";
@@ -53,7 +60,8 @@ export function StageArt({ kind, seed }: { kind: Kind; seed: number }) {
       ctx.lineCap = "round";
 
       if (kind === "moon") {
-        const r = w * 0.7, y = h * 0.6 + r;
+        const r = w * 0.7,
+          y = h * 0.6 + r;
         glow(cx, h * 0.6, w * 0.8, "255,190,120", 0.22);
         if (moon.complete && moon.naturalWidth) ctx.drawImage(moon, cx - r, y - r, r * 2, r * 2);
         const g = ctx.createLinearGradient(0, h * 0.6 - 6, 0, h * 0.6 + 40);

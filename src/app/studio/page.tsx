@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_Canadian_Aboriginal, Noto_Sans_Tifinagh } from "next/font/google";
 import { StudioHero } from "@/components/studio/studio-hero";
 import { StudioFX } from "@/components/studio/studio-fx";
+import { DepthFx } from "@/components/studio/depth-fx";
 import { Services } from "@/components/studio/sections/services";
 import { Cases } from "@/components/studio/sections/cases";
 import { Process } from "@/components/studio/sections/process";
@@ -30,7 +31,8 @@ const cans = Noto_Sans_Canadian_Aboriginal({
 
 export const metadata: Metadata = {
   title: "Studio — solo.devx",
-  description: "Websites, web apps, security and AI. Built to last, tested to break, secured to launch.",
+  description:
+    "Websites, web apps, security and AI. Built to last, tested to break, secured to launch.",
 };
 
 export default function Studio() {
@@ -41,14 +43,15 @@ export default function Studio() {
         <Services />
         <Cases />
         <Process />
-        <Testimonials />
         <Tools />
+        <Testimonials />
         <Faq />
         <Quote />
         <AfterHours />
       </main>
       <StudioFooter />
       <StudioFX />
+      <DepthFx />
     </div>
   );
 }

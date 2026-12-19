@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# solo.devx
 
-## Getting Started
+The personal site of Solomon Isu (solo.devx): a developer in Lagos who builds websites and web apps, tests them for security, and writes about it.
 
-First, run the development server:
+**Live:** [solodevx.vercel.app](https://solodevx.vercel.app)
+
+The site has three parts:
+
+- **Main (`/`)**: who I am. Work, about, experience, certificates, the Breaker (security side), tools, the latest blog posts and a contact form.
+- **Studio (`/studio`)**: solo.devx as a freelance studio. Services, client work, how I work, tools, client stories, FAQ, a quote form and an "after hours" section.
+- **Blog (`/blog`, called Xcripte)**: notes on building, breaking and securing the web. Posts are written in a private admin page, and Medium posts show up by themselves.
+
+## Versions
+
+### v2.0 (this version)
+
+A full rebuild on Next.js, in two "doors" plus a blog:
+
+- **Main site:** BUILD IT. / BREAK IT. hero with a 3D avatar, live Lagos clock and spinning globe, project screenshots, experience as a git log, certificates, the Breaker (security side), latest blog posts, contact form with branded emails, and Solexy, an AI chat assistant.
+- **Studio:** a space-themed page for freelance work: particle hero, services, case studies in an iPhone-style frame, a six-step "flight plan", a tools wheel around Earth, client stories, FAQ, a quote form that "beams" your message, an after-hours section with Spotify, and a spinning-Earth footer.
+- **Blog (Xcripte):** colourful post grid, article pages, a private admin page for writing posts, Medium posts pulled in automatically, and a Substack newsletter.
+- Light and dark mode, smooth scrolling, cookie-free stats, a privacy page and a custom 404.
+
+### v1.0
+
+The first version, built with React, Vite and Tailwind CSS. A single-page portfolio with a hero, about, projects, experience, testimonials and a contact form (sent with EmailJS). The code is kept under the [`v1.0`](https://github.com/solodevx/solo.devx-personal-portfolio/tree/v1.0) tag.
+
+## Built with
+
+- [Next.js 16](https://nextjs.org) (App Router), React 19, TypeScript
+- Tailwind CSS v4
+- WebGL and canvas for the Studio hero, globe and particle skies
+- [Sanity](https://www.sanity.io) for the blog admin (`/admin`)
+- [Resend](https://resend.com) for contact and quote emails
+- [Gemini](https://ai.google.dev) for Solexy, the site's chat assistant
+- [Upstash Redis](https://upstash.com) to remember the last song played on the Studio page
+- [Umami](https://umami.is) for cookie-free visitor stats
+- Hosted on [Vercel](https://vercel.com)
+
+## Run it locally
+
+You need Node.js 20 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Settings (`.env.local`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file in the project folder. Never commit it. Every part of the site still loads without these; the matching feature just switches off.
 
-## Learn More
+| Name                                   | What it's for                                                     |
+| -------------------------------------- | ----------------------------------------------------------------- |
+| `RESEND_API_KEY`                       | Sends contact and quote emails                                    |
+| `CONTACT_TO`                           | The email address that receives them                              |
+| `GEMINI_API_KEY`                       | Solexy, the chat assistant                                        |
+| `GEMINI_MODEL`                         | Optional: which Gemini model to use                               |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID`        | The blog admin's Sanity project                                   |
+| `NEXT_PUBLIC_SANITY_DATASET`           | Usually `production`                                              |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash Redis (added for you when Upstash is connected in Vercel) |
+| `NEXT_PUBLIC_UMAMI_ID`                 | Umami website ID for visitor stats                                |
 
-To learn more about Next.js, take a look at the following resources:
+Add the same values in Vercel under **Settings → Environment Variables**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command          | What it does                                                               |
+| ---------------- | -------------------------------------------------------------------------- |
+| `npm run dev`    | Starts the site on your computer                                           |
+| `npm run build`  | Builds the site for production                                             |
+| `npm run start`  | Runs the production build                                                  |
+| `npm run lint`   | Checks the code for mistakes                                               |
+| `npm run format` | Formats every project file with Prettier, then removes the empty last line |
 
-## Deploy on Vercel
+## Folders
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+  app/            pages: main, studio, blog, admin, privacy, API routes
+  components/     sections and parts of each page
+    studio/       everything for the Studio page
+    blog/         blog grid, footer, newsletter, share buttons
+  data/           site text, projects, socials
+  lib/            blog data (Sanity + Medium)
+  sanity/         blog admin setup and post fields
+public/           images, video, audio, avatar frames
+scripts/          format script
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Writing a blog post
+
+1. Open `/admin` and log in with the Sanity account.
+2. Create a post: title, summary, main picture, category and colour.
+3. Press **Publish**. It shows on `/blog` within about a minute.
+
+## License
+
+[MIT](LICENSE) © 2026 solo.devx

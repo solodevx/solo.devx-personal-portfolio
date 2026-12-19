@@ -8,7 +8,7 @@ const TEXT = "crafted by solo.devx";
 const GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ⌬⍜⏃⌇⟒⋔⏁⍀⌖⍙⎍⟊☍⟟⍾";
 const pick = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 
-export function CraftedBy() {
+export function CraftedBy({ side = "right" }: { side?: "left" | "right" }) {
   const [out, setOut] = useState(TEXT);
   const timer = useRef<number | null>(null);
   const ref = useRef<HTMLAnchorElement>(null);
@@ -57,7 +57,7 @@ export function CraftedBy() {
       href="/studio"
       aria-label={TEXT}
       onMouseEnter={decode}
-      className="absolute bottom-4 right-6 z-10 font-mono text-[11px] tracking-[0.15em] text-muted/30 transition-colors duration-300 hover:text-accent md:right-10"
+      className={`absolute bottom-4 z-10 ${side === "left" ? "left-6 md:left-10" : "right-6 md:right-10"} font-mono text-[11px] tracking-[0.15em] text-muted/30 transition-colors duration-300 hover:text-accent`}
     >
       <span aria-hidden="true">
         {out.split("").map((ch, i) => (

@@ -65,7 +65,14 @@ export function StudioFX() {
         [0.85, 0.7, 0.45, 0.06],
         [0.55, 0.1, 0.35, 0.04],
       ]) {
-        const g = n2.createRadialGradient(x * neb.width, y * neb.height, 0, x * neb.width, y * neb.height, r * neb.width);
+        const g = n2.createRadialGradient(
+          x * neb.width,
+          y * neb.height,
+          0,
+          x * neb.width,
+          y * neb.height,
+          r * neb.width
+        );
         g.addColorStop(0, `rgba(51,25,164,${a})`);
         g.addColorStop(1, "rgba(51,25,164,0)");
         n2.fillStyle = g;
@@ -154,7 +161,9 @@ export function StudioFX() {
       for (const s of stars) {
         const y = wrap(s.y, s.z);
         if (y > H) continue;
-        const tw = reduce ? 0.7 : 0.25 + 0.75 * Math.pow(Math.sin(t * (0.6 + s.z * 1.7) + s.tw) * 0.5 + 0.5, 3);
+        const tw = reduce
+          ? 0.7
+          : 0.25 + 0.75 * Math.pow(Math.sin(t * (0.6 + s.z * 1.7) + s.tw) * 0.5 + 0.5, 3);
         ctx.fillStyle = `rgba(${s.z > 0.75 ? "236,233,251" : "182,170,240"},${tw * s.z})`;
         ctx.fillRect(s.x, y, s.s, s.s);
       }

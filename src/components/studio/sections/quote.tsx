@@ -48,16 +48,31 @@ export function Quote() {
     }
   }
 
-  const toggle = (s: string) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
+  const toggle = (s: string) =>
+    setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
   return (
     <section id="quote" className="sec quote" data-sec="quote">
       <QuoteSky burst={state === "drawing" || state === "sent"} />
+      <div
+        className={`quote-art ${state === "drawing" || state === "sent" ? "sending" : ""}`}
+        data-enter="right"
+        aria-hidden="true"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/studio/art/astro-radio.webp" alt="" data-depth="0.8" />
+        <i className="qa-led" />
+        <i className="qa-wave" />
+        <i className="qa-wave" />
+        <i className="qa-wave" />
+      </div>
       <div className="quote-in" data-rv="spin">
         <header className="sec-head">
           <p className="kick mono">07 · OPEN A CHANNEL</p>
           <Alien as="h2" text="Request a quote." />
-          <p className="lede">Tell me what you&apos;re building. Your message leaves as a signal.</p>
+          <p className="lede">
+            Tell me what you&apos;re building. Your message leaves as a signal.
+          </p>
         </header>
         <div className="quote-grid">
           <form onSubmit={submit} className={state === "drawing" || state === "sent" ? "gone" : ""}>
@@ -76,7 +91,12 @@ export function Quote() {
             <fieldset>
               <legend className="mono">WHAT DO YOU NEED?</legend>
               {SERVICES.map((s) => (
-                <button type="button" key={s} className={picked.includes(s) ? "on" : ""} onClick={() => toggle(s)}>
+                <button
+                  type="button"
+                  key={s}
+                  className={picked.includes(s) ? "on" : ""}
+                  onClick={() => toggle(s)}
+                >
                   {s}
                 </button>
               ))}
@@ -84,7 +104,12 @@ export function Quote() {
             <fieldset>
               <legend className="mono">BUDGET (USD)</legend>
               {BUDGETS.map((b) => (
-                <button type="button" key={b} className={budget === b ? "on" : ""} onClick={() => setBudget(budget === b ? "" : b)}>
+                <button
+                  type="button"
+                  key={b}
+                  className={budget === b ? "on" : ""}
+                  onClick={() => setBudget(budget === b ? "" : b)}
+                >
                   {b}
                 </button>
               ))}
@@ -93,7 +118,13 @@ export function Quote() {
               <Alien text="Your message" className="mono" />
               <textarea name="message" rows={5} required />
             </label>
-            <input name="website" tabIndex={-1} autoComplete="off" className="trap" aria-hidden="true" />
+            <input
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              className="trap"
+              aria-hidden="true"
+            />
             <label className="check">
               <input type="checkbox" name="privacy" required /> I agree to the{" "}
               <a href="/privacy" target="_blank">
@@ -116,7 +147,9 @@ export function Quote() {
                 </button>
               </div>
             ) : (
-              <p className="mono signal-cap">{state === "drawing" ? "BEAMING YOUR MESSAGE…" : "AWAITING YOUR SIGNAL"}</p>
+              <p className="mono signal-cap">
+                {state === "drawing" ? "BEAMING YOUR MESSAGE…" : "AWAITING YOUR SIGNAL"}
+              </p>
             )}
           </div>
         </div>

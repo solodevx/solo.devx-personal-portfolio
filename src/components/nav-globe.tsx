@@ -5,7 +5,15 @@ import { LAND, LH, LW } from "@/lib/land";
 
 // Dotted Earth that spins slowly, can be dragged, and pings Nigeria.
 // Same look, size and speed as the Studio globe. A short tap calls onTap.
-export function NavGlobe({ size = 58, className = "", onTap }: { size?: number; className?: string; onTap?: () => void }) {
+export function NavGlobe({
+  size = 58,
+  className = "",
+  onTap,
+}: {
+  size?: number;
+  className?: string;
+  onTap?: () => void;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const tap = useRef(onTap);
   useEffect(() => {
@@ -97,7 +105,9 @@ export function NavGlobe({ size = 58, className = "", onTap }: { size?: number; 
       for (const [lat, lon, l] of pts) {
         const [px, py, pz] = proj(lat, lon);
         if (pz < 0) continue;
-        x.fillStyle = l ? `rgba(182,170,240,${0.35 + pz * 0.6})` : `rgba(182,170,240,${0.05 + pz * 0.05})`;
+        x.fillStyle = l
+          ? `rgba(182,170,240,${0.35 + pz * 0.6})`
+          : `rgba(182,170,240,${0.05 + pz * 0.05})`;
         const r = (l ? 1.05 : 0.6) * s;
         x.fillRect(cx + px * R - r / 2, cx - py * R - r / 2, r, r);
       }
@@ -136,7 +146,13 @@ export function NavGlobe({ size = 58, className = "", onTap }: { size?: number; 
       title="Drag to spin"
       aria-hidden="true"
       className={`nav-globe ${className}`}
-      style={{ width: size, height: size, borderRadius: "50%", cursor: "grab", touchAction: "none" }}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: "50%",
+        cursor: "grab",
+        touchAction: "none",
+      }}
     />
   );
 }

@@ -12,6 +12,7 @@ const sections = [
   { id: "certificates", label: "Verified", align: "center" },
   { id: "security", label: "The breaker", align: "start" },
   { id: "tools", label: "Tools", align: "center" },
+  { id: "notes", label: "Notes", align: "start" },
   { id: "contact", label: "Contact", align: "start" },
   { id: "footer", label: "Footer", align: "end" },
 ] as const;

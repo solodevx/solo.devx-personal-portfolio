@@ -1,7 +1,14 @@
 /* The Spotify card: the playlist's songs, and the last song any visitor played.
    Memory: a free Upstash Redis database connected in Vercel (Storage tab). */
 
-type Track = { uri: string; title: string; artist: string; art: string; url: string; duration: number };
+type Track = {
+  uri: string;
+  title: string;
+  artist: string;
+  art: string;
+  url: string;
+  duration: number;
+};
 type Song = { uri: string; title: string; artist: string; duration: number };
 
 const PLAYLIST = "4VVW8Esf378aOj7rFgtLhX";
@@ -24,17 +31,28 @@ async function info(uri: string, list?: Song[]): Promise<Track | null> {
   const id = uri.match(TRACK)?.[1];
   if (!id) return null;
   const url = `https://open.spotify.com/track/${id}`;
-  const o = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`, { next: { revalidate: 86400 } });
+  const o = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`, {
+    next: { revalidate: 86400 },
+  });
   if (!o.ok) return null;
   const d = (await o.json()) as { title?: string; thumbnail_url?: string };
   const s = (list ?? (await songs())).find((x) => x.uri === uri);
-  return { uri, title: s?.title || d.title || "", artist: s?.artist ?? "", art: d.thumbnail_url ?? "", url, duration: s?.duration ?? 0 };
+  return {
+    uri,
+    title: s?.title || d.title || "",
+    artist: s?.artist ?? "",
+    art: d.thumbnail_url ?? "",
+    url,
+    duration: s?.duration ?? 0,
+  };
 }
 
 // The song list, read from Spotify's public player page for the playlist
 async function songs(): Promise<Song[]> {
   try {
-    const res = await fetch(`https://open.spotify.com/embed/playlist/${PLAYLIST}`, { next: { revalidate: 3600 } });
+    const res = await fetch(`https://open.spotify.com/embed/playlist/${PLAYLIST}`, {
+      next: { revalidate: 3600 },
+    });
     const html = await res.text();
     const json = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
     const out: Song[] = [];
@@ -44,14 +62,20 @@ async function songs(): Promise<Song[]> {
       const o = v as Record<string, unknown>;
       if (typeof o.uri === "string" && TRACK.test(o.uri) && typeof o.title === "string") {
         if (!out.some((x) => x.uri === o.uri))
-          out.push({ uri: o.uri, title: o.title, artist: typeof o.subtitle === "string" ? o.subtitle : "", duration: typeof o.duration === "number" ? o.duration : 0 });
+          out.push({
+            uri: o.uri,
+            title: o.title,
+            artist: typeof o.subtitle === "string" ? o.subtitle : "",
+            duration: typeof o.duration === "number" ? o.duration : 0,
+          });
         return;
       }
       Object.values(o).forEach(walk);
     };
     if (json) walk(JSON.parse(json));
     if (!out.length)
-      for (const u of new Set(html.match(/spotify:track:[A-Za-z0-9]{22}/g) ?? [])) out.push({ uri: u, title: "", artist: "", duration: 0 });
+      for (const u of new Set(html.match(/spotify:track:[A-Za-z0-9]{22}/g) ?? []))
+        out.push({ uri: u, title: "", artist: "", duration: 0 });
     return out;
   } catch {
     return [];

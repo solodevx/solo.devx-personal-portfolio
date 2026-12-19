@@ -8,6 +8,7 @@ import { Loader } from "@/components/loader";
 import { About } from "@/components/about";
 import { ScrollRail } from "@/components/scroll-rail";
 import { Contact } from "@/components/contact";
+import { LatestNotes } from "@/components/latest-notes";
 import { RevealSections } from "@/components/reveal-sections";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       </div>
       <Breaker />
       <ToolsStrip />
+      <LatestNotes />
       <Contact />
     </main>
   );

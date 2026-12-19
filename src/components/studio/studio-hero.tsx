@@ -18,7 +18,15 @@ function GlobeTime() {
   const [t, setT] = useState("--:--:--");
   useEffect(() => {
     const f = () =>
-      setT(new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()));
+      setT(
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Africa/Lagos",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date())
+      );
     const first = setTimeout(f, 0);
     const id = setInterval(f, 1000);
     return () => {
@@ -98,9 +106,18 @@ export function StudioHero() {
         </div>
         <a className="mid" href="#hero" aria-label="Studio home">
           <svg viewBox="267 197 166 306" aria-hidden="true">
-            <path fill="#3319a4" d="M350.297 300.5L328.578 290.481L267 262.076V319.994L350.297 352.532V300.5Z" />
-            <path fill="#ece9fb" d="M432.293 232.141V197L267 262.076L328.578 290.481L432.293 232.141Z" />
-            <path fill="#ece9fb" d="M432.293 388.975V352.532L267 442.988V502.207L432.293 388.975Z" />
+            <path
+              fill="#3319a4"
+              d="M350.297 300.5L328.578 290.481L267 262.076V319.994L350.297 352.532V300.5Z"
+            />
+            <path
+              fill="#ece9fb"
+              d="M432.293 232.141V197L267 262.076L328.578 290.481L432.293 232.141Z"
+            />
+            <path
+              fill="#ece9fb"
+              d="M432.293 388.975V352.532L267 442.988V502.207L432.293 388.975Z"
+            />
           </svg>
           <span className="mono sd">SOLO.DEVX</span>
           <span className="mono st">STUDIO</span>
@@ -112,7 +129,12 @@ export function StudioHero() {
           <a className="cta" href="#quote">
             GET A QUOTE
           </a>
-          <button type="button" className="burger mono" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+          <button
+            type="button"
+            className="burger mono"
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
+          >
             {menu ? "CLOSE" : "MENU"}
           </button>
         </div>
@@ -135,6 +157,11 @@ export function StudioHero() {
 
       <section id="hero">
         <div className="stick">
+          {/* A small astronaut going up for a dunk, floating in the dust; it drifts off as you scroll in */}
+          <div className="hero-astro" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/studio/art/astro-dunk.webp" alt="" data-depth="1.6" />
+          </div>
           <div className="copy" id="copy">
             <div className="kick mono">WEBSITES · WEB APPS · SECURITY · AI</div>
             <h1 aria-live="off">
@@ -158,7 +185,6 @@ export function StudioHero() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }

@@ -6,13 +6,22 @@ import { Alien, glyph } from "../alien";
 import { games, languages, SPOTIFY_PLAYLIST } from "../data";
 
 const fmt = () =>
-  new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Lagos",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(new Date());
 
 // Fried Liver Attack: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
-const MOVES = "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7 e8f7 d1f3 f7e6 b1c3".split(" ").map((m) => [m.slice(0, 2), m.slice(2)]);
+const MOVES = "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7 e8f7 d1f3 f7e6 b1c3"
+  .split(" ")
+  .map((m) => [m.slice(0, 2), m.slice(2)]);
 const PIECE: Record<string, string> = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
-const boardFrom = (fen: string) => fen.split("/").map((row) => row.replace(/\d/g, (d) => ".".repeat(+d)).split(""));
+const boardFrom = (fen: string) =>
+  fen.split("/").map((row) => row.replace(/\d/g, (d) => ".".repeat(+d)).split(""));
 const sq = (s: string) => [8 - +s[1], s.charCodeAt(0) - 97];
 
 function Chess() {
@@ -37,7 +46,11 @@ function Chess() {
           const hl = last.some(([lr, lc]) => lr === r && lc === c);
           return (
             <span key={`${r}${c}`} className={`${(r + c) % 2 ? "dk" : "lt"} ${hl ? "hl" : ""}`}>
-              {p !== "." && <i className={p === p.toUpperCase() ? "w" : "b"}>{PIECE[p.toLowerCase()] + "\uFE0E"}</i>}
+              {p !== "." && (
+                <i className={p === p.toUpperCase() ? "w" : "b"}>
+                  {PIECE[p.toLowerCase()] + "\uFE0E"}
+                </i>
+              )}
             </span>
           );
         })
@@ -46,9 +59,34 @@ function Chess() {
   );
 }
 
-const GREETINGS = ["Hello", "Ẹ n lẹ", "Ndewo", "Hola", "Ciao", "你好", "こんにちは", "안녕하세요", "Привет", "Bonjour", "Olá", "Sawubona", "Habari", "Γειά", "Salve", "Mae govannen", "Rytsas"];
+const GREETINGS = [
+  "Hello",
+  "Ẹ n lẹ",
+  "Ndewo",
+  "Hola",
+  "Ciao",
+  "你好",
+  "こんにちは",
+  "안녕하세요",
+  "Привет",
+  "Bonjour",
+  "Olá",
+  "Sawubona",
+  "Habari",
+  "Γειά",
+  "Salve",
+  "Mae govannen",
+  "Rytsas",
+];
 
-type Track = { uri: string; title: string; artist: string; art: string; url: string; duration: number };
+type Track = {
+  uri: string;
+  title: string;
+  artist: string;
+  art: string;
+  url: string;
+  duration: number;
+};
 type Song = { uri: string; title: string; artist: string; duration: number };
 type PlayData = { playingURI?: string; position?: number; duration?: number; isPaused?: boolean };
 type Controller = {
@@ -59,7 +97,11 @@ type Controller = {
 };
 type SpotifyWindow = Window & {
   onSpotifyIframeApiReady?: (api: {
-    createController: (el: HTMLElement, o: { uri: string; width: string; height: number }, cb: (c: Controller) => void) => void;
+    createController: (
+      el: HTMLElement,
+      o: { uri: string; width: string; height: number },
+      cb: (c: Controller) => void
+    ) => void;
   }) => void;
 };
 
@@ -113,7 +155,11 @@ function Spotify() {
             }
             if (d.isPaused === false && u !== saved) {
               saved = u;
-              fetch("/api/last-played", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uri: u }) }).catch(() => {});
+              fetch("/api/last-played", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ uri: u }),
+              }).catch(() => {});
             }
           });
         });
@@ -161,12 +207,19 @@ function Spotify() {
     wantPlay.current = true;
     ctl.current?.togglePlay();
   };
-  const upNext = list.length ? [1, 2].map((k) => list[(Math.max(at, 0) + k) % list.length]).filter((x) => x && x.uri !== now) : [];
+  const upNext = list.length
+    ? [1, 2].map((k) => list[(Math.max(at, 0) + k) % list.length]).filter((x) => x && x.uri !== now)
+    : [];
   const pct = dur ? Math.min(100, (pos / dur) * 100) : 0;
 
   return (
     <div className="sp">
-      <a className="sp-cover" href={track?.url ?? `https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST}`} target="_blank" rel="noreferrer">
+      <a
+        className="sp-cover"
+        href={track?.url ?? `https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST}`}
+        target="_blank"
+        rel="noreferrer"
+      >
         {track?.art ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={track.art} alt={`${track.title} cover`} />
@@ -180,7 +233,13 @@ function Spotify() {
             <p className="sp-title">{track?.title || "On repeat"}</p>
             <p className="sp-artist">{track?.artist || "solo.devx playlist"}</p>
           </div>
-          <a href={`https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST}`} target="_blank" rel="noreferrer" aria-label="Open on Spotify" className="sp-logo">
+          <a
+            href={`https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open on Spotify"
+            className="sp-logo"
+          >
             <FaSpotify />
           </a>
         </div>
@@ -192,13 +251,28 @@ function Spotify() {
           <span>-{mmss(dur - pos)}</span>
         </div>
         <div className="sp-ctrl">
-          <button type="button" onClick={() => step(-1)} aria-label="Previous song" disabled={!list.length}>
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            aria-label="Previous song"
+            disabled={!list.length}
+          >
             <FaBackwardStep />
           </button>
-          <button type="button" className="sp-play" onClick={toggle} aria-label={paused ? "Play" : "Pause"}>
+          <button
+            type="button"
+            className="sp-play"
+            onClick={toggle}
+            aria-label={paused ? "Play" : "Pause"}
+          >
             {paused ? <FaPlay /> : <FaPause />}
           </button>
-          <button type="button" onClick={() => step(1)} aria-label="Next song" disabled={!list.length}>
+          <button
+            type="button"
+            onClick={() => step(1)}
+            aria-label="Next song"
+            disabled={!list.length}
+          >
             <FaForwardStep />
           </button>
         </div>
@@ -221,7 +295,11 @@ function Spotify() {
 }
 
 function Translator() {
-  const all = [...languages.speaks.map((l) => [...l, "SPEAKS"]), ...languages.learning.map((l) => [...l, "LEARNING"]), ...languages.radar.map((l) => [...l, "ON RADAR"])];
+  const all = [
+    ...languages.speaks.map((l) => [...l, "SPEAKS"]),
+    ...languages.learning.map((l) => [...l, "LEARNING"]),
+    ...languages.radar.map((l) => [...l, "ON RADAR"]),
+  ];
   const [i, setI] = useState(0);
   const [word, setWord] = useState(all[0][1]);
   useEffect(() => {
@@ -256,11 +334,16 @@ function Translator() {
     <div className="tr">
       <p className="tr-word">{word}</p>
       <p className="mono">
-        {name.toUpperCase()} · <span className={status === "ON RADAR" ? "dim" : "lit"}>{status}</span>
+        {name.toUpperCase()} ·{" "}
+        <span className={status === "ON RADAR" ? "dim" : "lit"}>{status}</span>
       </p>
       <div className="tr-bar">
         {all.map((l, j) => (
-          <i key={l[0]} className={`${j === i ? "on" : ""} ${l[2] === "ON RADAR" ? "radar" : ""}`} title={l[0]} />
+          <i
+            key={l[0]}
+            className={`${j === i ? "on" : ""} ${l[2] === "ON RADAR" ? "radar" : ""}`}
+            title={l[0]}
+          />
         ))}
       </div>
     </div>
