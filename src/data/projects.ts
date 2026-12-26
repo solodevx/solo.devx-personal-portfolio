@@ -39,6 +39,18 @@ export const projects: Project[] = [
     image: "/studio/work/venarium.webp",
   },
   {
+    slug: "ugbee",
+    name: "ugbeé",
+    summary: "Free website screenshot and device mockup generator.",
+    type: "Product",
+    stack: ["React", "Vite", "Three.js", "Puppeteer", "Vercel"],
+    year: 2026,
+    status: "Live",
+    live: "https://ugbee.vercel.app",
+    repo: "https://github.com/solodevx/ugbee-website-screenshot-generator",
+    image: "/studio/work/ugbee.webp",
+  },
+  {
     slug: "middleman-real-estate",
     name: "Middleman Real Estate",
     summary: "Property listings platform for Nigerian cities.",

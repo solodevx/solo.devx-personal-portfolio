@@ -109,6 +109,21 @@ export const missions: Mission[] = [
     image: "/studio/work/venarium.webp",
     mobile: "/studio/work/venarium-mobile.webp",
   },
+  {
+    slug: "ugbee",
+    name: "ugbeé",
+    kind: "personal",
+    year: 2026,
+    service: "Web Application",
+    industry: "Design Tools",
+    summary:
+      "A free website screenshot generator. Paste a link, scroll to the part you want and download it inside realistic iPhone, Galaxy, Pixel, iPad and MacBook mockups. No sign-up, no watermark, and images stay on your device.",
+    stack: ["React", "Vite", "Three.js", "Puppeteer", "Vercel"],
+    live: "https://ugbee.vercel.app",
+    logo: "/studio/work/ugbee-logo.webp",
+    image: "/studio/work/ugbee.webp",
+    mobile: "/studio/work/ugbee-mobile.webp",
+  },
 ];
 
 export const steps = [
