@@ -5,12 +5,12 @@ const dev = process.env.NODE_ENV !== "production";
 // Content Security Policy: which outside sites the pages may load code, data and frames from
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://cloud.umami.is https://open.spotify.com`,
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://cloud.umami.is https://open.spotify.com https://*.spotifycdn.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://*.sanity.io https://*.spotify.com",
+  "connect-src 'self' https://*.umami.is https://api-gateway.umami.dev https://*.sanity.io https://*.spotify.com https://*.spotifycdn.com",
   "frame-src https://open.spotify.com https://*.spotify.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
