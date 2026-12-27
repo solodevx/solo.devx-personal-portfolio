@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 
 const css = `
 .nf-top{clip-path:inset(0 0 52% 0);transform:translate(-.06em,-.02em) rotate(-4deg);animation:nf-jolt 4s infinite}
@@ -13,7 +13,12 @@ const css = `
 `;
 
 export default function NotFound() {
-  const path = usePathname();
+  // The missing address, read in the browser (the 404 page itself is built ahead of time)
+  const path = useSyncExternalStore(
+    () => () => {},
+    () => window.location.pathname,
+    () => ""
+  );
 
   return (
     <main className="relative flex min-h-svh items-center overflow-hidden px-6 pb-24 pt-32 md:px-10">

@@ -160,6 +160,8 @@ export function Tools() {
         <div className="tools-stage" ref={stage}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            loading="lazy"
+            decoding="async"
             ref={rise}
             className="rise-img"
             src="/studio/art/earth-sunrise.webp"
@@ -168,6 +170,8 @@ export function Tools() {
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            loading="lazy"
+            decoding="async"
             ref={sun}
             className="sun-img"
             src="/studio/art/earth-limb.webp"
@@ -176,6 +180,8 @@ export function Tools() {
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            loading="lazy"
+            decoding="async"
             ref={astro}
             className="tiny-astro"
             src="/studio/art/astro-tiny.webp"

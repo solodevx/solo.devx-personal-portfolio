@@ -13,9 +13,7 @@ export function Newsletter({ color = "#e0197d", fg = "#ffffff" }: { color?: stri
         style={{ background: color, color: fg }}
       >
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-80">
-            ● Newsletter
-          </p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em]">● Newsletter</p>
           <h2 className="mt-4 font-display text-3xl font-semibold leading-tight md:text-5xl">
             New posts,
             <br />
@@ -37,10 +35,7 @@ export function Newsletter({ color = "#e0197d", fg = "#ffffff" }: { color?: stri
             );
           }}
         >
-          <label
-            htmlFor="nl-email"
-            className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-80"
-          >
+          <label htmlFor="nl-email" className="font-mono text-[11px] uppercase tracking-[0.2em]">
             Email
           </label>
           <div className="flex gap-2">
@@ -60,7 +55,7 @@ export function Newsletter({ color = "#e0197d", fg = "#ffffff" }: { color?: stri
               Subscribe
             </button>
           </div>
-          <p className="text-xs opacity-70">Handled by Substack.</p>
+          <p className="text-xs">Handled by Substack.</p>
         </form>
       </div>
     </section>

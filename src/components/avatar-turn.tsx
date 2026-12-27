@@ -22,7 +22,7 @@ const SETS = {
 function pickSet(el: HTMLElement) {
   const need = el.getBoundingClientRect().width * (window.devicePixelRatio || 1);
   if (need > 1080) return SETS.xl;
-  if (need > 700) return SETS.lg;
+  if (need > 760) return SETS.lg;
   return SETS.sm;
 }
 
@@ -55,18 +55,31 @@ export function AvatarTurn({ className = "" }: { className?: string }) {
       return im;
     };
 
-    // Main take first (centre outwards), then the second take
-    const frames: HTMLImageElement[] = new Array(COUNT);
-    const order = Array.from({ length: COUNT }, (_, i) => i).sort(
-      (a, b) => Math.abs(a - MID) - Math.abs(b - MID)
-    );
-    for (const i of order) frames[i] = loadImg(pad(i));
-    const alt = new Map<number, HTMLImageElement>();
-    for (let i = ALT_FROM; i <= ALT_TO; i++) alt.set(i, loadImg(`alt-${pad(i)}`));
-
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const last = COUNT - 1;
     const idleRange = Math.round(COUNT / 5);
+
+    // Main take first (centre outwards), then the second take.
+    // Only the centre loads straight away; the rest waits until the page has loaded,
+    // so the first view appears faster. Phones never follow a cursor, so they only
+    // get the frames the slow look-around uses.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const frames: HTMLImageElement[] = new Array(COUNT);
+    const order = Array.from({ length: COUNT }, (_, i) => i)
+      .filter((i) => !touch || Math.abs(i - MID) <= idleRange + 3)
+      .sort((a, b) => Math.abs(a - MID) - Math.abs(b - MID));
+    const FIRST = 12;
+    for (const i of order.slice(0, FIRST)) frames[i] = loadImg(pad(i));
+    const alt = new Map<number, HTMLImageElement>();
+    const loadRest = () => {
+      for (const i of order.slice(FIRST)) frames[i] ??= loadImg(pad(i));
+      for (let i = ALT_FROM; i <= ALT_TO; i++)
+        if (!alt.has(i)) alt.set(i, loadImg(`alt-${pad(i)}`));
+    };
+    let restTimer = 0;
+    const startRest = () => (restTimer = window.setTimeout(loadRest, 800));
+    if (document.readyState === "complete") startRest();
+    else window.addEventListener("load", startRest, { once: true });
 
     let target = MID;
     let current = MID;
@@ -101,7 +114,17 @@ export function AvatarTurn({ className = "" }: { className?: string }) {
     };
     scheduleBlink();
 
+    // Skip work while the avatar is scrolled out of view
+    let onScreen = true;
+    const seen = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting));
+    seen.observe(canvas);
+
     const draw = (now: number) => {
+      if (!onScreen) {
+        lastTime = now;
+        raf = requestAnimationFrame(draw);
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
@@ -154,6 +177,9 @@ export function AvatarTurn({ className = "" }: { className?: string }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(restTimer);
+      window.removeEventListener("load", startRest);
+      seen.disconnect();
       clearTimeout(blinkTimer);
       window.removeEventListener("pointermove", onMove);
     };

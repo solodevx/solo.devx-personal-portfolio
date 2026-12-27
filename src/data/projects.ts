@@ -58,7 +58,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "Better Auth", "MongoDB", "Leaflet", "Cloudinary"],
     year: 2025,
     status: "In progress",
-    repo: "https://github.com/solodevx/middleman-real-estate",
+    repo: "https://github.com/solodevx/ask-middleman",
   },
   {
     slug: "gilbert-constructions",

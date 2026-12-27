@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/projects";
 
@@ -17,6 +16,7 @@ function Shot({ p }: { p: Project }) {
         alt={`${p.name} screenshot`}
         width={1348}
         height={680}
+        sizes="(min-width: 768px) 320px, 100vw"
         className="h-auto w-full"
       />
     );
@@ -114,8 +114,10 @@ export function Work() {
         <ul>
           {list.map((p, i) => (
             <li key={p.slug}>
-              <Link
-                href={`/work/${p.slug}`}
+              <a
+                href={p.live ?? p.repo}
+                target="_blank"
+                rel="noopener noreferrer"
                 onMouseEnter={() => setActive(p)}
                 className="group grid grid-cols-[3rem_1.4fr_8rem_1.6fr_4rem_7rem] items-center gap-4 border-b border-line py-6 transition-colors hover:bg-surface"
               >
@@ -134,7 +136,7 @@ export function Work() {
                 <span className="font-mono text-xs text-muted">
                   <StatusDot status={p.status} />
                 </span>
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
@@ -155,8 +157,10 @@ export function Work() {
       <ul className="flex flex-col gap-6 md:hidden">
         {list.map((p) => (
           <li key={p.slug}>
-            <Link
-              href={`/work/${p.slug}`}
+            <a
+              href={p.live ?? p.repo}
+              target="_blank"
+              rel="noopener noreferrer"
               className="block overflow-hidden rounded-card border border-line bg-surface"
             >
               <Shot p={p} />
@@ -180,7 +184,7 @@ export function Work() {
                   ))}
                 </div>
               </div>
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

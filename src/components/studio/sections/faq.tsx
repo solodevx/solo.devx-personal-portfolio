@@ -11,7 +11,13 @@ export function Faq() {
     <section id="faq" className="sec faq" data-sec="faq">
       <div className="faq-art" data-enter="rise" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/studio/art/astro-lantern.webp" alt="" data-depth="1" />
+        <img
+          loading="lazy"
+          decoding="async"
+          src="/studio/art/astro-lantern.webp"
+          alt=""
+          data-depth="1"
+        />
         <i className="fa-glow" />
       </div>
       <FaqSky />

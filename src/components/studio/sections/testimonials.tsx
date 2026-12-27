@@ -36,7 +36,7 @@ export function Testimonials() {
               >
                 {t.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={t.photo} alt="" />
+                  <img loading="lazy" decoding="async" src={t.photo} alt="" />
                 ) : (
                   <span className="cs-ph">{t.name[0]}</span>
                 )}
@@ -45,7 +45,7 @@ export function Testimonials() {
                 <div className="cs-brand">
                   {t.logo && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={t.logo} alt="" />
+                    <img loading="lazy" decoding="async" src={t.logo} alt="" />
                   )}
                   {t.name}
                 </div>

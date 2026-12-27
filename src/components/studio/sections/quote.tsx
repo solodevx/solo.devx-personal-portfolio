@@ -61,7 +61,13 @@ export function Quote() {
         aria-hidden="true"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/studio/art/astro-radio.webp" alt="" data-depth="0.8" />
+        <img
+          loading="lazy"
+          decoding="async"
+          src="/studio/art/astro-radio.webp"
+          alt=""
+          data-depth="0.8"
+        />
         <i className="qa-led" />
         <i className="qa-wave" />
         <i className="qa-wave" />

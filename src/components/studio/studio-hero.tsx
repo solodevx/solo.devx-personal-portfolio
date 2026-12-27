@@ -104,7 +104,7 @@ export function StudioHero() {
             <GlobeTime /> WAT
           </div>
         </div>
-        <a className="mid" href="#hero" aria-label="Studio home">
+        <a className="mid" href="#hero">
           <svg viewBox="267 197 166 306" aria-hidden="true">
             <path
               fill="#3319a4"

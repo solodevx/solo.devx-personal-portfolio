@@ -1,19 +1,7 @@
 import { NEEDS, FEATURES, BUDGETS, TIMELINES } from "@/data/quote";
+import { fromOtherSite, tooMany, visitorIp } from "@/lib/rate-limit";
 
 // POST /api/quote: sends a Studio quote request to your Gmail via Resend
-
-const hits = new Map<string, number[]>();
-function tooMany(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60_000);
-  if (recent.length >= 3) {
-    hits.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(ip, recent);
-  return false;
-}
 
 const esc = (s: string) =>
   s.replace(
@@ -33,8 +21,9 @@ export async function POST(req: Request) {
     );
   }
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (tooMany(ip)) {
+  if (fromOtherSite(req)) return Response.json({ error: "Not allowed." }, { status: 403 });
+  const ip = visitorIp(req);
+  if (await tooMany("quote", ip, 3, 10 * 60_000)) {
     return Response.json(
       { error: "Too many requests. Try again in a few minutes." },
       { status: 429 }

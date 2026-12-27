@@ -222,7 +222,7 @@ function Spotify() {
       >
         {track?.art ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={track.art} alt={`${track.title} cover`} />
+          <img loading="lazy" decoding="async" src={track.art} alt={`${track.title} cover`} />
         ) : (
           <span className="sp-ph">♪</span>
         )}
@@ -379,6 +379,8 @@ function GamesPicture() {
       {SCENES.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          loading="lazy"
+          decoding="async"
           key={src}
           src={src}
           alt={i === 0 ? "Purple game controller on a dark desk" : ""}
@@ -388,7 +390,15 @@ function GamesPicture() {
       ))}
       {PLAYING.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={src} src={src} alt="" aria-hidden="true" className={game === i ? "on" : ""} />
+        <img
+          loading="lazy"
+          decoding="async"
+          key={src}
+          src={src}
+          alt=""
+          aria-hidden="true"
+          className={game === i ? "on" : ""}
+        />
       ))}
     </div>
   );
@@ -445,19 +455,50 @@ export function AfterHours() {
 
         <article className="card photo gym" data-rv="up">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/studio/gym.webp" alt="Dumbbells in a dark gym" />
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/studio/gym.webp"
+            alt="Dumbbells in a dark gym"
+          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="alt" src="/studio/gym-2.webp" alt="" aria-hidden="true" />
+          <img
+            loading="lazy"
+            decoding="async"
+            className="alt"
+            src="/studio/gym-2.webp"
+            alt=""
+            aria-hidden="true"
+          />
           <p className="mono tag">GYM · TRAINING</p>
         </article>
 
         <article className="card photo ball" data-rv="up">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/studio/basketball-clean.jpg" alt="Basketball on a wet court at dusk" />
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/studio/basketball-clean.jpg"
+            alt="Basketball on a wet court at dusk"
+          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="alt a1" src="/studio/basketball-2.webp" alt="" aria-hidden="true" />
+          <img
+            loading="lazy"
+            decoding="async"
+            className="alt a1"
+            src="/studio/basketball-2.webp"
+            alt=""
+            aria-hidden="true"
+          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="alt a2" src="/studio/basketball-3.webp" alt="" aria-hidden="true" />
+          <img
+            loading="lazy"
+            decoding="async"
+            className="alt a2"
+            src="/studio/basketball-3.webp"
+            alt=""
+            aria-hidden="true"
+          />
           <p className="mono tag">BASKETBALL · COURT 01</p>
         </article>
 

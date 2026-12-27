@@ -232,7 +232,16 @@ export function Hero() {
       let raf = 0;
       let frame = 0;
       let last = performance.now();
+      // Pause the falling letters while the hero is scrolled out of view
+      let onScreen = true;
+      const seen = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting));
+      seen.observe(section);
       const tick = (now: number) => {
+        if (!onScreen) {
+          last = now;
+          raf = requestAnimationFrame(tick);
+          return;
+        }
         if (++frame % 8 === 0) syncAll(); // ~7 times a second
         Engine.update(engine, Math.min(now - last, 32));
         last = now;
@@ -244,6 +253,7 @@ export function Hero() {
       raf = requestAnimationFrame(tick);
       stop = () => {
         cancelAnimationFrame(raf);
+        seen.disconnect();
         Engine.clear(engine);
       };
     });
@@ -345,6 +355,10 @@ export function Hero() {
 
       {/* Bottom text + button (both solid: letters land on them) */}
       <div className="relative z-30 mt-auto flex flex-col gap-5 pt-8 md:absolute md:inset-x-10 md:bottom-8 md:flex-row md:items-end md:justify-between md:pt-0">
+        <h1 className="sr-only">
+          Solomon Isu (solo.devx), freelance full-stack web developer in Lagos, Nigeria, building
+          fast and secure websites and web apps for clients worldwide
+        </h1>
         <div data-solid="copy" className="max-w-sm">
           <p className="mb-2 font-mono text-[11px] tracking-[0.1em] text-accent">
             SOLOMON ISU · SOLO.DEVX

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Canadian_Aboriginal, Noto_Sans_Tifinagh } from "next/font/google";
+import localFont from "next/font/local";
+import { STUDIO_DESCRIPTION, STUDIO_TITLE, ldJson } from "@/lib/seo";
+import { faqs } from "@/components/studio/data";
 import { StudioHero } from "@/components/studio/studio-hero";
 import { StudioFX } from "@/components/studio/studio-fx";
 import { DepthFx } from "@/components/studio/depth-fx";
@@ -16,37 +18,49 @@ import { StudioFooter } from "@/components/studio/sections/studio-footer";
 import "./studio.css";
 import "./sections.css";
 
-const tifinagh = Noto_Sans_Tifinagh({
-  subsets: ["tifinagh"],
+// Alien glyph fonts, kept in the project
+const tifinagh = localFont({
+  src: "../../fonts/noto-sans-tifinagh-tifinagh-400-normal.woff2",
   weight: "400",
   variable: "--font-tifinagh",
   display: "swap",
 });
 
-const cans = Noto_Sans_Canadian_Aboriginal({
-  subsets: ["canadian-aboriginal"],
+const cans = localFont({
+  src: "../../fonts/noto-sans-canadian-aboriginal-canadian-aboriginal-500-normal.woff2",
   weight: "500",
   variable: "--font-cans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Studio — solo.devx",
-  description:
-    "Websites, web apps, security and AI. Built to last, tested to break, secured to launch.",
+  title: STUDIO_TITLE,
+  description: STUDIO_DESCRIPTION,
   alternates: { canonical: "/studio" },
   openGraph: {
-    title: "Studio — solo.devx",
-    description:
-      "Websites, web apps, security and AI. Built to last, tested to break, secured to launch.",
+    title: STUDIO_TITLE,
+    description: STUDIO_DESCRIPTION,
     url: "/studio",
     images: ["/opengraph-image.jpg"],
   },
+  twitter: { title: STUDIO_TITLE, description: STUDIO_DESCRIPTION },
+};
+
+// The FAQ answers, readable by Google
+const FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 export default function Studio() {
   return (
     <div className={`sx ${tifinagh.variable} ${cans.variable}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(FAQ_LD) }} />
       <StudioHero />
       <main className="sx-sections">
         <Services />

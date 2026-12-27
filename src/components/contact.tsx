@@ -121,6 +121,12 @@ export function Contact() {
                 Tell me what you&apos;d like to build or secure. I&apos;ll get back to you within 24
                 hours.
               </p>
+              {site.available && (
+                <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-white/80">
+                  <span className="h-2 w-2 rounded-full bg-[#22c55e]" aria-hidden />
+                  AVAILABLE FOR NEW PROJECTS · REMOTE WORLDWIDE
+                </p>
+              )}
 
               <span className="mt-8 block h-px w-14 bg-[#b0a6dd]" aria-hidden />
               <div className="mt-6 space-y-2 text-lg">

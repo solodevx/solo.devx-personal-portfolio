@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FaGithub, FaLinkedinIn, FaMedium, FaThreads, FaXTwitter } from "react-icons/fa6";
 import { SiSubstack } from "react-icons/si";
 import { Alien } from "../alien";
+import { LazyVideo } from "../lazy-video";
 import { Logo } from "@/components/logo";
 import { CraftedBy } from "@/components/crafted-by";
 
@@ -67,15 +68,10 @@ const CODE = [
 export function StudioFooter() {
   return (
     <footer className="sfoot" data-sec="footer">
-      <video
+      <LazyVideo
         className="sf-bg"
         src="/studio/footer-earth.mp4"
         poster="/studio/footer-earth-poster.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
       />
       <div className="sf-cta">
         <div className="sf-copy" data-rv="up">

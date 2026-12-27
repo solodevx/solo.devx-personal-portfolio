@@ -89,7 +89,7 @@ export function Cases() {
                 <span className="ox-brand">
                   {m.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={m.logo} alt="" />
+                    <img loading="lazy" decoding="async" src={m.logo} alt="" />
                   ) : (
                     <span className="ox-mk">{initials(m.name)}</span>
                   )}
@@ -116,7 +116,13 @@ export function Cases() {
               {m.image ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="ox-full" src={m.image} alt={`${m.name} on desktop`} />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    className="ox-full"
+                    src={m.image}
+                    alt={`${m.name} on desktop`}
+                  />
                   {m.mobile && (
                     <div className="iph" aria-label={`${m.name} on mobile`} role="img">
                       <i className="iph-btn iph-action" />
@@ -125,7 +131,7 @@ export function Cases() {
                       <i className="iph-btn iph-power" />
                       <div className="iph-glass">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={m.mobile} alt="" />
+                        <img loading="lazy" decoding="async" src={m.mobile} alt="" />
                         <i className="iph-island" />
                       </div>
                     </div>
@@ -136,7 +142,7 @@ export function Cases() {
                   <span className="ox-ghost">{initials(m.name)}</span>
                   {m.logo && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={m.logo} alt="" />
+                    <img loading="lazy" decoding="async" src={m.logo} alt="" />
                   )}
                   <span className="ox-note mono">SCREENSHOT GOES HERE</span>
                 </div>

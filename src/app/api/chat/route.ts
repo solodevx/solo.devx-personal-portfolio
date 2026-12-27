@@ -5,6 +5,7 @@ import { certificates } from "@/data/certificates";
 import { security } from "@/data/security";
 import { buildTools, breakTools } from "@/data/tools";
 import { site } from "@/data/site";
+import { fromOtherSite, tooMany, visitorIp } from "@/lib/rate-limit";
 
 /* ---------------------------------------------------------------
    POST /api/chat — sends the conversation to Google Gemini.
@@ -67,20 +68,6 @@ ${site.socials
   .join("\n")}
 `.trim();
 
-/* --- simple rate limit: 20 messages per 5 minutes per visitor --- */
-const hits = new Map<string, number[]>();
-function tooMany(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 5 * 60_000);
-  if (recent.length >= 20) {
-    hits.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(ip, recent);
-  return false;
-}
-
 type Msg = { role: "user" | "model"; text: string };
 
 // Check what the browser sent: never trust it blindly
@@ -105,8 +92,9 @@ export async function POST(req: Request) {
     return Response.json({ error: "Chat isn't set up yet." }, { status: 500 });
   }
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (tooMany(ip)) {
+  if (fromOtherSite(req)) return Response.json({ error: "Not allowed." }, { status: 403 });
+  const ip = visitorIp(req);
+  if (await tooMany("chat", ip, 20, 5 * 60_000)) {
     return Response.json(
       {
         error:

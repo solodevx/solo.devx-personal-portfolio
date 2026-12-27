@@ -159,7 +159,6 @@ export function Nav() {
           {blog ? (
             <Link
               href="/blog"
-              aria-label="Blog home"
               className="logo-link flex flex-col items-center justify-self-center"
               onClick={() => setOpen(false)}
             >

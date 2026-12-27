@@ -1,5 +1,6 @@
 export const site = {
   name: "Solomon Isu",
+  available: true, // false hides "Available for new projects" and tells Google you're booked
   email: "chukwunnoso.isu@gmail.com",
   whatsapp: "2348133558855", // digits only, for the wa.me link
   whatsappLabel: "+234 813 355 8855",

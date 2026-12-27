@@ -43,17 +43,11 @@ export function About() {
 
       <p
         ref={ref}
-        aria-label={about.text}
         className="max-w-4xl text-3xl font-medium leading-snug md:text-5xl md:leading-[1.15]"
         style={{ "--n": words.length } as React.CSSProperties}
       >
         {words.map((w, i) => (
-          <span
-            key={i}
-            aria-hidden="true"
-            className="about-word"
-            style={{ "--i": i } as React.CSSProperties}
-          >
+          <span key={i} className="about-word" style={{ "--i": i } as React.CSSProperties}>
             {w}{" "}
           </span>
         ))}
