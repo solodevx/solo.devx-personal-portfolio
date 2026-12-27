@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaGithub, FaLinkedinIn, FaXTwitter, FaThreads, FaMedium } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaXTwitter, FaThreads, FaMedium, FaFigma } from "react-icons/fa6";
 import { SiSubstack } from "react-icons/si";
 import { site } from "@/data/site";
 import { FooterYear } from "./footer-year";
@@ -37,6 +37,7 @@ const icons = {
   Threads: FaThreads,
   Medium: FaMedium,
   Substack: SiSubstack,
+  Figma: FaFigma,
 } as const;
 
 export function Footer() {
@@ -118,7 +119,7 @@ export function Footer() {
                 aria-label={s.label}
                 className="text-muted transition-colors hover:text-fg"
               >
-                {Icon ? <Icon className="h-4.5 w-4.5" /> : s.label}
+                {Icon ? <Icon className="h-4.5 w-4.5" aria-hidden="true" /> : s.label}
               </a>
             );
           })}

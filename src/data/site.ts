@@ -11,5 +11,6 @@ export const site = {
     { label: "Threads", href: "https://www.threads.com/@solodevx" },
     { label: "Medium", href: "https://medium.com/@chukwunnoso.isu" },
     { label: "Substack", href: "https://substack.com/@solodevx" },
+    { label: "Figma", href: "https://www.figma.com/@solodevx" },
   ],
 };

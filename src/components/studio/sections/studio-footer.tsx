@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaGithub, FaLinkedinIn, FaMedium, FaThreads, FaXTwitter } from "react-icons/fa6";
+import { FaFigma, FaGithub, FaLinkedinIn, FaMedium, FaThreads, FaXTwitter } from "react-icons/fa6";
 import { SiSubstack } from "react-icons/si";
 import { Alien } from "../alien";
 import { LazyVideo } from "../lazy-video";
@@ -13,6 +13,7 @@ const SOCIAL = [
   [FaThreads, "Threads", "https://www.threads.com/@solodevx"],
   [FaMedium, "Medium", "https://medium.com/@chukwunnoso.isu"],
   [SiSubstack, "Substack", "https://substack.com/@solodevx"],
+  [FaFigma, "Figma", "https://www.figma.com/@solodevx"],
 ] as const;
 
 const COLS: [string, [string, string][]][] = [
